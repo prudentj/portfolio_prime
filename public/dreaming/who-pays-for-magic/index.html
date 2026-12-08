@@ -236,7 +236,9 @@ html{scroll-behavior:smooth}
 .tocb svg{width:16px;height:16px}
 .tocb:focus-visible,.tocl a:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
 .tocl{list-style:none;margin:8px 0 0;padding:8px;min-width:250px;border-radius:14px;border:1px solid #4a4060;background:rgba(22,18,31,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.4);counter-reset:t}
+.tocl{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
 .tocl li{counter-increment:t}
+.tocl .tsep{font:700 12px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a7fa6;padding:14px 10px 6px;border-top:1px solid #3a3150;margin-top:6px}
 .tocl a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#d8d1e6;text-decoration:none;min-height:40px}
 .tocl a::before{content:"";width:6px;height:6px;border-radius:50%;background:#4a4060;flex:none;transition:background .2s,transform .2s}
 .tocl a:hover{background:#2a2238;color:#efeaf7}
@@ -247,13 +249,280 @@ html{scroll-behavior:smooth}
 <div id="tip" role="tooltip"></div>
 <nav class="toc" id="toc" aria-label="Contents">
   <button class="tocb" id="tocb" aria-expanded="false" aria-controls="tocl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contents</span></button>
-  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#words" data-t="words">New to Pact and Pale?</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li><li><a href="#v2" data-t="v2">Version 2: one chart</a></li><li><a href="#sources" data-t="sources">Sources</a></li></ol>
+  <ol class="tocl" id="tocl" hidden><li><a href="#top" data-t="top">Start here</a></li><li><a href="#v2" data-t="v2">The whole thing, in one chart</a></li><li class="tsep">Field notes</li><li><a href="#story" data-t="story">The map, slowly</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li><li><a href="#tab" data-t="tab">Settle up</a></li><li><a href="#sources" data-t="sources">Sources</a></li></ol>
 </nav>
 
-<header class="band hero" id="story">
+<header class="band hero top" id="top">
   <div class="wrap">
-    <h1>Who pays for magic?</h1>
-    <p class="lede">A field guide to magic systems, built on one question: who settles the bill? Scroll, and the map builds itself one idea at a time.</p>
+    <p class="eyebrow">A field guide, kept by a practitioner who has read the fine print</p>
+    <h1 id="h1">Who pays for magic?</h1>
+    <p class="lede">Every spell has a bill. This guide asks one question of any magic system, in Pact, in Pale, at your table: <em>who settles it?</em> Scroll, and the answer draws itself.</p>
+    <div class="thr" id="words">
+      <div class="thr-g">
+        <h2 class="thh">New to Pact and Pale?</h2>
+        <p>The terms come from Wildbow's web serials Pact and Pale, and his tabletop game Pact Dice. You don't need to have read them. Hover or tap a word; look for the dotted underline further down.</p>
+        <div class="gls" id="gls"></div>
+      </div>
+      <div class="thr-s">
+        <div class="thr-c thr-b"><span class="thr-i" aria-hidden="true"><svg viewBox="0 0 46 68"><path d="M14 10 L32 10 L32 18 C40 22 42 30 42 40 C42 54 34 62 23 62 C12 62 4 54 4 40 C4 30 6 22 14 18 Z" fill="none" stroke="#cfc7de" stroke-width="2.4"/><rect x="11" y="5" width="24" height="6" rx="2" fill="#cfc7de"/><path d="M8 46 C14 42 30 50 38 44 L38 52 C34 60 12 60 8 52 Z" fill="#8fd6d2"/></svg></span><div><b>This bottle is bound to you now.</b><p>It sits in the bottom corner. Every choice you make in the toys below that would cost something in practice clouds the glass. Tap it to read the tab. You can wipe it, which is more than most practitioners get.</p></div></div>
+        <div class="thr-c"><span class="thr-i" aria-hidden="true">d20</span><div><b>Here for D&amp;D or Daggerheart?</b><p>Every idea has a table version. Look for the <i>At the table</i> lines, or go straight to <a href="#dnd">D&amp;D already does this</a>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+/* VERSION 2: one chart. The whole framework as a single summoning circle that builds ring by ring:
+   you at the centre, the wheel of sources around you, when the bill comes as the outer band,
+   who else pays as spokes, laws and places beneath. Ends as a builder that lights one path through it. */
+#v2{background:var(--hbg);color:var(--hink);padding-bottom:0}
+#v2 .lede{color:#b9b1c9;max-width:64ch}
+.v2rule{height:0;border-top:1px solid #4a4060;margin:0 max(5vw,16px)}
+.v2tag{display:inline-block;font-size:13px;font-weight:700;color:#16121f;background:#ae90ff;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.v2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(16px,3vw,56px)}
+.v2s{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.v2s svg{display:block;width:100%;height:calc(100vh - 24px)}
+.v2p{min-height:80vh;display:flex;align-items:center}
+.v2p:first-child{min-height:60vh}
+.v2p:last-child{min-height:100vh;align-items:flex-start;padding-top:24px}
+.v2p.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
+.v2p .card ul{margin:8px 0 0;padding-left:18px;color:#d8d1e6;font-size:16px}
+.v2p .card li{margin:3px 0}
+#v2svg text{font-family:"Source Sans 3",system-ui,sans-serif;paint-order:stroke;stroke:#16121f;stroke-width:5px;stroke-linejoin:round}
+#v2svg .g2{transition:opacity .7s}
+#v2svg .nm{font-family:Cinzel,Georgia,serif!important;font-weight:700;font-size:22px}
+#v2svg .sb{font-size:15px;fill:#cfc7de;font-style:italic}
+#v2svg .v2x{font-size:15px;font-weight:700;letter-spacing:.06em;fill:#efeaf7}
+#v2svg .v2l{font-size:17px;font-weight:700}
+#v2svg .v2w{font-size:14px}
+#v2svg .q2{transition:fill-opacity .5s}
+#v2svg .ta{transition:fill-opacity .5s}
+#v2svg .tl{font-size:15px;font-weight:700;letter-spacing:.03em;transition:opacity .5s}
+#v2svg .wn{transition:opacity .5s}
+#v2svg .sp2{stroke-dasharray:3 6;transition:opacity .5s,stroke-width .4s}
+#v2svg .soul2{transform-box:fill-box;transform-origin:center;animation:sov 3.4s ease-in-out infinite}
+#v2svg .spin3{transform-box:view-box;transform-origin:400px 370px;animation:spin2 60s linear infinite}
+.v2ctl .pg{margin:0 0 8px}
+.v2ctl .pg>b{color:#b9b1c9}
+.v2ctl .pg button{background:transparent;color:#efeaf7;border-color:#4a4060;min-height:34px;padding:0 11px;font-size:14px}
+.v2ctl .pg button[aria-pressed=true]{background:#efeaf7;color:#16121f;border-color:#efeaf7}
+.v2ctl .pg button:disabled{opacity:.35}
+.v2out{margin:6px 0 12px;padding:8px 0 12px;border-bottom:1px solid #3a3150;position:sticky;top:64px;z-index:2;background:#1d1828;box-shadow:0 10px 16px -12px rgba(0,0,0,.6)}
+.rcpt{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:8px 0;padding:10px 12px;border:1px dashed #6a5e86;border-radius:10px;background:rgba(239,234,247,.03);font-size:15px}
+.rcpt span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.rcpt .tot{border-top:1px solid #4a4060;padding-top:4px;margin-top:2px}
+.v2ctl .pg .ops{gap:6px}
+.deep{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#ae90ff;text-decoration:none;border-bottom:1px dotted #ae90ff}
+.deep::after{content:' \2193'}
+.deep:hover{color:#efeaf7}
+#v2svg .v2halo{paint-order:stroke;stroke:#16121f;stroke-width:5px;stroke-linejoin:round}
+.v2out .big{font-family:Cinzel,Georgia,serif;font-size:18px;line-height:1.25;margin:0 0 6px}
+.v2out p{margin:4px 0;font-size:15.5px;color:#d8d1e6}
+.v2out .warn{color:#ff9aab}
+.v2out .tbl{color:#b9b1c9;font-size:14px}
+.v2out .warn{font-size:14.5px}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dchips button{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid #4a4060;background:transparent;color:#efeaf7;font-size:14px;cursor:pointer}
+.dchips button:hover,.dchips button[aria-pressed=true]{background:#efeaf7;color:#16121f;border-color:#efeaf7}
+.dcd{min-height:2.6em;margin:8px 0 0!important;color:#cfc7de}
+@media(prefers-reduced-motion:reduce){#v2svg .spin3,#v2svg .soul2{animation:none}}
+@media(max-width:620px){
+  .v2{grid-template-columns:minmax(0,1fr);gap:0}
+  .v2s{height:auto;z-index:3;background:var(--hbg);padding:4px 0}
+  .v2s svg{height:48vh}
+  .v2p{min-height:62vh;align-items:flex-start}
+  .v2p .card{opacity:0;transition:opacity .3s}
+  .v2p.on .card{opacity:1}
+  .v2p:last-child .card{opacity:1}
+}
+</style>
+<section class="band" id="v2">
+  <div class="wrap">
+    <span class="v2tag">The whole thing</span>
+    <h2>Who pays, in one chart</h2>
+    <p class="lede">The same framework, drawn as a single circle that builds itself ring by ring as you scroll. Every field note further down lives somewhere on it. At the end it becomes a tool: build a practice and read its bill.</p>
+  </div>
+  <div class="v2">
+    <div class="v2s">
+      <svg id="v2svg" viewBox="130 225 540 290" role="img" aria-label="A circular chart. You sit at the centre as three nested layers: Spirit, Self and Soul. Around you, a wheel split into four regions by source (diffuse at the top, sovereign at the bottom) and stance (compel on the left, accord on the right). An outer band shows when each region's bill comes due. Spokes run out to the people who can end up paying: those who agreed on the right, those who inherited at the bottom, those who never agreed on the left. Below the wheel sits a strip for inevitable laws and a strip of ground holding a knot and a judge's seat.">
+        <defs><linearGradient id="v2gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#16121f"/></linearGradient></defs>
+        <circle cx="400" cy="370" r="290" fill="none" stroke="#4a4060" stroke-width="1.2" stroke-dasharray="2 7" class="spin3"/>
+        <g class="g2" id="v2Z"></g>
+        <g class="g2" id="v2Q"></g>
+        <g class="g2" id="v2T"></g>
+        <g class="g2" id="v2A">
+          <line x1="400" y1="140" x2="400" y2="290" stroke="#6a5e86" stroke-width="1.6"/><line x1="400" y1="450" x2="400" y2="600" stroke="#6a5e86" stroke-width="1.6"/>
+          <line x1="170" y1="370" x2="320" y2="370" stroke="#6a5e86" stroke-width="1.6"/><line x1="480" y1="370" x2="630" y2="370" stroke="#6a5e86" stroke-width="1.6"/>
+          <text class="v2x" x="400" y="166" text-anchor="middle">DIFFUSE</text><text class="sb v2halo" x="400" y="190" text-anchor="middle">a crowd of small spirits</text>
+          <text class="v2x" x="400" y="586" text-anchor="middle">SOVEREIGN</text><text class="sb v2halo" x="400" y="556" text-anchor="middle">one coordinated will</text>
+          <text class="v2x" x="196" y="362" text-anchor="middle">COMPEL</text><text class="v2x" x="604" y="362" text-anchor="middle">ACCORD</text>
+        </g>
+        <g class="g2" id="v2F"></g>
+        <g class="g2" id="v2W"></g>
+        <g class="g2" id="v2B">
+          <circle cx="292" cy="478" r="34" fill="none" stroke="#ff6f86" stroke-width="2.5"/><circle cx="292" cy="478" r="24" fill="none" stroke="#ff6f86" stroke-width="2" stroke-dasharray="4 4"/><circle cx="292" cy="478" r="7" fill="#ff6f86" class="soul2"/>
+          <text class="v2w" x="292" y="530" text-anchor="middle" fill="#ff9aab">held in a circle, until it overflows</text>
+        </g>
+        <g class="g2" id="v2C">
+          <circle cx="400" cy="370" r="64" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="2 5"/>
+          <circle cx="400" cy="370" r="46" fill="#2a2238" stroke="#efeaf7" stroke-width="2"/>
+          <circle cx="400" cy="370" r="18" fill="#ff6f86" class="soul2"/>
+        </g>
+        <g class="g2" id="v2CL">
+          <polyline points="440,322 470,292 520,292" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="290" class="v2l" fill="#ae90ff">Spirit</text><text x="524" y="306" class="v2w" fill="#cfc7de">the idea of you: refills slowly</text>
+          <polyline points="446,370 520,370" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="368" class="v2l" fill="#efeaf7">Self</text><text x="524" y="384" class="v2w" fill="#cfc7de">you, now: pays by default</text>
+          <polyline points="410,384 440,440 520,440" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="438" class="v2l" fill="#ff6f86">Soul</text><text x="524" y="454" class="v2w" fill="#cfc7de">the blueprint: never refills</text>
+        </g>
+        <g class="g2" id="v2E">
+          <line x1="400" y1="324" x2="400" y2="290" stroke="#3fc6c9" stroke-width="1.6"/><path d="M400 270 L410 284 L400 298 L390 284 Z" fill="#3fc6c9"/><text x="414" y="276" class="v2l" fill="#3fc6c9">implement</text><text x="414" y="292" class="v2w" fill="#cfc7de">a tool</text>
+          <path d="M446 362 C470 350 480 346 494 336" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="500" cy="332" r="9" fill="none" stroke="#ae90ff" stroke-width="2"/><circle cx="500" cy="332" r="3.5" fill="#ae90ff"/><text x="514" y="326" class="v2l" fill="#ae90ff">familiar</text><text x="514" y="342" class="v2w" fill="#cfc7de">a bond</text>
+          <ellipse cx="400" cy="440" rx="44" ry="10" fill="none" stroke="#62d08f" stroke-width="2" stroke-dasharray="5 4"/><text x="452" y="452" class="v2l" fill="#62d08f">demesne</text><text x="452" y="468" class="v2w" fill="#cfc7de">a place</text>
+        </g>
+        <g class="g2" id="v2Y"><circle cx="400" cy="370" r="10" fill="#efeaf7"/><circle cx="400" cy="370" r="10" fill="none" stroke="#ae90ff" stroke-width="2"><animate attributeName="r" values="10;60" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" repeatCount="indefinite"/></circle></g>
+        <g class="g2" id="v2I">
+          <rect x="230" y="752" width="340" height="40" rx="20" fill="#efeaf7" fill-opacity=".06" stroke="#8a7fa6" stroke-dasharray="4 5"/>
+          <text class="v2x" x="220" y="778" text-anchor="end">EVADE</text><text class="v2x" x="580" y="778">SERVE</text>
+          <text class="nm" x="400" y="779" text-anchor="middle" fill="#cfc7de" style="font-size:18px">Inevitable</text>
+          <text class="sb" x="400" y="814" text-anchor="middle">laws, not wills: death, fate, the Seal. No appeal.</text>
+        </g>
+        <g class="g2" id="v2L">
+          <path d="M0 840 L520 840 C560 840 570 884 610 884 C650 884 660 840 700 840 L800 840 L800 920 L0 920 Z" fill="url(#v2gr)"/>
+          <path d="M0 866 L540 866 M680 866 L800 866" stroke="#4a4060" stroke-width="1.5" stroke-dasharray="1 7"/>
+          <path d="M560 852 C580 876 640 876 660 852" fill="none" stroke="#62d08f" stroke-width="3" stroke-dasharray="2 8" style="animation:flow 1.2s linear infinite"/>
+          <rect x="70" y="818" width="60" height="22" rx="3" fill="#3a3150" stroke="#8a7fa6"/><rect x="82" y="798" width="36" height="20" rx="3" fill="#3a3150" stroke="#8a7fa6"/>
+          <text class="v2l" x="610" y="830" text-anchor="middle" fill="#62d08f">a knot</text><text class="v2w" x="610" y="908" text-anchor="middle" fill="#cfc7de">becomes what flows through it</text>
+          <text class="v2l" x="70" y="874" fill="#cfc7de">a judge's seat</text><text class="v2w" x="70" y="892" fill="#b9b1c9">pre-funded: karma serves its holder</text>
+        </g>
+      </svg>
+    </div>
+    <div class="v2steps">
+      <div class="v2p" data-s="bill"><div class="card"><h3>Every spell has a bill.</h3><p>This chart answers three questions about it: who pays, how much, and when. It starts with one point: the working, and its cost.</p></div></div>
+      <div class="v2p" data-s="core"><div class="card"><span class="k c">The centre</span><h3>If nobody else is named, you pay.</h3><p>A practitioner is three layers deep. Spending starts at the outside and works in:</p><ul><li><b>Spirit</b>, the idea of you, refills slowly.</li><li><b>Self</b>, you right now, is the default payer.</li><li><b>Soul</b>, your blueprint, never comes back.</li></ul><a class="deep" href="#spent">Go deeper: what gets spent</a></div></div>
+      <div class="v2p" data-s="ext"><div class="card"><span class="k c">The centre, extended</span><h3>Three ways to make yourself bigger.</h3><p>An <b>implement</b> is a tool bound to you, a <b>familiar</b> a being bonded to you, a <b>demesne</b> a private place made from your inner self. Each gives power, and each is a new place the bill can land: lose your implement and up to a third of your Self goes with it.</p><a class="deep" href="#bonds">Go deeper: the three extensions</a></div></div>
+      <div class="v2p" data-s="axes"><div class="card"><span class="k c">The wheel</span><h3>Usually, someone is on the other side.</h3><p>Two questions. <b>Who?</b> At the top, a diffuse crowd of small spirits. At the bottom, one coordinated will: a patron, a court, a god. Councils sit between: many wills that must agree, which is where there is the most room to haggle. <b>How?</b> On the left you compel them. On the right you reach an accord.</p><a class="deep" href="#ladder">Go deeper: the coordination ladder</a></div></div>
+      <div class="v2p" data-s="quad"><div class="card"><span class="k c">The wheel</span><h3>Two answers, four regions.</h3><ul><li><b style="color:#3fc6c9">Extraction</b>: compel the crowd. Wizards, defilers.</li><li><b style="color:#62d08f">Stewardship</b>: accord with the crowd. Druids, paladins.</li><li><b style="color:#ae90ff">Exchange</b>: accord with a will. Warlocks, clerics.</li><li><b style="color:#ff6f86">Domination</b>: compel a will. Binders, blood mages.</li></ul><a class="deep" href="#story">Go deeper: the map, slowly</a></div></div>
+      <div class="v2p" data-s="fail"><div class="card"><span class="k c">The wheel</span><h3>Each region fails its own way.</h3><p>Extraction runs out. Stewardship demands consistency. Exchange comes due. Domination gets revenge. And the centre, paying for itself, burns out.</p><a class="deep" href="#fails">Go deeper: how each region fails</a></div></div>
+      <div class="v2p" data-s="time"><div class="card"><span class="k c">The outer band</span><h3>When the bill comes.</h3><p>Each region has a timing it tends toward. A mine runs dry all at once. A vow costs a little more each year. A bargain is cheap now and ten times dearer later. A bound thing keeps its grudge until the circle breaks.</p><p style="color:#b9b1c9;font-size:14.5px">The pairing of region and timing is my reading. Any timing can turn up anywhere.</p><a class="deep" href="#when">Go deeper: when the bill comes</a></div></div>
+      <div class="v2p" data-s="who"><div class="card"><span class="k c">The spokes</span><h3>The bill travels.</h3><p>Along bonds, down family lines and onto strangers. The chart puts each payer on the side that matches how they got the bill:</p><ul><li><b style="color:#62d08f">Agreed</b>, on the accord side: a bonded partner, a sponsor.</li><li><b style="color:#ae90ff">Inherited</b>, at the bottom: an heir, a substitute who takes over a life.</li><li><b style="color:#ff6f86">Never agreed</b>, on the compel side: a proxy, bystanders, the community.</li></ul><a class="deep" href="#others">Go deeper: who else pays</a></div></div>
+      <div class="v2p" data-s="bind"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Revenge, held in a circle.</h3><p>A binding circle works like a ditch: it soaks up the pushing until it is full, then breaks. Consent makes binding cheap. Force makes it a debt with interest, and the bound thing is patient.</p><a class="deep" href="#contain">Go deeper: containment</a></div></div>
+      <div class="v2p" data-s="inev"><div class="card"><span class="k c">Below the wheel</span><h3>Some forces are laws, not wills.</h3><p>Death, fate and the Seal take no bargains and no orders. You can only serve them, and be paid for it, or evade them, and be hunted.</p><a class="deep" href="#karma">Go deeper: the ledger</a></div></div>
+      <div class="v2p" data-s="land"><div class="card"><span class="k c">Under everything</span><h3>Places keep books too.</h3><p>A <b>knot</b> becomes what flows through it: kind things in, kind place; predators in, a trap. A judge's seat is power stored in advance, and it serves whoever sits there.</p><a class="deep" href="#places">Go deeper: places that keep books</a></div></div>
+      <div class="v2p" data-s="build"><div class="card v2ctl"><span class="k c">Your turn</span><h3>Build a practice.</h3>
+        <div class="v2out" aria-live="polite"><span class="stamp" id="v2stamp" aria-hidden="true"></span><p class="big" id="v2big"></p><div class="rcpt" id="v2rc"></div><p id="v2fail" hidden></p><p class="warn" id="v2warn"></p><p class="tbl" id="v2tbl"></p></div>
+        <div class="pg"><b>Who is on the other side</b><div class="ops" id="v2src"><button data-v="dif">A crowd of spirits</button><button data-v="sov">A will</button><button data-v="none">Nobody</button><button data-v="inev">A law</button></div></div>
+        <div class="pg"><b>How you get it to pay</b><div class="ops" id="v2st"><button data-v="c">Compel</button><button data-v="a">Accord</button></div></div>
+        <div class="pg"><b>Who actually pays</b><div class="ops" id="v2pay"></div></div>
+        <div class="pg"><b>When</b><div class="ops" id="v2when"><button data-v="up">Up front</button><button data-v="keep">Upkeep</button><button data-v="def">Later</button><button data-v="lock">A fixed term</button><button data-v="cliff">Until empty</button></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const C=[400,370],R=Math.PI/180,pt=(r,a)=>[C[0]+r*Math.cos(a*R),C[1]+r*Math.sin(a*R)];
+  const f=n=>n.toFixed(1);
+  const sector=(r1,r2,a1,a2)=>{const[a,b]=pt(r2,a1),[c,d]=pt(r2,a2),[e,g]=pt(r1,a2),[h,i]=pt(r1,a1);return `M${f(a)} ${f(b)} A${r2} ${r2} 0 0 1 ${f(c)} ${f(d)} L${f(e)} ${f(g)} A${r1} ${r1} 0 0 0 ${f(h)} ${f(i)} Z`};
+  const arc=(r,a1,a2,cw)=>{const[a,b]=pt(r,a1),[c,d]=pt(r,a2);return `M${f(a)} ${f(b)} A${r} ${r} 0 0 ${cw?1:0} ${f(c)} ${f(d)}`};
+  const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry · the cliff'},{k:'st',n:'Stewardship',f:'demands consistency',c:'#62d08f',a:[270,360],t:'upkeep that grows'},{k:'xc',n:'Exchange',f:'comes due',c:'#ae90ff',a:[0,90],t:'deferred · comes due later'},{k:'do',n:'Domination',f:'gets revenge',c:'#ff6f86',a:[90,180],t:'a grudge, held for later'}];
+  document.getElementById('v2Q').innerHTML=Q.map(q=>`<path class="q2" data-q="${q.k}" d="${sector(72,232,q.a[0],q.a[1])}" fill="${q.c}" fill-opacity=".16" stroke="#5e5378" stroke-width="1.2"/>`).join('')+
+    Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="nm" x="${f(x)}" y="${f(y)}" text-anchor="middle" fill="${q.c}">${q.n}</text>`}).join('');
+  document.getElementById('v2F').innerHTML=Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="sb" x="${f(x)}" y="${f(y+22)}" text-anchor="middle" style="fill:${q.c}">${q.f}</text>`}).join('');
+  const TM={ex:'cliff',st:'keep',xc:'def',do:'lock'};
+  document.getElementById('v2T').innerHTML=Q.map((q,i)=>{const top=q.a[0]>=180;const id='v2tp'+i;
+    const p=top?arc(262,q.a[0]+6,q.a[1]-6,true):arc(272,q.a[1]-6,q.a[0]+6,false);
+    return `<path class="ta" data-q="${q.k}" d="${sector(242,284,q.a[0]+1,q.a[1]-1)}" fill="${q.c}" fill-opacity=".14"/><path id="${id}" d="${p}" fill="none"/><text class="tl" data-q="${q.k}" fill="${q.c}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${q.t}</textPath></text>`}).join('');
+  const W=[{k:'partner',n:'bonded partner',g:'agreed',a:-24},{k:'sponsor',n:'sponsor',g:'agreed',a:22},{k:'heir',n:'heir',g:'inherited',a:68},{k:'sub',n:'substitute',g:'inherited',a:112},{k:'proxy',n:'proxy',g:'never agreed',a:158},{k:'by',n:'bystanders',g:'never agreed',a:196},{k:'com',n:'community',g:'never agreed',a:232}];
+  const GC={'agreed':'#62d08f','inherited':'#ae90ff','never agreed':'#ff6f86'};
+  document.getElementById('v2W').innerHTML=W.map(w=>{const[x1,y1]=pt(70,w.a),[x2,y2]=pt(318,w.a),[lx,ly]=pt(350,w.a),c=GC[w.g];const cs=Math.cos(w.a*R),an=cs>.3?'start':cs<-.3?'end':'middle';
+    return `<g class="wn" data-w="${w.k}"><line class="sp2" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="2"/><circle r="4" fill="${c}"><animateMotion dur="3.2s" repeatCount="indefinite" path="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}"/></circle><circle cx="${f(x2)}" cy="${f(y2)}" r="13" fill="#16121f" stroke="${c}" stroke-width="2.5"/><text class="v2l" x="${f(lx)}" y="${f(ly)}" text-anchor="${an}" fill="#efeaf7">${w.n}</text><text class="v2w" x="${f(lx)}" y="${f(ly+17)}" text-anchor="${an}" fill="${c}">${w.g}</text></g>`}).join('');
+
+  {let h='',sd=7;const rn=()=>(sd=(sd*9301+49297)%233280)/233280;for(let i=0;i<90;i++){const x=rn()*800,y=rn()*830,d=Math.hypot(x-400,y-370);if(d<300&&y<700)continue;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.6+rn()*1.6).toFixed(1)}" fill="#efeaf7"><animate attributeName="opacity" values=".15;.9;.15" dur="${(2+rn()*4).toFixed(1)}s" begin="${(rn()*3).toFixed(1)}s" repeatCount="indefinite"/></circle>`}document.getElementById('v2Z').innerHTML=h}
+  const svg=document.getElementById('v2svg'),G=['v2Z','v2Q','v2T','v2A','v2F','v2W','v2B','v2C','v2CL','v2E','v2Y','v2I','v2L'].map(id=>document.getElementById(id));
+  const VB={bill:[130,225,540,290],core:[240,225,540,290],ext:[230,200,380,340],wheel:[130,110,540,520],time:[90,70,620,600],who:[0,0,800,760],full:[0,0,800,930],bind:[120,240,420,400]};
+  let vb=[...VB.bill],raf=0,vk='bill';
+  const cam=k=>{if(k===vk)return;vk=k;const to=VB[k],fr=[...vb],t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100;cancelAnimationFrame(raf);
+    const tick=now=>{const t=D?Math.min(1,(now-t0)/D):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;vb=fr.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));if(t<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+  const show=ids=>G.forEach(g=>g.style.opacity=ids.includes(g.id)?1:0);
+  const hl=(q,w,t)=>{
+    svg.querySelectorAll('.q2').forEach(p=>p.setAttribute('fill-opacity',!q?.16:q===p.dataset.q?.42:.05));
+    svg.querySelectorAll('.ta').forEach(p=>p.setAttribute('fill-opacity',!t?.14:t===p.dataset.q?.5:.05));
+    svg.querySelectorAll('.tl').forEach(p=>p.style.opacity=!t||t===p.dataset.q?1:.25);
+    svg.querySelectorAll('.wn').forEach(p=>p.style.opacity=!w||w===p.dataset.w?1:.18);
+  };
+  const base=['v2Q','v2A','v2C'];
+  const S={bill:{g:['v2Y'],c:'bill'},core:{g:['v2C','v2CL'],c:'core'},ext:{g:['v2C','v2E'],c:'ext'},axes:{g:['v2A','v2C'],c:'wheel'},quad:{g:base,c:'wheel'},fail:{g:[...base,'v2F'],c:'wheel'},
+    time:{g:[...base,'v2F','v2T'],c:'time'},who:{g:[...base,'v2T','v2W'],c:'who'},bind:{g:[...base,'v2B'],c:'bind',q:'do'},inev:{g:[...base,'v2T','v2W','v2I','v2Z'],c:'full'},land:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full'},build:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full',b:1}};
+  const steps=[...document.querySelectorAll('.v2p')];
+  let cur='';
+  const go=k=>{if(k===cur)return;cur=k;const s=S[k];show(s.g);cam(s.c);if(s.b)build();else hl(s.q||null,null,null);steps.forEach(el=>el.classList.toggle('on',el.dataset.s===k))};
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(e.target.dataset.s)})},{rootMargin:matchMedia('(max-width:620px)').matches?'-54% 0px -34% 0px':'-30% 0px -60% 0px'});
+  steps.forEach(el=>io2.observe(el));
+  go('bill');
+
+  /* builder */
+  const PAYS=[['self','You'],...W.map(w=>[w.k,w.n[0].toUpperCase()+w.n.slice(1)])];
+  document.getElementById('v2pay').innerHTML=PAYS.map(p=>`<button data-v="${p[0]}">${p[1]}</button>`).join('');
+  const B={src:'sov',st:'a',pay:'self',when:'def'};
+  const grp={src:'v2src',st:'v2st',pay:'v2pay',when:'v2when'};
+  const WH={up:'all of it up front',keep:'a little more each time',def:'cheap now and dearer later',lock:'for a fixed term with no exit',cliff:'until the reserve is empty'};
+  const TB={up:'Costly components in D&D; a Recall cost in Daggerheart.',keep:'Concentration in D&D; a cost that rises each session.',def:'A favour called in later; Daggerheart’s Fear, banked and spent.',lock:'A vow or curse with an end date and no dispel.',cliff:'Recovery that slows sharply below a quarter.'};
+  const sync=()=>{for(const k in grp)document.querySelectorAll('#'+grp[k]+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===B[k]))};
+  const build=()=>{
+    const sb=document.querySelectorAll('#v2st button');
+    sb[0].textContent=B.src==='inev'?'Evade':'Compel';sb[1].textContent=B.src==='inev'?'Serve':'Accord';
+    sb.forEach(b=>b.disabled=B.src==='none');
+    let q=null,reg,fail;
+    if(B.src==='none'){reg='paying for yourself';fail='It burns out.'}
+    else if(B.src==='inev'){reg=B.st==='c'?'evading a law':'serving a law';fail=B.st==='c'?'There is no appeal, and it hunts you.':'There is no appeal; you are paid for service.'}
+    else{q=B.src==='dif'?(B.st==='c'?'ex':'st'):(B.st==='c'?'do':'xc');const qq=Q.find(x=>x.k===q);reg=qq.n;fail='It '+qq.f+'.'}
+    const pw=W.find(w=>w.k===B.pay),payer=pw?'your '+pw.n:'you';
+    const src={dif:'a crowd of spirits',sov:'a will',none:'nobody',inev:'a law'}[B.src];
+    document.getElementById('v2big').textContent=(q?`${reg}: you ${B.st==='c'?'compel':'reach an accord with'} ${src}.`:`${reg[0].toUpperCase()+reg.slice(1)}.`)+' '+fail;
+    document.getElementById('v2fail').textContent=`The bill falls on ${payer}, ${WH[B.when]}. ${fail}`;
+    const w=[];
+    if(pw&&pw.g==='never agreed')w.push('Someone who never agreed is paying; backlash builds until they find the way out.');
+    if(pw&&pw.g==='inherited')w.push('Whoever takes the role takes the debt.');
+    if(q===TM_inv[B.when])w.push('Its natural timing: expect it to '+(Q.find(x=>x.k===q)||{f:'fail'}).f.replace(/s /,' ').replace(/s$/,'')+', right on schedule.');
+    if(B.src==='none'&&B.when==='cliff')w.push('Spending yourself to empty is how practitioners become Others.');
+    document.getElementById('v2warn').textContent=w.join(' ');
+    /* prototype numbers on the price tag's scale: not from Pale */
+    const T=({dif:6,sov:8,none:6,inev:10})[B.src]+(B.src!=='none'&&B.st==='c'?3:0)-(B.src==='inev'&&B.st==='a'?4:0);
+    const now=Math.ceil(T*({up:1,keep:1/3,def:1/4,lock:1/2,cliff:1/3})[B.when]);
+    const share=({self:1,partner:.5})[B.pay]??0,you=Math.round(now*share),them=now-you;
+    const later=({up:'nothing',keep:'a little more, each time',def:`${T*3}, or ten times that if a faerie wrote it`,lock:`${Math.ceil(T/2)} a term, until it ends`,cliff:'everything, the day it runs dry'})[B.when];
+    const who=pw?pw.n:'you';
+    const rows=[['The bill',T],['Now, from you',you]];
+    if(pw)rows.push(['Now, from your '+pw.n,them]);
+    rows.push([pw&&pw.k==='heir'?'Later, from your heir':'Later',later]);
+    if(pw&&pw.g==='never agreed')rows.push(['Backlash, owed to them','+'+Math.ceil(T/2)]);
+    document.getElementById('v2rc').innerHTML=rows.map((r,i)=>`<span${i===rows.length-1?' class="tot"':''}>${r[0]}</span><span${i===rows.length-1?' class="tot"':''}>${r[1]}</span>`).join('');
+    const n=Math.ceil(you/5);
+    document.getElementById('v2tbl').textContent='At the table: '+(you?`mark ${n} Stress in Daggerheart, or spend ${n} Hit ${n===1?'Die':'Dice'} in D&D, now. `:`nothing from you now; the GM keeps the note. `)+TB[B.when];
+    hl(q,pw?pw.k:null,q);
+    /* Verona marks her practice diagrams the same way */
+    const stp=document.getElementById('v2stamp'),sk=(pw&&pw.g==='never agreed')?['No','no']:((q&&q===TM_inv[B.when])||(B.src==='none'&&B.when==='cliff')||(B.st==='c'&&B.src==='sov'))?['Imbalanced','im']:['Yes??','ys'];
+    if(stp.textContent!==sk[0]){stp.textContent=sk[0];stp.className='stamp '+sk[1];void stp.offsetWidth;stp.classList.add('thud')}
+    svg.querySelector('#v2C').style.opacity=1;
+    window.jpDrift&&jpDrift('chart',(pw&&pw.g==='never agreed'?20:0)+(B.st==='c'&&B.src==='sov'?10:0)+(B.when==='def'?8:0));
+    sync();
+  };
+  const TM_inv={cliff:'ex',keep:'st',def:'xc',lock:'do'};
+  for(const k in grp)document.getElementById(grp[k]).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;B[k]=b.dataset.v;build()});
+  sync();
+}
+</script>
+
+<section class="fnd" id="notes">
+  <div class="wrap">
+    <span class="fnk">Field notes</span>
+    <h2>Go deeper</h2>
+    <p class="lede">The chart, taken apart. Each piece gets its own diagram or toy, in the order the chart builds. Read straight through, or jump in from the chart's <i>Go deeper</i> links.</p>
+  </div>
+</section>
+<section class="band hero" id="story">
+  <div class="wrap">
+    <h2>The map, slowly</h2>
+    <p class="lede">The same wheel, with real practices from Pact, Pale and D&amp;D plotted on it. Scroll, and it builds one idea at a time.</p>
   </div>
   <div class="story">
     <div class="stick">
@@ -359,7 +628,7 @@ html{scroll-behavior:smooth}
       <svg class="mini" id="mini" data-hl="" viewBox="0 0 60 70" aria-hidden="true"><path class="m-ex" d="M30 30 L4 30 A26 26 0 0 1 30 4 Z"/><path class="m-st" d="M30 30 L30 4 A26 26 0 0 1 56 30 Z"/><path class="m-xc" d="M30 30 L56 30 A26 26 0 0 1 30 56 Z"/><path class="m-do" d="M30 30 L30 56 A26 26 0 0 1 4 30 Z"/><circle class="m-se" cx="30" cy="30" r="7" style="stroke:#16121f;stroke-width:2"/><rect class="m-iv" x="12" y="61" width="36" height="7" rx="3.5"/></svg>
     </div>
     <div class="steps">
-      <div class="stp" data-s="1"><div class="card"><h3>Every spell has a bill.</h3><p>Somebody always pays for a working. This wheel sorts magic by who that is, using two questions.</p><a class="skip" href="#explore">Skip to the full map</a></div></div>
+      <div class="stp" data-s="1"><div class="card"><h3>Who is on the other side?</h3><p>This wheel sorts real practices by who pays for them, using the chart’s two questions.</p><a class="skip" href="#explore">Skip to the full map</a></div></div>
       <div class="stp" data-s="2"><div class="card"><h3>How coordinated is the other side?</h3><p>At the top, a diffuse crowd of small spirits that answers to pattern. In the middle, a council of Others with rival interests. At the bottom, one sovereign will.</p></div></div>
       <div class="stp" data-s="3"><div class="card"><h3>Do you compel it, or reach an accord?</h3><p>Everything has a grain, a way it already flows. On the left you push against it and make the source pay. On the right you move with it. Two answers to two questions give four regions.</p></div></div>
       <div class="stp" data-s="4"><div class="card"><span class="k c" style="color:#3fc6c9">Extraction</span><h3>Compel the diffuse.</h3><p>Wizards force the Weave with formula and components. Glintstone sorcerers mine fallen stars. Defilers drain the land to ash. Power flows one way, toward you. Nobody objects, until it runs out.</p></div></div>
@@ -368,16 +637,9 @@ html{scroll-behavior:smooth}
       <div class="stp" data-s="7"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Compel a will.</h3><p>Binders restrain Others and extract service. Blood mages spend a life that is not theirs. Goblin kings rule by dominance. Power is dragged out of something that would rather keep it. It gets revenge.</p></div></div>
       <div class="stp" data-s="8"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>When nobody is on the other side, you pay.</h3><p>Sorcerers, Hydes and the Heartless draw on themselves. If no price is named, the Self pays by default, and it burns out.</p></div></div>
       <div class="stp" data-s="8.1"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Three layers deep.</h3><p>Spirit is the idea of you, and refills slowly. Self is you right now, and pays when no other price is named. Soul is the blueprint, and never comes back.</p></div></div>
-      <div class="stp" data-s="8.2"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>The Self has departments.</h3><p>Seven points on the body, crown to root. The bill drains them evenly unless the method tilts it: pay in blood, and the body takes the hit.</p></div></div>
-      <div class="stp" data-s="d0"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Crown.</h3><p>Where the Self reaches out to the worlds and realms: the link to practice itself.</p></div></div>
-      <div class="stp" data-s="d1"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Brow.</h3><p>Sight and the Sight. Third eye, regular eyes, nose and the main senses.</p></div></div>
-      <div class="stp" data-s="d2"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Throat.</h3><p>Where everyday social ties are rooted: word, breath, communication, society.</p></div></div>
-      <div class="stp" data-s="d3"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Heart.</h3><p>Physicality and wellness. Someone who is good for you may be rooted here, and the soul sits deepest behind this point.</p></div></div>
-      <div class="stp" data-s="d4"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Solar plexus.</h3><p>Digesting outside influences, deeper knowledge and spirits. Verona's shorthand: wisdom.</p></div></div>
-      <div class="stp" data-s="d5"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Sacrum.</h3><p>Appetites, fun, creativity: the fuel that drives us. Digested power can settle here.</p></div></div>
-      <div class="stp" data-s="d6"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>The woohoo.</h3><p>Opposite the crown: roots to its branches. Family, deepest ties, the work you leave behind. The name is Verona's, and it stuck.</p></div></div>
+      <div class="stp" data-s="8.2"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>The Self has departments.</h3><p>Seven points on the body, crown to root. The bill drains them evenly unless the method tilts it: pay in blood, and the body takes the hit.</p><div class="dchips" role="group" aria-label="The seven points"><button aria-pressed="false" data-d="0" data-td="Where the Self reaches out to the worlds and realms: the link to practice itself.">Crown</button><button aria-pressed="false" data-d="1" data-td="Sight and the Sight. Third eye, regular eyes, nose and the main senses.">Brow</button><button aria-pressed="false" data-d="2" data-td="Where everyday social ties are rooted: word, breath, communication, society.">Throat</button><button aria-pressed="false" data-d="3" data-td="Physicality and wellness. Someone good for you may be rooted here, and the soul sits deepest behind it.">Heart</button><button aria-pressed="false" data-d="4" data-td="Digesting outside influences, deeper knowledge and spirits. Verona’s shorthand: wisdom.">Solar plexus</button><button aria-pressed="false" data-d="5" data-td="Appetites, fun, creativity: the fuel that drives us. Digested power can settle here.">Sacrum</button><button aria-pressed="false" data-d="6" data-td="Family, deepest ties, the work you leave behind. Verona calls it the woohoo. She is not taking questions.">Root</button></div><p class="dcd" id="dcd">Point at one to light it on the figure.</p></div></div>
       <div class="stp" data-s="bx"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Three ways to extend it.</h3><p>An implement at the crown: your approach to the world, made a thing. A familiar at the throat: a bond to another being, power flowing both ways. A demesne at the root: the inner self, made a place. Each is a ritual, and each is a new place the bill can land.</p></div></div>
-      <div class="stp" data-s="bi"><div class="card"><span class="k c" style="color:var(--ex)">Implement</span><h3>Your approach, made a thing.</h3><p>Taken after an achievement that shows how you work, and rooted at the crown. Convention counts twenty-two, chains to wands, each with a meaning. Overinvest and you end up Grasping: tied more to the tool than to the world.</p></div></div>
+      <div class="stp" data-s="bi"><div class="card"><span class="k c" style="color:var(--ex)">Implement</span><h3>Your approach, made a thing.</h3><p>Taken after an achievement that shows how you work, and rooted at the crown. The Implementum, Pale’s ritual for taking one, lists twenty-two sample tools, chains to wands, each with a meaning. Overinvest and you end up Grasping: tied more to the tool than to the world.</p></div></div>
       <div class="stp" data-s="bf"><div class="card"><span class="k c" style="color:var(--xc)">Familiar</span><h3>A bond to another being.</h3><p>Taken after an achievement that shows who you stand with. Power flows both ways down the thread. When the other end is stronger, it holds the reins: a warlock is the weak end of somebody else's familiar bond.</p></div></div>
       <div class="stp" data-s="bdm"><div class="card"><span class="k c" style="color:var(--st)">Demesne</span><h3>The inner self, made a place.</h3><p>Taken after an achievement that shows who you are. Inside it you are secure, deep, and allowed to break the rules. Left distorted, it can be usurped, or breed a Horror.</p></div></div>
       <div class="stp" data-s="9"><div class="card"><span class="k c" style="color:#cfc7de">Inevitable</span><h3>Some forces are laws, not wills.</h3><p>Death, Fate and the Seal take no bargains and no orders. You cannot compel them or strike an accord, only serve them or evade them.</p></div></div>
@@ -394,7 +656,7 @@ html{scroll-behavior:smooth}
       </div></div>
     </div>
   </div>
-</header>
+</section>
 
 <style>
 .sysx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -423,13 +685,6 @@ html{scroll-behavior:smooth}
 .gw{border-bottom:1.5px dotted color-mix(in srgb,var(--xc) 70%,transparent);cursor:help}
 .gw:focus{outline:2px solid var(--xc);outline-offset:2px;border-radius:2px}
 </style>
-<section class="band alt" id="words">
-  <div class="wrap">
-    <h2>New to Pact and Pale?</h2>
-    <p class="lede">This guide borrows its terms from Wildbow's web serials Pact and Pale, and his tabletop game Pact Dice. You don't need to have read them. These are the words that come up; hover or tap one for its meaning, and look for the dotted underline further down.</p>
-    <div class="gls" id="gls"></div>
-  </div>
-</section>
 
 <section class="band" id="system">
   <div class="wrap">
@@ -867,6 +1122,7 @@ html{scroll-behavior:smooth}
             <line class="cln" x1="172" y1="168" x2="428" y2="168"/>
             <text class="cq2 fade" x="172" y="160" style="--d:1.5s">...and every song after.</text>
             <text class="sm2" x="172" y="200">signed, in good faith</text>
+            <text class="cq3" x="172" y="213">and its echo, in your children’s voices</text>
             <circle cx="410" cy="196" r="15" fill="#c23149"/>
           </g>
           <path class="fade flow dash" d="M110 318 C250 318 420 300 512 74" fill="none" stroke="#ae90ff" stroke-width="2.5" style="--d:.6s"/>
@@ -951,7 +1207,7 @@ html{scroll-behavior:smooth}
           <button data-w="1" data-tt="Gift given freely" data-td="A gift with no strings puts the world in your debt, a little.">Gift given freely</button>
           <button data-w="-1" data-tt="Convenient lie" data-td="Practitioners who shade the truth get read as crooked. Workings start failing on technicalities.">Convenient lie</button>
           <button data-w="-2" data-tt="Boon taken, unpaid" data-td="Favors from Others accrue interest. Left unpaid, they collect themselves.">Boon taken, unpaid</button>
-          <button class="kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Forsworn. The Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
+          <button class="kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Break a sworn word and the Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
         </div>
         <p class="kverd" id="kverd" aria-live="polite"></p>
         <p class="dcap" id="kdesc" style="min-height:2.8em;color:var(--ink)">Toggle an act to see what it does to the books.</p>
@@ -1004,7 +1260,7 @@ html{scroll-behavior:smooth}
     dot(pr.querySelector('.kdots'),spread(R.reduce((t,w)=>t+w,0)),'var(--st)');
     sv.classList.toggle('fsw',fsw);window.jpDrift&&jpDrift('karma',fsw?35:Math.max(0,-net)*5);
     let msg,cls='';
-    if(fsw){msg='Forsworn. Protections void, power forfeit, and every Other may collect.';cls='bad'}
+    if(fsw){msg='Forsworn. The books are closed to you.';cls='bad'}
     else if(net>=2){msg='Favored. Coincidence leans your way, and ambiguity breaks in your favor.';cls='good'}
     else if(net>=0){msg='Square. The books are quiet, for now.'}
     else if(net>=-2){msg='In arrears. Doors stick, rituals misfire on technicalities.';cls='bad'}
@@ -1399,6 +1655,11 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   const mob=matchMedia('(max-width:620px)').matches;
   const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)applyStep(e.target.dataset.s)})},{rootMargin:mob?'-54% 0px -34% 0px':'-22% 0px -68% 0px'});
   stEls.forEach(el=>sio.observe(el));
+  const dch=document.querySelector('.dchips');
+  if(dch){const dcd=document.getElementById('dcd'),c82=dch.closest('.stp');
+    const pick=b=>{dch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b){applyStep('d'+b.dataset.d);dcd.textContent=b.dataset.td}else applyStep('8.2',true);c82.classList.add('on')};
+    dch.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.getAttribute('aria-pressed')==='true'?null:b)});
+    dch.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&b.getAttribute('aria-pressed')!=='true')pick(b)});}
 
 
 
@@ -1511,7 +1772,7 @@ requestAnimationFrame(f)})();
 </div>
 <script>
 {
-  const NM={price:'Price tag',karma:'The ledger',contain:'Containment',knot:'Places',chart:'One chart'};
+  const NM={awake:'Awakening fee',chart:'Your practice',price:'Price tag',karma:'The ledger',contain:'Containment',knot:'Places'};
   const baro=document.getElementById('baro'),liq=document.getElementById('bliq'),btn=document.getElementById('barob'),pop=document.getElementById('barop');
   const r1=document.getElementById('brib1'),r2=document.getElementById('brib2');
   let last=0;
@@ -1534,6 +1795,7 @@ requestAnimationFrame(f)})();
   btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden)});
   document.addEventListener('click',e=>{if(!e.target.closest('#baro')){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){pop.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
+  let popY=0;btn.addEventListener('click',()=>{popY=scrollY});addEventListener('scroll',()=>{if(!pop.hidden&&Math.abs(scrollY-popY)>160){pop.hidden=true;btn.setAttribute('aria-expanded','false')}},{passive:true});
   document.getElementById('baror').addEventListener('click',()=>{window.DR={};last=0;draw()});
   draw();
 
@@ -1635,218 +1897,16 @@ requestAnimationFrame(f)})();
 }
 </script>
 
-<style>
-/* VERSION 2: one chart. The whole framework as a single summoning circle that builds ring by ring:
-   you at the centre, the wheel of sources around you, when the bill comes as the outer band,
-   who else pays as spokes, laws and places beneath. Ends as a builder that lights one path through it. */
-#v2{background:var(--hbg);color:var(--hink);padding-bottom:0}
-#v2 .lede{color:#b9b1c9;max-width:64ch}
-.v2rule{height:0;border-top:1px solid #4a4060;margin:0 max(5vw,16px)}
-.v2tag{display:inline-block;font-size:13px;font-weight:700;color:#16121f;background:#ae90ff;border-radius:99px;padding:2px 10px;margin-bottom:10px}
-.v2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(16px,3vw,56px)}
-.v2s{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
-.v2s svg{display:block;width:100%;height:calc(100vh - 24px)}
-.v2p{min-height:80vh;display:flex;align-items:center}
-.v2p:first-child{min-height:60vh}
-.v2p:last-child{min-height:100vh;align-items:flex-start;padding-top:72px}
-.v2p.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
-.v2p .card ul{margin:8px 0 0;padding-left:18px;color:#d8d1e6;font-size:16px}
-.v2p .card li{margin:3px 0}
-#v2svg text{font-family:"Source Sans 3",system-ui,sans-serif;paint-order:stroke;stroke:#16121f;stroke-width:5px;stroke-linejoin:round}
-#v2svg .g2{transition:opacity .7s}
-#v2svg .nm{font-family:Cinzel,Georgia,serif!important;font-weight:700;font-size:22px}
-#v2svg .sb{font-size:15px;fill:#cfc7de;font-style:italic}
-#v2svg .v2x{font-size:15px;font-weight:700;letter-spacing:.06em;fill:#efeaf7}
-#v2svg .v2l{font-size:17px;font-weight:700}
-#v2svg .v2w{font-size:14px}
-#v2svg .q2{transition:fill-opacity .5s}
-#v2svg .ta{transition:fill-opacity .5s}
-#v2svg .tl{font-size:15px;font-weight:700;letter-spacing:.03em;transition:opacity .5s}
-#v2svg .wn{transition:opacity .5s}
-#v2svg .sp2{stroke-dasharray:3 6;transition:opacity .5s,stroke-width .4s}
-#v2svg .soul2{transform-box:fill-box;transform-origin:center;animation:sov 3.4s ease-in-out infinite}
-#v2svg .spin3{transform-box:view-box;transform-origin:400px 370px;animation:spin2 60s linear infinite}
-.v2ctl .pg{margin:0 0 10px}
-.v2ctl .pg>b{color:#b9b1c9}
-.v2ctl .pg button{background:transparent;color:#efeaf7;border-color:#4a4060;min-height:38px;font-size:14.5px}
-.v2ctl .pg button[aria-pressed=true]{background:#efeaf7;color:#16121f;border-color:#efeaf7}
-.v2ctl .pg button:disabled{opacity:.35}
-.v2out{margin-top:12px;padding-top:12px;border-top:1px solid #3a3150}
-.v2out .big{font-family:Cinzel,Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 6px}
-.v2out p{margin:4px 0;font-size:15.5px;color:#d8d1e6}
-.v2out .warn{color:#ff9aab}
-.v2out .tbl{color:#b9b1c9;font-size:14.5px}
-@media(prefers-reduced-motion:reduce){#v2svg .spin3,#v2svg .soul2{animation:none}}
-@media(max-width:620px){
-  .v2{grid-template-columns:minmax(0,1fr);gap:0}
-  .v2s{height:auto;z-index:3;background:var(--hbg);padding:4px 0}
-  .v2s svg{height:48vh}
-  .v2p{min-height:62vh;align-items:flex-start}
-  .v2p .card{opacity:0;transition:opacity .3s}
-  .v2p.on .card{opacity:1}
-  .v2p:last-child .card{opacity:1}
-}
-</style>
-<div class="v2rule"></div>
-<section class="band" id="v2">
+
+<section class="band" id="tab">
   <div class="wrap">
-    <span class="v2tag">Version 2</span>
-    <h2>Who pays for magic, in one chart</h2>
-    <p class="lede">The same framework, drawn as a single circle that builds itself ring by ring as you scroll. Everything above lives somewhere on it. At the end it becomes a tool: build a practice and watch its bill travel.</p>
-  </div>
-  <div class="v2">
-    <div class="v2s">
-      <svg id="v2svg" viewBox="240 225 540 290" role="img" aria-label="A circular chart. You sit at the centre as three nested layers: Spirit, Self and Soul. Around you, a wheel split into four regions by source (diffuse at the top, sovereign at the bottom) and stance (compel on the left, accord on the right). An outer band shows when each region's bill comes due. Spokes run out to the people who can end up paying: those who agreed on the right, those who inherited at the bottom, those who never agreed on the left. Below the wheel sits a strip for inevitable laws and a strip of ground holding a knot and a judge's seat.">
-        <defs><linearGradient id="v2gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#16121f"/></linearGradient></defs>
-        <circle cx="400" cy="370" r="290" fill="none" stroke="#4a4060" stroke-width="1.2" stroke-dasharray="2 7" class="spin3"/>
-        <g class="g2" id="v2Q"></g>
-        <g class="g2" id="v2T"></g>
-        <g class="g2" id="v2A">
-          <line x1="400" y1="140" x2="400" y2="290" stroke="#6a5e86" stroke-width="1.6"/><line x1="400" y1="450" x2="400" y2="600" stroke="#6a5e86" stroke-width="1.6"/>
-          <line x1="170" y1="370" x2="320" y2="370" stroke="#6a5e86" stroke-width="1.6"/><line x1="480" y1="370" x2="630" y2="370" stroke="#6a5e86" stroke-width="1.6"/>
-          <text class="v2x" x="400" y="166" text-anchor="middle">DIFFUSE</text><text class="sb" x="400" y="186" text-anchor="middle">a crowd of small spirits</text>
-          <text class="v2x" x="400" y="586" text-anchor="middle">SOVEREIGN</text><text class="sb" x="400" y="566" text-anchor="middle">one will, or a council</text>
-          <text class="v2x" x="196" y="362" text-anchor="middle">COMPEL</text><text class="v2x" x="604" y="362" text-anchor="middle">ACCORD</text>
-        </g>
-        <g class="g2" id="v2F"></g>
-        <g class="g2" id="v2W"></g>
-        <g class="g2" id="v2B">
-          <circle cx="292" cy="478" r="34" fill="none" stroke="#ff6f86" stroke-width="2.5"/><circle cx="292" cy="478" r="24" fill="none" stroke="#ff6f86" stroke-width="2" stroke-dasharray="4 4"/><circle cx="292" cy="478" r="7" fill="#ff6f86" class="soul2"/>
-          <text class="v2w" x="292" y="530" text-anchor="middle" fill="#ff9aab">held in a circle, until it overflows</text>
-        </g>
-        <g class="g2" id="v2C">
-          <circle cx="400" cy="370" r="64" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="2 5"/>
-          <circle cx="400" cy="370" r="46" fill="#2a2238" stroke="#efeaf7" stroke-width="2"/>
-          <circle cx="400" cy="370" r="18" fill="#ff6f86" class="soul2"/>
-        </g>
-        <g class="g2" id="v2CL">
-          <polyline points="440,322 470,292 520,292" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="290" class="v2l" fill="#ae90ff">Spirit</text><text x="524" y="306" class="v2w" fill="#cfc7de">the idea of you: refills slowly</text>
-          <polyline points="446,370 520,370" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="368" class="v2l" fill="#efeaf7">Self</text><text x="524" y="384" class="v2w" fill="#cfc7de">you, now: pays by default</text>
-          <polyline points="410,384 440,440 520,440" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="438" class="v2l" fill="#ff6f86">Soul</text><text x="524" y="454" class="v2w" fill="#cfc7de">the blueprint: never refills</text>
-        </g>
-        <g class="g2" id="v2E">
-          <line x1="400" y1="324" x2="400" y2="290" stroke="#3fc6c9" stroke-width="1.6"/><path d="M400 270 L410 284 L400 298 L390 284 Z" fill="#3fc6c9"/><text x="414" y="276" class="v2l" fill="#3fc6c9">implement</text><text x="414" y="292" class="v2w" fill="#cfc7de">a tool</text>
-          <path d="M446 362 C470 350 480 346 494 336" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="500" cy="332" r="9" fill="none" stroke="#ae90ff" stroke-width="2"/><circle cx="500" cy="332" r="3.5" fill="#ae90ff"/><text x="514" y="326" class="v2l" fill="#ae90ff">familiar</text><text x="514" y="342" class="v2w" fill="#cfc7de">a bond</text>
-          <ellipse cx="400" cy="440" rx="44" ry="10" fill="none" stroke="#62d08f" stroke-width="2" stroke-dasharray="5 4"/><text x="452" y="452" class="v2l" fill="#62d08f">demesne</text><text x="452" y="468" class="v2w" fill="#cfc7de">a place</text>
-        </g>
-        <g class="g2" id="v2Y"><circle cx="400" cy="370" r="10" fill="#efeaf7"/><circle cx="400" cy="370" r="10" fill="none" stroke="#ae90ff" stroke-width="2"><animate attributeName="r" values="10;60" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" repeatCount="indefinite"/></circle></g>
-        <g class="g2" id="v2I">
-          <rect x="230" y="752" width="340" height="40" rx="20" fill="#efeaf7" fill-opacity=".06" stroke="#8a7fa6" stroke-dasharray="4 5"/>
-          <text class="v2x" x="220" y="778" text-anchor="end">EVADE</text><text class="v2x" x="580" y="778">SERVE</text>
-          <text class="nm" x="400" y="779" text-anchor="middle" fill="#cfc7de" style="font-size:18px">Inevitable</text>
-          <text class="sb" x="400" y="814" text-anchor="middle">laws, not wills: death, fate, the Seal. No appeal.</text>
-        </g>
-        <g class="g2" id="v2L">
-          <path d="M0 840 L520 840 C560 840 570 884 610 884 C650 884 660 840 700 840 L800 840 L800 920 L0 920 Z" fill="url(#v2gr)"/>
-          <path d="M0 866 L540 866 M680 866 L800 866" stroke="#4a4060" stroke-width="1.5" stroke-dasharray="1 7"/>
-          <path d="M560 852 C580 876 640 876 660 852" fill="none" stroke="#62d08f" stroke-width="3" stroke-dasharray="2 8" style="animation:flow 1.2s linear infinite"/>
-          <rect x="70" y="818" width="60" height="22" rx="3" fill="#3a3150" stroke="#8a7fa6"/><rect x="82" y="798" width="36" height="20" rx="3" fill="#3a3150" stroke="#8a7fa6"/>
-          <text class="v2l" x="610" y="830" text-anchor="middle" fill="#62d08f">a knot</text><text class="v2w" x="610" y="908" text-anchor="middle" fill="#cfc7de">becomes what flows through it</text>
-          <text class="v2l" x="70" y="874" fill="#cfc7de">a judge's seat</text><text class="v2w" x="70" y="892" fill="#b9b1c9">pre-funded: karma serves its holder</text>
-        </g>
-      </svg>
-    </div>
-    <div class="v2steps">
-      <div class="v2p" data-s="bill"><div class="card"><h3>Every spell has a bill.</h3><p>This chart answers three questions about it: who pays, how much, and when. It starts with one point: the working, and its cost.</p></div></div>
-      <div class="v2p" data-s="core"><div class="card"><span class="k c">The centre</span><h3>If nobody else is named, you pay.</h3><p>A practitioner is three layers deep. Spending starts at the outside and works in:</p><ul><li><b>Spirit</b>, the idea of you, refills slowly.</li><li><b>Self</b>, you right now, is the default payer.</li><li><b>Soul</b>, your blueprint, never comes back.</li></ul></div></div>
-      <div class="v2p" data-s="ext"><div class="card"><span class="k c">The centre, extended</span><h3>Three ways to make yourself bigger.</h3><p>An <b>implement</b> is a tool bound to you, a <b>familiar</b> a being bonded to you, a <b>demesne</b> a private place made from your inner self. Each gives power, and each is a new place the bill can land: lose your implement and up to a third of your Self goes with it.</p></div></div>
-      <div class="v2p" data-s="axes"><div class="card"><span class="k c">The wheel</span><h3>Usually, someone is on the other side.</h3><p>Two questions. <b>Who?</b> At the top, a diffuse crowd of small spirits. At the bottom, one coordinated will: a patron, a court, a god. <b>How?</b> On the left you compel them. On the right you reach an accord.</p></div></div>
-      <div class="v2p" data-s="quad"><div class="card"><span class="k c">The wheel</span><h3>Two answers, four regions.</h3><ul><li><b style="color:#3fc6c9">Extraction</b>: compel the crowd. Wizards, defilers.</li><li><b style="color:#62d08f">Stewardship</b>: accord with the crowd. Druids, paladins.</li><li><b style="color:#ae90ff">Exchange</b>: accord with a will. Warlocks, clerics.</li><li><b style="color:#ff6f86">Domination</b>: compel a will. Binders, blood mages.</li></ul></div></div>
-      <div class="v2p" data-s="fail"><div class="card"><span class="k c">The wheel</span><h3>Each region fails its own way.</h3><p>Extraction runs out. Stewardship demands consistency. Exchange comes due. Domination gets revenge. And the centre, paying for itself, burns out.</p></div></div>
-      <div class="v2p" data-s="time"><div class="card"><span class="k c">The outer band</span><h3>When the bill comes.</h3><p>Each region has a timing it tends toward. A mine runs dry all at once. A vow costs a little more each year. A bargain is cheap now and ten times dearer later. A bound thing keeps its grudge until the circle breaks.</p><p style="color:#b9b1c9;font-size:14.5px">The pairing of region and timing is my reading. Any timing can turn up anywhere.</p></div></div>
-      <div class="v2p" data-s="who"><div class="card"><span class="k c">The spokes</span><h3>The bill travels.</h3><p>Along bonds, down family lines and onto strangers. The chart puts each payer on the side that matches how they got the bill:</p><ul><li><b style="color:#62d08f">Agreed</b>, on the accord side: a bonded partner, a sponsor.</li><li><b style="color:#ae90ff">Inherited</b>, at the bottom: an heir, a substitute who takes over a life.</li><li><b style="color:#ff6f86">Never agreed</b>, on the compel side: a proxy, bystanders, the community.</li></ul></div></div>
-      <div class="v2p" data-s="bind"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Revenge, held in a circle.</h3><p>A binding circle works like a ditch: it soaks up the pushing until it is full, then breaks. Consent makes binding cheap. Force makes it a debt with interest, and the bound thing is patient.</p></div></div>
-      <div class="v2p" data-s="inev"><div class="card"><span class="k c">Below the wheel</span><h3>Some forces are laws, not wills.</h3><p>Death, fate and the Seal take no bargains and no orders. You can only serve them, and be paid for it, or evade them, and be hunted.</p></div></div>
-      <div class="v2p" data-s="land"><div class="card"><span class="k c">Under everything</span><h3>Places keep books too.</h3><p>A <b>knot</b> becomes what flows through it: kind things in, kind place; predators in, a trap. A judge's seat is power stored in advance, and it serves whoever sits there.</p></div></div>
-      <div class="v2p" data-s="build"><div class="card v2ctl"><span class="k c">Your turn</span><h3>Build a practice.</h3>
-        <div class="pg"><b>Who is on the other side</b><div class="ops" id="v2src"><button data-v="dif">A crowd of spirits</button><button data-v="sov">A will</button><button data-v="none">Nobody</button><button data-v="inev">A law</button></div></div>
-        <div class="pg"><b>How you get it to pay</b><div class="ops" id="v2st"><button data-v="c">Compel</button><button data-v="a">Accord</button></div></div>
-        <div class="pg"><b>Who actually pays</b><div class="ops" id="v2pay"></div></div>
-        <div class="pg"><b>When</b><div class="ops" id="v2when"><button data-v="up">Up front</button><button data-v="keep">Upkeep</button><button data-v="def">Later</button><button data-v="lock">A fixed term</button><button data-v="cliff">Until empty</button></div></div>
-        <div class="v2out" aria-live="polite"><p class="big" id="v2big"></p><p id="v2fail"></p><p class="warn" id="v2warn"></p><p class="tbl" id="v2tbl"></p></div>
-      </div></div>
-    </div>
+    <h2>Settle up</h2>
+    <p class="lede">Every toy you touched left a mark on the glass. Here is your tab. Somebody always pays.</p>
+    <div class="rc2w"><h3>The Barometer</h3><p class="sub">an itemised account, bound to the bearer</p><div class="rc2" id="rc2"></div><div class="stamp2" id="st2"></div></div>
+    <div class="ops" id="payw"><button data-p="self">Pay with your Self</button><button data-p="proxy">Send a proxy</button><button data-p="later">Put it on the tab</button></div>
+    <p id="payo"></p>
   </div>
 </section>
-<script>
-{
-  const C=[400,370],R=Math.PI/180,pt=(r,a)=>[C[0]+r*Math.cos(a*R),C[1]+r*Math.sin(a*R)];
-  const f=n=>n.toFixed(1);
-  const sector=(r1,r2,a1,a2)=>{const[a,b]=pt(r2,a1),[c,d]=pt(r2,a2),[e,g]=pt(r1,a2),[h,i]=pt(r1,a1);return `M${f(a)} ${f(b)} A${r2} ${r2} 0 0 1 ${f(c)} ${f(d)} L${f(e)} ${f(g)} A${r1} ${r1} 0 0 0 ${f(h)} ${f(i)} Z`};
-  const arc=(r,a1,a2,cw)=>{const[a,b]=pt(r,a1),[c,d]=pt(r,a2);return `M${f(a)} ${f(b)} A${r} ${r} 0 0 ${cw?1:0} ${f(c)} ${f(d)}`};
-  const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry · the cliff'},{k:'st',n:'Stewardship',f:'demands consistency',c:'#62d08f',a:[270,360],t:'upkeep that grows'},{k:'xc',n:'Exchange',f:'comes due',c:'#ae90ff',a:[0,90],t:'deferred · comes due later'},{k:'do',n:'Domination',f:'gets revenge',c:'#ff6f86',a:[90,180],t:'a grudge, held for later'}];
-  document.getElementById('v2Q').innerHTML=Q.map(q=>`<path class="q2" data-q="${q.k}" d="${sector(72,232,q.a[0],q.a[1])}" fill="${q.c}" fill-opacity=".16" stroke="#5e5378" stroke-width="1.2"/>`).join('')+
-    Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="nm" x="${f(x)}" y="${f(y)}" text-anchor="middle" fill="${q.c}">${q.n}</text>`}).join('');
-  document.getElementById('v2F').innerHTML=Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="sb" x="${f(x)}" y="${f(y+22)}" text-anchor="middle" style="fill:${q.c}">${q.f}</text>`}).join('');
-  const TM={ex:'cliff',st:'keep',xc:'def',do:'lock'};
-  document.getElementById('v2T').innerHTML=Q.map((q,i)=>{const top=q.a[0]>=180;const id='v2tp'+i;
-    const p=top?arc(262,q.a[0]+6,q.a[1]-6,true):arc(272,q.a[1]-6,q.a[0]+6,false);
-    return `<path class="ta" data-q="${q.k}" d="${sector(242,284,q.a[0]+1,q.a[1]-1)}" fill="${q.c}" fill-opacity=".14"/><path id="${id}" d="${p}" fill="none"/><text class="tl" data-q="${q.k}" fill="${q.c}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${q.t}</textPath></text>`}).join('');
-  const W=[{k:'partner',n:'bonded partner',g:'agreed',a:-24},{k:'sponsor',n:'sponsor',g:'agreed',a:22},{k:'heir',n:'heir',g:'inherited',a:68},{k:'sub',n:'substitute',g:'inherited',a:112},{k:'proxy',n:'proxy',g:'never agreed',a:158},{k:'by',n:'bystanders',g:'never agreed',a:196},{k:'com',n:'community',g:'never agreed',a:232}];
-  const GC={'agreed':'#62d08f','inherited':'#ae90ff','never agreed':'#ff6f86'};
-  document.getElementById('v2W').innerHTML=W.map(w=>{const[x1,y1]=pt(70,w.a),[x2,y2]=pt(318,w.a),[lx,ly]=pt(350,w.a),c=GC[w.g];const cs=Math.cos(w.a*R),an=cs>.3?'start':cs<-.3?'end':'middle';
-    return `<g class="wn" data-w="${w.k}"><line class="sp2" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="2"/><circle r="4" fill="${c}"><animateMotion dur="3.2s" repeatCount="indefinite" path="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}"/></circle><circle cx="${f(x2)}" cy="${f(y2)}" r="13" fill="#16121f" stroke="${c}" stroke-width="2.5"/><text class="v2l" x="${f(lx)}" y="${f(ly)}" text-anchor="${an}" fill="#efeaf7">${w.n}</text><text class="v2w" x="${f(lx)}" y="${f(ly+17)}" text-anchor="${an}" fill="${c}">${w.g}</text></g>`}).join('');
-
-  const svg=document.getElementById('v2svg'),G=['v2Q','v2T','v2A','v2F','v2W','v2B','v2C','v2CL','v2E','v2Y','v2I','v2L'].map(id=>document.getElementById(id));
-  const VB={core:[240,225,540,290],ext:[230,200,380,340],wheel:[130,110,540,520],time:[90,70,620,600],who:[0,0,800,760],full:[0,0,800,930],bind:[120,240,420,400]};
-  let vb=[...VB.core],raf=0,vk='core';
-  const cam=k=>{if(k===vk)return;vk=k;const to=VB[k],fr=[...vb],t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100;cancelAnimationFrame(raf);
-    const tick=now=>{const t=D?Math.min(1,(now-t0)/D):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;vb=fr.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));if(t<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
-  const show=ids=>G.forEach(g=>g.style.opacity=ids.includes(g.id)?1:0);
-  const hl=(q,w,t)=>{
-    svg.querySelectorAll('.q2').forEach(p=>p.setAttribute('fill-opacity',!q?.16:q===p.dataset.q?.42:.05));
-    svg.querySelectorAll('.ta').forEach(p=>p.setAttribute('fill-opacity',!t?.14:t===p.dataset.q?.5:.05));
-    svg.querySelectorAll('.tl').forEach(p=>p.style.opacity=!t||t===p.dataset.q?1:.25);
-    svg.querySelectorAll('.wn').forEach(p=>p.style.opacity=!w||w===p.dataset.w?1:.18);
-  };
-  const base=['v2Q','v2A','v2C'];
-  const S={bill:{g:['v2Y'],c:'core'},core:{g:['v2C','v2CL'],c:'core'},ext:{g:['v2C','v2E'],c:'ext'},axes:{g:['v2A','v2C'],c:'wheel'},quad:{g:base,c:'wheel'},fail:{g:[...base,'v2F'],c:'wheel'},
-    time:{g:[...base,'v2F','v2T'],c:'time'},who:{g:[...base,'v2T','v2W'],c:'who'},bind:{g:[...base,'v2B'],c:'bind',q:'do'},inev:{g:[...base,'v2T','v2W','v2I'],c:'full'},land:{g:[...base,'v2T','v2W','v2I','v2L'],c:'full'},build:{g:[...base,'v2T','v2W','v2I','v2L'],c:'full',b:1}};
-  const steps=[...document.querySelectorAll('.v2p')];
-  let cur='';
-  const go=k=>{if(k===cur)return;cur=k;const s=S[k];show(s.g);cam(s.c);if(s.b)build();else hl(s.q||null,null,null);steps.forEach(el=>el.classList.toggle('on',el.dataset.s===k))};
-  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(e.target.dataset.s)})},{rootMargin:matchMedia('(max-width:620px)').matches?'-54% 0px -34% 0px':'-30% 0px -60% 0px'});
-  steps.forEach(el=>io2.observe(el));
-  go('bill');
-
-  /* builder */
-  const PAYS=[['self','You'],...W.map(w=>[w.k,w.n[0].toUpperCase()+w.n.slice(1)])];
-  document.getElementById('v2pay').innerHTML=PAYS.map(p=>`<button data-v="${p[0]}">${p[1]}</button>`).join('');
-  const B={src:'sov',st:'a',pay:'self',when:'def'};
-  const grp={src:'v2src',st:'v2st',pay:'v2pay',when:'v2when'};
-  const WH={up:'all of it up front',keep:'a little more each time',def:'cheap now and dearer later',lock:'for a fixed term with no exit',cliff:'until the reserve is empty'};
-  const TB={up:'Costly components in D&D; a Recall cost in Daggerheart.',keep:'Concentration in D&D; a cost that rises each session.',def:'A favour called in later; Daggerheart’s Fear, banked and spent.',lock:'A vow or curse with an end date and no dispel.',cliff:'Recovery that slows sharply below a quarter.'};
-  const sync=()=>{for(const k in grp)document.querySelectorAll('#'+grp[k]+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===B[k]))};
-  const build=()=>{
-    const sb=document.querySelectorAll('#v2st button');
-    sb[0].textContent=B.src==='inev'?'Evade':'Compel';sb[1].textContent=B.src==='inev'?'Serve':'Accord';
-    sb.forEach(b=>b.disabled=B.src==='none');
-    let q=null,reg,fail;
-    if(B.src==='none'){reg='paying for yourself';fail='It burns out.'}
-    else if(B.src==='inev'){reg=B.st==='c'?'evading a law':'serving a law';fail=B.st==='c'?'There is no appeal, and it hunts you.':'There is no appeal; you are paid for service.'}
-    else{q=B.src==='dif'?(B.st==='c'?'ex':'st'):(B.st==='c'?'do':'xc');const qq=Q.find(x=>x.k===q);reg=qq.n;fail='It '+qq.f+'.'}
-    const pw=W.find(w=>w.k===B.pay),payer=pw?'your '+pw.n:'you';
-    const src={dif:'a crowd of spirits',sov:'a will',none:'nobody',inev:'a law'}[B.src];
-    document.getElementById('v2big').textContent=q?`${reg}: you ${B.st==='c'?'compel':'reach an accord with'} ${src}.`:`${reg[0].toUpperCase()+reg.slice(1)}.`;
-    document.getElementById('v2fail').textContent=`The bill falls on ${payer}, ${WH[B.when]}. ${fail}`;
-    const w=[];
-    if(pw&&pw.g==='never agreed')w.push('Someone who never agreed is paying. The universe leaves victims a way out, and backlash builds until they find it.');
-    if(pw&&pw.g==='inherited')w.push('Whoever takes the role takes the debt.');
-    if(q===TM_inv[B.when])w.push('This timing is the region’s natural one: expect it to fail exactly as written.');
-    if(B.src==='none'&&B.when==='cliff')w.push('Spending yourself to empty is how practitioners become Others.');
-    document.getElementById('v2warn').textContent=w.join(' ');
-    document.getElementById('v2tbl').textContent='At the table: '+TB[B.when];
-    const tq=Object.keys(TM).find(k=>TM[k]===B.when)||null;
-    hl(q,pw?pw.k:null,tq);
-    svg.querySelector('#v2C').style.opacity=1;
-    window.jpDrift&&jpDrift('chart',(pw&&pw.g==='never agreed'?20:0)+(B.st==='c'&&B.src==='sov'?10:0)+(B.when==='def'?8:0));
-    sync();
-  };
-  const TM_inv={cliff:'ex',keep:'st',def:'xc',lock:'do'};
-  for(const k in grp)document.getElementById(grp[k]).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;B[k]=b.dataset.v;build()});
-  sync();
-}
-</script>
 
 <section class="band alt" id="sources">
   <div class="wrap">
@@ -1877,7 +1937,12 @@ requestAnimationFrame(f)})();
     ['Knot','A place where spirit-flow tangles and pools. It becomes what flows through it.'],
     ['Forsworn','Someone who broke their sworn word. Every protection is gone and anything may collect.'],
     ['Gainsaid','Caught in a lie. Practice falters for days, and whoever called it out takes some of your power.'],
-    ['Seal','The law above practice that holds practitioners to their word.'],
+    ['Seal','An ancient binding on most Others: no open attacks on ordinary people, no lies without cost. It keeps magic hidden, and the strong are expected to uphold it.'],
+    ['Council','A governing circle: several powers that must agree. Kennet has one, so do the cities. More voices, more room to haggle.'],
+    ['Judges','Ancient Others in fixed seats, each a day’s travel away however fast you go. They rule on karma, oaths and new Others across a region.'],
+    ['Hungry Choir','A ritual made flesh in Pale: a crowd of children who sing and never speak, and who took without giving.'],
+    ['Implementum','The ritual that binds one object to you for life. It returns if stolen, and costs part of your Self if lost.'],
+    ['Goblins','Small, crude Others who are bad at lying and good at bargaining. Their names change. Constantly.'],
     ['Pact Dice','Wildbow\u2019s tabletop game in the same world, with a big grid of named practices.'],
     ['Verona','One of Pale\u2019s three main characters. Some of her in-world notes are quoted here.']
   ];
@@ -1887,7 +1952,7 @@ requestAnimationFrame(f)})();
   const seen=new Set(),terms=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
   const rx=new RegExp('\\b('+terms.map(t=>t.replace(/ /g,'\\s')).join('|')+')\\b');
   const start=document.getElementById('words');
-  const roots=[];let n=start.nextElementSibling;while(n){if(n.matches('section,header'))roots.push(n);n=n.nextElementSibling}
+  const roots=[];let n=start.closest('header').nextElementSibling;while(n){if(n.matches('section,header'))roots.push(n);n=n.nextElementSibling}
   roots.forEach(r=>{
     const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest('svg,script,style,button,a,h1,h2,h3,.tt,.gw,.gls,select,label,th,.k,.ql,.ends,.cs')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -1903,6 +1968,235 @@ requestAnimationFrame(f)})();
       }
     });
   });
+}
+</script>
+
+<style>
+/* ---------- delight layer: margin Others, the Sight, rule of three, goblin, settle up ---------- */
+.top{position:relative;overflow:hidden;padding-bottom:clamp(40px,6vw,84px)}
+.eyebrow{font:400 17px/1.3 Kalam,cursive;color:#ae90ff;margin:0 0 6px;transform:rotate(-1deg);transform-origin:left}
+.top h1{position:relative;display:inline-block;cursor:pointer;user-select:none;-webkit-user-select:none}
+.top .lede em{font-style:normal;color:#efeaf7;border-bottom:1px solid #ae90ff}
+.thr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(20px,3vw,34px);align-items:start}
+.thh{font-size:20px;margin:0 0 4px}
+.thr-g>p,.thr-c p{color:#b9b1c9;margin:4px 0 0;font-size:15.5px}
+.thr-s{display:grid;gap:12px}
+.thr-c{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid #3a3150;background:rgba(239,234,247,.03)}
+.thr-c b{color:#efeaf7}
+.thr-c a{color:#ae90ff}
+.thr-i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#221c2e;font:700 13px/1 Cinzel,Georgia,serif;color:#ae90ff}
+.thr-i svg{width:26px;height:38px}
+.thr-b .thr-i{animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(3deg)}}
+.top .gls .tt{background:#1f1a2b;border-color:#3a3150;color:#efeaf7}
+@media(max-width:860px){.thr{grid-template-columns:minmax(0,1fr)}}
+
+/* the field notes divider */
+.fnd{background:var(--bg);padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(12px,2vw,24px);text-align:center;position:relative}
+.fnd .wrap{max-width:62ch}
+.fnd h2{font-size:clamp(28px,4vw,40px);margin:6px 0 8px}
+.fnd .lede{margin:0 auto;color:var(--mute)}
+.fnk{display:inline-block;font:700 12px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--xc)}
+.fnd::before{content:"";display:block;width:120px;height:120px;margin:0 auto 10px;background:radial-gradient(circle,transparent 52%,var(--xc) 53%,var(--xc) 55%,transparent 56%),conic-gradient(from 0deg,transparent 0 10%,color-mix(in srgb,var(--xc) 40%,transparent) 10% 11%,transparent 11% 35%,color-mix(in srgb,var(--xc) 40%,transparent) 35% 36%,transparent 36% 60%,color-mix(in srgb,var(--xc) 40%,transparent) 60% 61%,transparent 61% 85%,color-mix(in srgb,var(--xc) 40%,transparent) 85% 86%,transparent 86%);border-radius:50%;opacity:.7;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* margin notes */
+section.band,header.band,.fnd{position:relative}
+.sn{position:absolute;right:max(1vw,10px);top:clamp(14px,2vw,26px);z-index:4;width:150px;font:400 16px/1.25 Kalam,cursive;color:#5d566b;transform:rotate(var(--r,2deg)) translateY(8px);opacity:0;transition:opacity .7s,transform .7s cubic-bezier(.3,1.4,.5,1);pointer-events:auto}
+.hero.top>.sn{top:84px}
+.sn.in{opacity:1;transform:rotate(var(--r,2deg))}
+.hero .sn,#v2 .sn,#when .sn{color:#b9b1c9}
+.sn .who{display:block;font:700 11px/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c,#ae90ff);margin-bottom:2px;cursor:default}
+.sn svg{float:left;width:34px;height:34px;margin:0 6px 0 -4px}
+.sn u{text-decoration:underline wavy color-mix(in srgb,var(--c,#ae90ff) 70%,transparent);text-underline-offset:3px}
+.sn.sight-only{display:none;color:#d9ccff!important;text-shadow:0 0 12px rgba(174,144,255,.9)}
+body.sight .sn.sight-only{display:block}
+@media(max-width:1559px){.sn{position:relative;right:auto;top:auto;width:auto;max-width:34ch;margin:18px auto 0 auto;display:block;padding:0 max(5vw,16px);box-sizing:content-box}
+  .sn.sight-only{display:none}body.sight .sn.sight-only{display:block}}
+@media(max-width:1559px){.sn{margin-left:auto;margin-right:max(5vw,16px);text-align:right}}
+
+/* the Sight */
+.sightb{position:fixed;top:12px;right:150px;z-index:40;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #4a4060;background:rgba(22,18,31,.86);color:#efeaf7;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
+.sightb svg{width:22px;height:22px}
+.sightb .iris{transition:r .4s,fill .4s}
+.sightb[aria-pressed=true]{border-color:#ae90ff;box-shadow:0 0 18px rgba(174,144,255,.55)}
+.sightb:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
+@media(max-width:620px){.sightb span{display:none}.sightb{right:72px;padding:0 12px}}
+#sightc{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .9s}
+body.sight #sightc{opacity:1}
+body.sight::after{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(60,30,120,.35) 100%);mix-blend-mode:screen}
+body.sight .gw{border-bottom-color:#ae90ff;text-shadow:0 0 10px rgba(174,144,255,.8)}
+body.sight #map,body.sight #v2svg,body.sight #bqv{filter:drop-shadow(0 0 6px rgba(174,144,255,.45))}
+.ripple{position:fixed;z-index:31;pointer-events:none;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #ae90ff;animation:rip 1.1s ease-out forwards}
+@keyframes rip{to{transform:scale(140);opacity:0}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;z-index:45;transform:translate(-50%,20px);max-width:min(480px,calc(100vw - 32px));padding:12px 18px;border-radius:14px;border:1px solid #4a4060;background:rgba(22,18,31,.97);color:#efeaf7;font:400 17px/1.35 Kalam,cursive;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* rule of three: the chalk circle */
+.chalk{position:absolute;left:-9%;top:-48%;width:118%;height:196%;pointer-events:none;overflow:visible}
+.chalk path{fill:none;stroke:#efeaf7;stroke-width:2.2;stroke-linecap:round;opacity:.85;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease-in-out forwards;filter:drop-shadow(0 0 4px rgba(239,234,247,.6))}
+.chalk path:nth-child(2){animation-delay:.9s;stroke:#ae90ff}
+@keyframes draw{to{stroke-dashoffset:0}}
+.knock{display:inline-block;animation:knock .25s}
+@keyframes knock{30%{transform:translateY(2px) scale(.98)}}
+
+/* dust bunnies */
+.dust{position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none}
+.dust i{position:absolute;bottom:6px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 40% 40%,#8a7fa6,#4a4060 70%,transparent 72%);filter:blur(.4px);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.dust i::before,.dust i::after{content:"";position:absolute;top:38%;width:2px;height:2px;border-radius:50%;background:#efeaf7}
+.dust i::before{left:32%}.dust i::after{left:58%}
+
+/* goblin haggler */
+.gob{display:flex;gap:10px;align-items:center;margin-top:8px;min-height:44px}
+.gob svg{flex:none;width:40px;height:40px;transition:transform .3s}
+.gob.sting svg{animation:sting .5s}
+@keyframes sting{25%{transform:rotate(-12deg) scale(1.15)}75%{transform:rotate(10deg)}}
+.gob p{margin:0;font:400 16px/1.3 Kalam,cursive;color:var(--ink)}
+
+/* fine print */
+.cq3{font-size:8px;fill:#ae90ff;opacity:0;transition:opacity .6s}
+.ctr:hover .cq3,.ctr:focus .cq3,body.sight .cq3{opacity:.95}
+.ctr{cursor:help}
+
+/* balance stamp */
+.v2out{position:relative}
+.stamp{position:absolute;right:4px;top:-6px;font:700 15px/1 Cinzel,Georgia,serif;letter-spacing:.06em;padding:6px 10px;border:2.5px solid currentColor;border-radius:6px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
+.stamp.ys{color:#62d08f}.stamp.no{color:#ff6f86}.stamp.im{color:#e8c46a}
+.stamp.thud{animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thud{0%{transform:rotate(-9deg) scale(2.2);opacity:0}100%{transform:rotate(-9deg) scale(1);opacity:.9}}
+.v2out .big{padding-right:128px}
+
+/* settle up */
+#tab{background:var(--hbg);color:var(--hink);text-align:center}
+#tab .lede{margin:0 auto;color:#b9b1c9}
+.rc2w{position:relative;max-width:420px;margin:24px auto 0;padding:22px 24px 26px;background:#efeaf7;color:#1a1622;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);text-align:left;font-size:16px;--z:linear-gradient(135deg,transparent 6px,#efeaf7 0) 0 0/12px 12px repeat-x;transform:rotate(-1deg)}
+.rc2w::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#efeaf7 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,#efeaf7 0) 0 0/14px 10px repeat-x}
+.rc2w h3{font:700 18px/1.2 Cinzel,Georgia,serif;text-align:center;margin:0 0 4px;color:#1a1622}
+.rc2w .sub{text-align:center;font-size:13px;color:#5d566b;margin:0 0 12px}
+.rc2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border-top:1px dashed #8a7fa6;padding-top:10px}
+.rc2 span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.rc2 .tot{border-top:1px dashed #8a7fa6;padding-top:6px;margin-top:4px;font-weight:700}
+.rc2 .inh{color:#8a3a50;font-style:italic}
+.stamp2{position:absolute;right:14px;top:14px;font:700 24px/1 Cinzel,Georgia,serif;padding:6px 12px;border:3px solid currentColor;border-radius:8px;transform:rotate(-12deg);opacity:0}
+.stamp2.on{opacity:.85;animation:thud .5s cubic-bezier(.3,1.6,.5,1)}
+.stamp2.s-paid{color:#2a8a4c}.stamp2.s-owed{color:#c23149}.stamp2.s-nil{color:#6a5e86}
+#payw{justify-content:center;margin-top:22px}
+#payw button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #4a4060;background:transparent;color:#efeaf7;font-size:15.5px;cursor:pointer}
+#payw button:hover{border-color:#ae90ff}
+#payo{font:400 19px/1.4 Kalam,cursive;color:#efeaf7;max-width:46ch;margin:16px auto 0;min-height:2.8em}
+
+@media(prefers-reduced-motion:reduce){.thr-b .thr-i,.fnd::before{animation:none}.sn{transition:opacity .3s}.chalk path{animation-duration:.01s}.stamp.thud,.stamp2.on{animation:none}.ripple{display:none}}
+</style>
+
+<button class="sightb" id="sightb" aria-pressed="false" title="Open the Sight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="iris" cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>The Sight</span></button>
+<canvas id="sightc" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $=s=>document.querySelector(s);
+  let tt=0;const toast=(m,ms=4200)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)};
+
+  /* ---- margin notes. Original lines, in the spirit of Verona's annotated notes. ---- */
+  const GOB='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 16 L1 9 L11 13 Z M34 16 L39 9 L29 13 Z" fill="#62d08f"/><circle cx="20" cy="20" r="13" fill="#62d08f"/><circle cx="15" cy="18" r="3.2" fill="#fff"/><circle cx="25" cy="18" r="3.2" fill="#fff"/><circle cx="15.6" cy="18.4" r="1.6" fill="#16121f"/><circle cx="24.4" cy="18.4" r="1.6" fill="#16121f"/><path d="M13 26 Q20 31 27 26" stroke="#16121f" stroke-width="1.6" fill="none"/><path d="M16 26.6 L17 28.6 L18 26.9 M22 26.9 L23 28.6 L24 26.6" fill="#fff"/></svg>';
+  const TITLES=['a goblin','His Lumpship','Lord Underbridge','Sir Pocketlint','the Esteemed Toenail','Grand High Nobody','Duke of the Drain','a goblin, again'];
+  const N=[
+    ['top','gob','Free guide? Nothing’s free. Read the <u>bottom</u> of the page.',-3],
+    ['v2','pen','Draw it in chalk first. Chalk forgives. Ink <u>doesn’t</u>.',2],
+    ['story','gob','Every dot is somebody who thought they’d found a loophole.',-2],
+    ['ladder','pen','The more of them agree, the less you can argue. Bring snacks anyway.',3],
+    ['spent','pen','Spirit refills. Self recovers. Soul <u>doesn’t</u>. Underline that twice.',-2],
+    ['bonds','pen','A familiar is not a pet. Mine wants that on record.',2],
+    ['price','gob','Haggle! Haggle more! No, not like that.',-3],
+    ['when','pen','Read the second ink. Then look for a <u>third</u>.',2],
+    ['others','pen','Somebody always pays. Check it isn’t the neighbours.',-2],
+    ['karma','gob','The books are always open. Yours are a mess. I peeked.',3],
+    ['contain','pen','It’s a ditch, not a wall. Ditches <u>fill</u>.',-2],
+    ['places','pen','Never stay anywhere it is always spring.',2],
+    ['fails','gob','Five ways to be ruined! Collect them all.',-3],
+    ['dnd','gob','Your table has dice? Give me one. Fair trade. Fair-ish.',2],
+    ['tab','gob','My favourite part.',-4],
+    /* under the Sight only */
+    ['top','eye','You were never the only one reading this page.',1,1],
+    ['v2','eye','The dotted ring has been turning the whole time. You only now noticed.',-1,1],
+    ['karma','eye','Every lie you didn’t tell is written here too, in a lighter hand.',1,1],
+    ['places','eye','This page is a place. You have been flowing through it.',-1,1],
+    ['sources','eye','Thank you for paying attention. Attention is the oldest currency.',1,1]
+  ];
+  const WHO={gob:['#62d08f',()=>TITLES[0]],pen:['#ae90ff',()=>'the practitioner, in pencil'],eye:['#d9ccff',()=>'something, under the Sight']};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
+  N.forEach(([id,w,t,r,sight])=>{const sec=document.getElementById(id);if(!sec)return;const d=document.createElement('aside');
+    d.className='sn'+(sight?' sight-only':'');d.style.setProperty('--r',r+'deg');d.style.setProperty('--c',WHO[w][0]);
+    d.innerHTML=(w==='gob'?GOB:'')+`<span class="who">${WHO[w][1]()}</span>${t}`;
+    (id==='top'||id==='story'||id==='v2'||id==='when')?sec.insertBefore(d,sec.children[1]||null):sec.appendChild(d);
+    if(RM)d.classList.add('in');else io.observe(d)});
+  /* goblin names re-roll, as goblin names do */
+  let ti=0;document.addEventListener('mouseover',e=>{const w=e.target.closest('.sn .who');if(!w||w.parentNode.style.getPropertyValue('--c')!=='#62d08f'||w.dataset.busy)return;
+    w.dataset.busy=1;ti=(ti+1)%TITLES.length;w.textContent=TITLES[ti];setTimeout(()=>delete w.dataset.busy,400)});
+
+  /* ---- the Sight: motes and the threads between named things ---- */
+  const sb=$('#sightb'),cv=$('#sightc'),cx=cv.getContext('2d');let on=false,raf=0,motes=[];
+  const fit=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};
+  const mk=()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,p:Math.random()*6.28});
+  const frame=t=>{cx.clearRect(0,0,innerWidth,innerHeight);
+    const els=[...document.querySelectorAll('.gw,.sn.in,h2,.tt')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<innerHeight&&b.width).slice(0,24);
+    cx.lineWidth=1.4;const n=els.length;
+    for(let i=0;i<n;i++){const a=els[i],b=els[(i*5+3)%n];if(a===b)continue;const ax=a.left+a.width/2,ay=a.top+a.height/2,bx=b.left+b.width/2,by=b.top+b.height/2,mx=(ax+bx)/2+Math.sin(t/1400+i)*90,my=Math.min(ay,by)-60-Math.abs(ax-bx)*.15;
+      const g=cx.createLinearGradient(ax,ay,bx,by);const s=(Math.sin(t/900+i)+1)/2;g.addColorStop(0,'rgba(174,144,255,.08)');g.addColorStop(Math.max(.01,Math.min(.99,s)),'rgba(220,205,255,.85)');g.addColorStop(1,'rgba(174,144,255,.08)');
+      cx.strokeStyle=g;cx.beginPath();cx.moveTo(ax,ay);cx.quadraticCurveTo(mx,my,bx,by);cx.stroke()}
+    motes.forEach(m=>{m.y-=m.v;m.x+=Math.sin(t/1600+m.p)*.3;if(m.y<-4){m.y=innerHeight+4;m.x=Math.random()*innerWidth}
+      cx.fillStyle=`rgba(217,204,255,${.35+.35*Math.sin(t/500+m.p)})`;cx.beginPath();cx.arc(m.x,m.y,m.r,0,6.283);cx.fill()});
+    if(on)raf=requestAnimationFrame(frame)};
+  let first=true;
+  const setSight=(v,ev)=>{on=v;document.body.classList.toggle('sight',v);sb.setAttribute('aria-pressed',v);sb.title=v?'Close the Sight':'Open the Sight';
+    cancelAnimationFrame(raf);
+    if(v){fit();motes=Array.from({length:RM?0:70},mk);if(!RM){raf=requestAnimationFrame(frame);const b=(ev&&ev.clientX!=null&&ev.clientX)?ev:sb.getBoundingClientRect();const r=document.createElement('i');r.className='ripple';r.style.left=(ev&&ev.clientX||b.left+20)+'px';r.style.top=(ev&&ev.clientY||b.top+20)+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),1200)}else frame(0);
+      if(first){first=false;toast('The Sight opens. Everything named is connected to everything else. Some notes were only ever visible like this.',5200)}}
+    else cx.clearRect(0,0,innerWidth,innerHeight)};
+  sb.addEventListener('click',e=>setSight(!on,e));addEventListener('resize',()=>on&&fit());
+  if(RM)addEventListener('scroll',()=>on&&frame(0),{passive:true});
+
+  /* ---- rule of three: say it thrice and it binds ---- */
+  const h1=$('#h1');let knocks=[],bound=false;
+  h1.addEventListener('click',()=>{if(bound){toast('Already bound. It doesn’t come undone by clicking.');return}
+    const n=performance.now();knocks=knocks.filter(k=>n-k<1800);knocks.push(n);h1.classList.remove('knock');void h1.offsetWidth;h1.classList.add('knock');
+    if(knocks.length===1)toast('Once is an accident.',1600);
+    else if(knocks.length===2)toast('Twice is a coincidence…',1600);
+    else{bound=true;h1.insertAdjacentHTML('beforeend','<svg class="chalk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 6 C82 6 98 26 98 50 C98 76 78 94 50 94 C20 94 2 76 2 50 C2 24 20 8 52 7"/><path pathLength="1" d="M50 14 C76 14 90 30 90 50 C90 70 74 86 50 86 C26 86 10 70 10 50 C10 30 24 15 47 14"/></svg>');
+      toast('Said three times, it binds. You’re Awakened now: open the Sight, top right.',6000);
+      window.jpDrift&&jpDrift('awake',3);setTimeout(()=>{if(!on)sb.animate([{boxShadow:'0 0 0 0 rgba(174,144,255,.9)'},{boxShadow:'0 0 0 18px rgba(174,144,255,0)'}],{duration:900,iterations:3})},800)}});
+
+  /* ---- dust bunnies: the lowest goblins, easily startled ---- */
+  const top=$('#top');if(top){const d=document.createElement('div');d.className='dust';d.setAttribute('aria-hidden','true');
+    d.innerHTML=Array.from({length:9},(_,i)=>`<i style="left:${6+i*10.5+Math.random()*4}%;--s:${8+Math.random()*9}px"></i>`).join('');top.appendChild(d);
+    const bs=[...d.children];top.addEventListener('pointermove',e=>{bs.forEach(b=>{const r=b.getBoundingClientRect(),dx=r.left+r.width/2-e.clientX,dy=r.top-e.clientY,dist=Math.hypot(dx,dy);
+      b.style.transform=dist<110?`translate(${Math.sign(dx||1)*(120-dist)*.9}px,${-Math.max(0,60-dist*.4)}px) rotate(${Math.sign(dx)*30}deg)`:''})});
+    top.addEventListener('pointerleave',()=>bs.forEach(b=>b.style.transform=''))}
+
+  /* ---- the goblin at the haggling table. The third time always stings. ---- */
+  const hag=document.getElementById('hag');
+  if(hag){const g=document.createElement('div');g.className='gob';g.innerHTML=GOB+'<p id="gobl">You’re not going to haggle? Wonderful. For me.</p>';hag.closest('.pg').appendChild(g);
+    const L=['You’re not going to haggle? Wonderful. For me.','Fine. One coin off. Don’t tell anyone.','Two rounds! You drive a hard bargain. I hate it.','Third time. You know what happens the third time.','Now we’re both tired. Tired is a price too.','Five rounds. I’m adding a sandwich to the bill, out of spite.'];
+    hag.addEventListener('input',()=>{const v=+hag.value;document.getElementById('gobl').textContent=L[v];g.classList.toggle('sting',v===3);if(v===3){g.classList.remove('sting');void g.offsetWidth;g.classList.add('sting')}})}
+
+  /* ---- settle up ---- */
+  const NM={price:'The price tag',karma:'The ledger',contain:'Containment',knot:'Places',chart:'Your practice',awake:'Awakening fee'};
+  const rc=$('#rc2'),st2=$('#st2'),po=$('#payo');let deferred=0;
+  const render=()=>{if(!rc)return;const D=window.DR||{},rows=Object.entries(D).filter(e=>e[1]>0),tot=Math.round(rows.reduce((a,e)=>a+e[1],0));
+    let h=rows.length?rows.map(([k,v])=>`<span>${NM[k]||k}</span><span>${Math.round(v)}</span>`).join(''):'<span>Nothing yet. Suspicious.</span><span>0</span>';
+    if(deferred){h+=[1,2,3].map(i=>`<span class="inh">Inherited by grandchild ${i}</span><span class="inh">${deferred*Math.pow(3,i-1)}</span>`).join('')}
+    h+=`<span class="tot">Total owed</span><span class="tot">${deferred?'∞, eventually':tot}</span>`;rc.innerHTML=h;return tot};
+  document.addEventListener('drift',()=>{if(!deferred){st2.className='stamp2';render()}});render();
+  const stamp=(t,c)=>{st2.textContent=t;st2.className='stamp2 '+c;void st2.offsetWidth;st2.classList.add('on')};
+  $('#payw')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const tot=render(),how=b.dataset.p;
+    if(!tot&&!deferred){stamp('NIL','s-nil');po.textContent='Nothing to settle. Either you were careful, or you didn’t touch anything. The goblin suspects the second.';return}
+    const wipe=()=>{deferred=0;window.DR={};document.dispatchEvent(new Event('drift'));render()};
+    if(how==='self'){wipe();stamp('PAID','s-paid');po.textContent='Paid. You feel thinner, in a way that has nothing to do with weight. The glass clears.'}
+    else if(how==='proxy'){wipe();stamp('PAID','s-paid');po.textContent='A calm cat sits in for you. It looks at you like it knows exactly what you did. The glass clears; the cat does not forget.'}
+    else{deferred=deferred||tot;render();stamp('OWED','s-owed');po.textContent=`Deferred. It’s ${tot*10} now, and it has your grandchildren’s names on it. The goblin is delighted.`}});
 }
 </script>
 
