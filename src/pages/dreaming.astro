@@ -1,0 +1,68 @@
+---
+// Hidden doodle space. Not linked from anywhere on the site; noindex. Pages under public/dreaming/ are served as-is.
+const pages = [
+  { href: '/dreaming/who-pays-for-magic/', title: 'Who pays for magic?', note: 'A field guide to magic systems' },
+];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Dreaming</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: dark; --bg: #110e18; --ink: #ece8f4; --mute: #a9a2b8; --line: #2e2a3c; --acc: #ae90ff; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+      main { max-width: 900px; margin: 0 auto; padding: 48px 20px; }
+      h1 { font: 700 36px/1.1 Georgia, serif; margin: 0 0 6px; }
+      p { color: var(--mute); margin: 0 0 24px; }
+      ul { list-style: none; padding: 0; margin: 0 0 40px; display: grid; gap: 10px; }
+      a { display: block; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+      a:hover, a:focus-visible { border-color: var(--acc); outline: none; }
+      a small { display: block; color: var(--mute); }
+      .pad { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+      .pad button, .pad input { min-height: 38px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 0 14px; font: inherit; font-size: 15px; cursor: pointer; }
+      .pad input { padding: 0 4px; width: 46px; }
+      canvas { display: block; width: 100%; height: 60vh; border: 1px dashed var(--line); border-radius: 12px; touch-action: none; cursor: crosshair; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Dreaming</h1>
+      <p>Doodles and half-built ideas.</p>
+      <ul>
+        {pages.map((p) => <li><a href={p.href}>{p.title}<small>{p.note}</small></a></li>)}
+      </ul>
+      <div class="pad">
+        <input type="color" id="ink" value="#ae90ff" aria-label="Pen colour" />
+        <button id="clear">Clear</button>
+        <button id="save">Save PNG</button>
+      </div>
+      <canvas id="c" aria-label="Doodle pad"></canvas>
+    </main>
+    <script is:inline>
+      // shortcut: the doodle lives in this browser's localStorage only, upgrade to a real store if it needs to sync.
+      const c = document.getElementById('c'), x = c.getContext('2d'), ink = document.getElementById('ink'), KEY = 'jp-dreaming';
+      let ready = false;
+      const fit = () => {
+        const keep = ready ? c.toDataURL() : localStorage.getItem(KEY), r = devicePixelRatio || 1;
+        ready = true;
+        c.width = c.clientWidth * r; c.height = c.clientHeight * r;
+        x.scale(r, r); x.lineCap = x.lineJoin = 'round'; x.lineWidth = 3;
+        if (keep) { const i = new Image(); i.onload = () => x.drawImage(i, 0, 0, c.clientWidth, c.clientHeight); i.src = keep; }
+      };
+      let down = false;
+      const pt = (e) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+      c.addEventListener('pointerdown', (e) => { down = true; c.setPointerCapture(e.pointerId); x.strokeStyle = ink.value; x.beginPath(); x.moveTo(...pt(e)); });
+      c.addEventListener('pointermove', (e) => { if (!down) return; x.lineTo(...pt(e)); x.stroke(); });
+      const end = () => { if (!down) return; down = false; try { localStorage.setItem(KEY, c.toDataURL()); } catch (e) {} };
+      c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+      document.getElementById('clear').onclick = () => { x.clearRect(0, 0, c.width, c.height); localStorage.removeItem(KEY); };
+      document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'doodle.png'; a.href = c.toDataURL(); a.click(); };
+      addEventListener('resize', fit); fit();
+    </script>
+  </body>
+</html>

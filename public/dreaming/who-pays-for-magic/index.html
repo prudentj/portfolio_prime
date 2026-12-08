@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Pays for Magic</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: curious, a little arcane, clear like a good rulebook sidebar
+   IDEA: a summoning circle from a grimoire, used as an economics diagram
+   PICTURE: a quartered wheel (will x stance) with the self at its centre and each danger at its corners
+   COLOUR and TYPE: night-ink field; teal, green, crimson, violet for the four quadrants; Cinzel + Source Sans 3
+   LAYOUT: wheel band, will slider, dangers, grain panels, steward loop, five axes, translations, ledger */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110e18);--ink:light-dark(#1a1622,#ece8f4);--mute:light-dark(#5d566b,#a9a2b8);--line:light-dark(#dcd6e6,#2e2a3c);--card:light-dark(#f6f4fa,#1a1724);--ex:light-dark(#0b7f86,#3fc6c9);--st:light-dark(#2a8a4c,#62d08f);--do:light-dark(#c23149,#ff6f86);--xc:light-dark(#5a35c9,#ae90ff);--se:light-dark(#6b6478,#cfc7de);--hbg:#16121f;--hink:#efeaf7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+p{margin:.5em 0;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--card)}
+.lede{color:var(--mute)}
+.scroll{overflow-x:auto}
+.note{color:var(--mute);font-size:15.5px;margin-top:14px;max-width:72ch}
+svg text{font-family:"Source Sans 3",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--xc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hbg);color:var(--hink)}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero .lede{color:#b9b1c9;max-width:62ch}
+.sig{margin:6px auto 0;max-width:840px}
+.sig svg{display:block;width:100%;min-width:540px;height:auto}
+.ring{fill:none;stroke:#4a4060;stroke-width:1.2;stroke-dasharray:2 7}
+.edge{fill:none;stroke:#5e5378;stroke-width:1.4}
+.ax{stroke:#6a5e86;stroke-width:1.4}
+.q{fill-opacity:.17}
+.qe{fill:#3fc6c9}.qs{fill:#62d08f}.qd{fill:#ff6f86}.qx{fill:#ae90ff}
+.qt{font-family:Cinzel,Georgia,serif!important;font-size:18px;font-weight:700;fill-opacity:.9}
+.sm{font-size:13px;fill:#cfc7de}
+.axl{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#efeaf7}
+.dg2{font-size:13px;font-style:italic;fill-opacity:.85}
+.glow{animation:pulse 5s ease-in-out infinite;transform-origin:380px 330px}
+@keyframes pulse{50%{opacity:.4}}
+.inev{fill:#efeaf7;fill-opacity:.06;stroke:#8a7fa6;stroke-width:1.2;stroke-dasharray:4 5}
+.mapctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px}
+.mapctl button,.mapctl select{min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid #4a4060;background:transparent;color:#efeaf7;font:inherit;font-size:15px}
+.mapctl select{background:#16121f;padding-right:10px}
+.mapctl select:disabled{opacity:.45}
+.mapctl button[aria-pressed=true]{background:#efeaf7;color:#16121f;border-color:#efeaf7}
+.mapctl .sep{width:1px;height:26px;background:#4a4060;margin:0 4px}
+.dt{cursor:pointer;stroke:#16121f;stroke-width:1.5;transition:opacity .2s}
+.dt:hover,.dt:focus{stroke:#efeaf7;stroke-width:2.5;outline:none}
+.dt.pd{stroke-width:1}
+.dl{font-size:11.5px;fill:#efeaf7;pointer-events:none;paint-order:stroke;stroke:#16121f;stroke-width:3px;stroke-linejoin:round}
+.maphint{color:#b9b1c9;font-size:15px;margin:8px auto 0;max-width:840px;text-align:center}
+#tip{position:fixed;z-index:30;pointer-events:none;max-width:270px;background:#1d1828;color:#efeaf7;border:1px solid #4a4060;border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:15px}
+#tip .m{color:#b9b1c9;font-size:13px}
+</style>
+<style>
+#map{overflow:hidden}
+.js #map .g{opacity:0;transition:opacity .6s}
+.js #map.v-gL #gL,.js #map.v-gB #gB,.js #map.v-gV #gV,.js #map.v-gH #gH,.js #map.v-gQ #gQ,.js #map.v-gT #gT,.js #map.v-gS #gS,.js #map.v-gI #gI,.js #map.v-gD #gD,.js #map.v-gR #gR,.js #map.v-gG #gG,.js #map.v-gY #gY,.js #map.v-gPex #gPex,.js #map.v-gPst #gPst,.js #map.v-gPxc #gPxc,.js #map.v-gPdo #gPdo,.js #map.v-gD #gDi{opacity:1}
+.q{transition:fill-opacity .5s}
+#gT text{transition:opacity .5s}
+.js #map .dt{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .45s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.js #map .dl{opacity:0;transition:opacity .4s}
+.dt.pd{fill-opacity:.55}
+.js #map.v-ex .dt.ex:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.v-ft .dt.ex.ft:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.v-self .dt.q-se,.js #map.v-inev .dt.q-iv,.js #map.v-pd .dt.pd{opacity:1;transform:none}
+.js #map.v-lab.v-ex .dl.ex:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.v-lab.v-ft .dl.ex.ft:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.v-lab.v-self .dl.q-se,.js #map.v-lab.v-inev .dl.q-iv,.js #map.v-lab.v-pd .dl.pd{opacity:1}
+#map.hl-ex .q:not(.qe){fill-opacity:.05}#map.hl-ex .q.qe{fill-opacity:.34}#map.hl-ex #gT text:not(.qe){opacity:.25}.js #map.hl-ex .dt.ex:is(.q-st,.q-xc,.q-do){opacity:.14}.js #map.hl-ex .dl:is(.q-st,.q-xc,.q-do){opacity:0!important}
+#map.hl-st .q:not(.qs){fill-opacity:.05}#map.hl-st .q.qs{fill-opacity:.34}#map.hl-st #gT text:not(.qs){opacity:.25}.js #map.hl-st .dt.ex:is(.q-ex,.q-xc,.q-do){opacity:.14}.js #map.hl-st .dl:is(.q-ex,.q-xc,.q-do){opacity:0!important}
+#map.hl-xc .q:not(.qx){fill-opacity:.05}#map.hl-xc .q.qx{fill-opacity:.34}#map.hl-xc #gT text:not(.qx){opacity:.25}.js #map.hl-xc .dt.ex:is(.q-ex,.q-st,.q-do){opacity:.14}.js #map.hl-xc .dl:is(.q-ex,.q-st,.q-do){opacity:0!important}
+#map.hl-do .q:not(.qd){fill-opacity:.05}#map.hl-do .q.qd{fill-opacity:.34}#map.hl-do #gT text:not(.qd){opacity:.25}.js #map.hl-do .dt.ex:is(.q-ex,.q-st,.q-xc){opacity:.14}.js #map.hl-do .dl:is(.q-ex,.q-st,.q-xc){opacity:0!important}
+#map.hl-se .q,#map.hl-iv .q{fill-opacity:.06}#map.hl-se #gT text,#map.hl-iv #gT text{opacity:.25}.js #map.hl-se .dt.ex:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.hl-iv .dt.ex:is(.q-ex,.q-st,.q-do,.q-xc,.q-se){opacity:.14}.js #map.hl-se .dl:is(.q-ex,.q-st,.q-do,.q-xc),.js #map.hl-iv .dl:is(.q-ex,.q-st,.q-do,.q-xc,.q-se){opacity:0!important}
+
+.spn3{transform-box:view-box;transform-origin:350px 330px;animation:spin2 50s linear infinite}
+.lyfloat{animation:bob 4s ease-in-out infinite}
+.soulc2{transform-box:fill-box;transform-origin:center;animation:sov 4s ease-in-out infinite}
+.lysym{fill:#efeaf7;stroke:#16121f;stroke-width:2;stroke-linejoin:round;animation:litfill 4.2s ease-in-out infinite}
+.spn2{transform-box:view-box;transform-origin:380px 330px;animation:spin2 40s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.sfd{fill:#efeaf7;animation:ebb 4s ease-in-out infinite}
+@keyframes ebb{50%{opacity:.2}}
+.soulc{transform-box:fill-box;transform-origin:center;animation:sov 4s ease-in-out infinite}
+.lyl polyline{fill:none;stroke:#8a7fa6;stroke-width:.8;stroke-dasharray:1.5 2}
+.lyN{font-family:Cinzel,Georgia,serif!important;font-size:9px;font-weight:700;letter-spacing:.05em}
+.lyS{font-size:6.3px;fill:#cfc7de}
+.bsil{fill:#2a2238;stroke:#8a7fa6;stroke-width:3}
+.bdN{font-size:7px;font-weight:700;letter-spacing:.06em;fill:#efeaf7}
+.bdS{font-size:5.8px;font-style:italic;fill:#b9b1c9}
+.bld{fill:none;stroke:#8a7fa6;stroke-width:.7;stroke-dasharray:1.2 1.8}
+.bic2{fill:#efeaf7;stroke:#16121f;stroke-width:2;stroke-linejoin:round}
+.bdp{animation:lit 6.3s ease-in-out infinite;animation-delay:inherit}
+.bdp .bic2,.bdp .bld,.bdp text{animation:inherit;animation-name:none}
+@keyframes lit{0%,4%{opacity:.5}9%,18%{opacity:1}26%,100%{opacity:.5}}
+.bdp .bic2{animation:litfill 6.3s ease-in-out infinite;animation-delay:inherit}
+@keyframes litfill{9%,18%{fill:#ae90ff}}
+
+.js #map.v-gX #gX{opacity:1}
+.js #map.v-gZ #gZ{opacity:1}
+.js #map.v-gX #gS text{opacity:0}
+#gS circle{vector-effect:non-scaling-stroke;transition:stroke-opacity .6s}
+.js #map.v-dep #gS circle{stroke-opacity:.18}
+#gS text{transition:opacity .4s}
+.xsoul2{transform-box:fill-box;transform-origin:center;animation:soulp 2.6s ease-in-out infinite;transition:opacity .6s}
+@keyframes soulp{50%{transform:scale(1.22)}}
+.js #map.v-dep .xsoul2{opacity:0}
+.xbody{fill:#2a2238;stroke:#cfc7de;stroke-width:3}
+.xspirit{transform-box:view-box;transform-origin:380px 330px;animation:spin2 50s linear infinite;transition:opacity .6s}
+.sdc{display:none}
+.sds{fill:#efeaf7;stroke:#16121f;stroke-width:1.5;stroke-linejoin:round;animation:ebb 4s ease-in-out infinite;animation-delay:var(--e)}
+.js #map.v-dep .sds{animation:litfill 4.2s ease-in-out infinite;animation-delay:var(--l);stroke-width:2}
+.sds{transition:opacity .5s}
+.js #map:is(.v-dp0,.v-dp1,.v-dp2,.v-dp3,.v-dp4,.v-dp5,.v-dp6) .sds{opacity:.22;animation:none}
+.js #map:is(.v-dp0,.v-dp1,.v-dp2,.v-dp3,.v-dp4,.v-dp5,.v-dp6) .xd{opacity:.3}
+.xd{transition:opacity .5s}.xd .dN{transition:fill .5s}
+.js #map.v-dp0 .sdot[data-i="0"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp0 .xd[data-i="0"]{opacity:1}
+.js #map.v-dp0 .xd[data-i="0"] .dN{fill:#ae90ff}
+.js #map.v-dp1 .sdot[data-i="1"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp1 .xd[data-i="1"]{opacity:1}
+.js #map.v-dp1 .xd[data-i="1"] .dN{fill:#ae90ff}
+.js #map.v-dp2 .sdot[data-i="2"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp2 .xd[data-i="2"]{opacity:1}
+.js #map.v-dp2 .xd[data-i="2"] .dN{fill:#ae90ff}
+.js #map.v-dp3 .sdot[data-i="3"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp3 .xd[data-i="3"]{opacity:1}
+.js #map.v-dp3 .xd[data-i="3"] .dN{fill:#ae90ff}
+.js #map.v-dp4 .sdot[data-i="4"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp4 .xd[data-i="4"]{opacity:1}
+.js #map.v-dp4 .xd[data-i="4"] .dN{fill:#ae90ff}
+.js #map.v-dp5 .sdot[data-i="5"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp5 .xd[data-i="5"]{opacity:1}
+.js #map.v-dp5 .xd[data-i="5"] .dN{fill:#ae90ff}
+.js #map.v-dp6 .sdot[data-i="6"] .sds{opacity:1;fill:#ae90ff;animation:litfill 2.2s ease-in-out infinite;animation-delay:0s}
+.js #map.v-dp6 .xd[data-i="6"]{opacity:1}
+.js #map.v-dp6 .xd[data-i="6"] .dN{fill:#ae90ff}
+.gvt{transition:transform 1s cubic-bezier(.55,0,.2,1)}
+.gvt .sm{transition:opacity .6s}
+.js #map.v-axl .gvt .sm,.js #map.v-axr .gvt .sm{opacity:0}
+.js #map.v-axl .gvt{transform:translateX(-130px)}
+.js #map.v-axr .gvt{transform:translateX(130px)}
+.xlay,.xdep,.xbon{opacity:0;transition:opacity .6s}
+.js #map.v-bon .xbon{opacity:1;transition-delay:.5s}
+.xbi,.xbf,.xbd{transition:opacity .5s}
+.js #map.v-bni .xbf,.js #map.v-bni .xbd,.js #map.v-bnf .xbi,.js #map.v-bnf .xbd,.js #map.v-bnd .xbi,.js #map.v-bnf .xbd,.js #map.v-bnd .xbf{opacity:.22}
+.js #map.v-bon .sds{opacity:.3;animation:none}
+.js #map.v-bon .xd{opacity:.22}
+.js #map.v-lay .xlay{opacity:1}
+.js #map.v-dep .xdep{opacity:1;transition-delay:.7s}
+.js #map.v-dep .xspirit{opacity:.15}
+.xl,.dL{fill:none;stroke:#8a7fa6;stroke-width:.5;stroke-dasharray:1 1.4}
+.xN{font-family:Cinzel,Georgia,serif!important;font-size:6.5px;font-weight:700;letter-spacing:.05em}
+.xS{font-size:4.6px;fill:#cfc7de}
+.dN{font-size:3.3px;font-weight:700;letter-spacing:.05em;fill:#efeaf7}
+.dS{font-size:2.6px;font-style:italic;fill:#b9b1c9}
+.dL{stroke-width:.3;stroke-dasharray:.6 .8}
+.dic{fill:#efeaf7;stroke:#16121f;stroke-width:2;stroke-linejoin:round;animation:litfill 4.2s ease-in-out infinite}
+#gY{transform-box:view-box;transform-origin:380px 330px}
+.band-r{fill:#efeaf7}
+.rl{font-family:Cinzel,Georgia,serif!important;font-size:22px;font-weight:700;fill:#efeaf7;fill-opacity:.9}
+.rls{font-size:13px;fill:#cfc7de}
+.spk{fill:#efeaf7;fill-opacity:.7;animation:drift 5s ease-in-out infinite}
+@keyframes drift{25%{transform:translate(6px,-4px)}50%{transform:translate(-3px,6px)}75%{transform:translate(-6px,-2px)}}
+.cnl{fill:#efeaf7;fill-opacity:.85;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.sov{fill:#efeaf7;transform-box:fill-box;transform-origin:center;animation:sov 3.2s ease-in-out infinite}
+@keyframes sov{50%{transform:scale(1.18)}}
+.fw{stroke:#efeaf7;stroke-opacity:.22;stroke-width:1.5;stroke-dasharray:14 12;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.ag{animation:shake .45s linear infinite}@keyframes shake{25%{transform:translate(3px,-2px)}75%{transform:translate(-1px,2px)}}
+.wg{animation:glide 1.6s ease-in-out infinite}@keyframes glide{50%{transform:translateX(16px)}}
+.pl{fill:none;stroke-width:1.5;stroke-opacity:.5;stroke-dasharray:3 5}
+@media (prefers-reduced-motion:reduce){#map [id^=gP] circle{display:none}}
+.mini{position:absolute;top:12px;right:8px;width:52px;opacity:0;transition:opacity .4s;pointer-events:none}
+.mini[data-hl]:not([data-hl=""]){opacity:1}
+.mini path,.mini circle,.mini rect{fill:#efeaf7;fill-opacity:.16;transition:fill .3s,fill-opacity .3s}
+.mini[data-hl=ex] .m-ex{fill:#3fc6c9;fill-opacity:1}.mini[data-hl=st] .m-st{fill:#62d08f;fill-opacity:1}.mini[data-hl=xc] .m-xc{fill:#ae90ff;fill-opacity:1}.mini[data-hl=do] .m-do{fill:#ff6f86;fill-opacity:1}.mini[data-hl=se] .m-se,.mini[data-hl=iv] .m-iv{fill-opacity:1}
+.story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:clamp(16px,3vw,56px);max-width:none;margin:0 auto}
+.stick{position:sticky;top:0;align-self:start;display:flex;align-items:flex-start;justify-content:center;padding-top:16px}
+.stick svg#map{display:block;width:100%;height:calc(100vh - 28px)}
+.stp{min-height:80vh;display:flex;align-items:flex-start}
+.stp:first-child{min-height:55vh;padding-top:8vh}
+.stp:last-child{min-height:90vh}
+.card{background:#1d1828;border:1px solid #3a3150;border-radius:16px;padding:22px 24px;transition:border-color .4s,box-shadow .4s}
+.stp.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
+.card .k{font-size:13px;font-weight:700;color:#b9b1c9;letter-spacing:.03em}
+.card h3{font-size:22px;margin:0 0 8px;color:#efeaf7}.card .k+h3{margin-top:6px}
+.card p{margin:.4em 0 0;color:#d8d1e6;font-size:16.5px}
+.card .c{font-weight:700}
+.skip{display:inline-block;margin-top:14px;color:#b9b1c9;font-size:15px}
+@media(max-width:620px){
+  .story{grid-template-columns:minmax(0,1fr);gap:0}
+  .stick{height:auto;z-index:3;background:var(--hbg);padding:6px 0 4px}
+  .stick svg#map{height:46vh}
+  .stp{min-height:62vh;align-items:flex-start}
+  .stp:first-child{min-height:40vh}
+  .card{padding:16px 18px;opacity:0;transition:opacity .3s}
+  .stp.on .card{opacity:1}
+}
+</style>
+<style>
+.js .lad2:not(.in) .mt>i{width:0!important}
+.mt>i{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.js .strata:not(.in) .sl{opacity:0;transform:translateX(-28px)}
+.sl{transition:opacity .6s,transform .6s}
+.js .selfx:not(.in) .bic{transform:scale(0)}
+.js .cre:not(.in) .dv i{width:0!important}
+.dv i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.js .dg:not(.in) article,.js .mx:not(.in) .mxd,.js .panels:not(.in) .panel{opacity:0;transform:translateY(22px)}
+.dg article,.mxd,.panel{transition:opacity .55s,transform .55s}
+.js .tx:not(.in) .cl .tt{transform:scale(0)}
+.tx .cl .tt{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.js .cg:not(.in) .d{transform:scale(0)}
+.js .loop:not(.in) svg{opacity:0;transform:translateY(20px)}
+.loop svg{transition:opacity .7s,transform .7s}
+</style>
+<style>
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.toc{position:fixed;top:12px;right:12px;z-index:40;font:15px/1.3 "Source Sans 3",system-ui,sans-serif}
+.tocb{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:99px;border:1px solid #4a4060;background:rgba(22,18,31,.86);color:#efeaf7;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tocb svg{width:16px;height:16px}
+.tocb:focus-visible,.tocl a:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
+.tocl{list-style:none;margin:8px 0 0;padding:8px;min-width:250px;border-radius:14px;border:1px solid #4a4060;background:rgba(22,18,31,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,0,0,.4);counter-reset:t}
+.tocl li{counter-increment:t}
+.tocl a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:9px;color:#d8d1e6;text-decoration:none;min-height:40px}
+.tocl a::before{content:"";width:6px;height:6px;border-radius:50%;background:#4a4060;flex:none;transition:background .2s,transform .2s}
+.tocl a:hover{background:#2a2238;color:#efeaf7}
+.tocl a.cur{color:#efeaf7;font-weight:700}
+.tocl a.cur::before{background:#ae90ff;transform:scale(1.5)}
+@media(max-width:620px){.tocb span{display:none}.tocb{padding:0 12px}.tocl{min-width:230px}}
+</style>
+<div id="tip" role="tooltip"></div>
+<nav class="toc" id="toc" aria-label="Contents">
+  <button class="tocb" id="tocb" aria-expanded="false" aria-controls="tocl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contents</span></button>
+  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li></ol>
+</nav>
+
+<header class="band hero" id="story">
+  <div class="wrap">
+    <h1>Who pays for magic?</h1>
+    <p class="lede">A field guide to magic systems, built on one question: who settles the bill? Scroll, and the map builds itself one idea at a time.</p>
+  </div>
+  <div class="story">
+    <div class="stick">
+      <svg id="map" viewBox="0 0 760 720" role="img" aria-label="A wheel split into four quadrants with practices plotted as dots. The vertical axis runs from diffuse spirits at the top, through a council in the middle, to one sovereign will at the bottom, with a strip for Inevitable forces below the wheel. The horizontal axis runs from compel on the left to accord on the right.">
+        <defs><radialGradient id="soulg"><stop offset="0%" stop-color="#ff6f86" stop-opacity=".55"/><stop offset="100%" stop-color="#ff6f86" stop-opacity="0"/></radialGradient><clipPath id="wclip"><circle cx="380" cy="330" r="250"/></clipPath></defs>
+        <defs><clipPath id="wclip"><circle cx="380" cy="330" r="250"/></clipPath></defs>
+        <circle class="ring glow" cx="380" cy="330" r="280"/>
+        <g id="wheel">
+          <g class="g" id="gQ">
+            <path class="q qe" d="M380 330 L130 330 A250 250 0 0 1 380 80 Z"/>
+            <path class="q qs" d="M380 330 L380 80 A250 250 0 0 1 630 330 Z"/>
+            <path class="q qx" d="M380 330 L630 330 A250 250 0 0 1 380 580 Z"/>
+            <path class="q qd" d="M380 330 L380 580 A250 250 0 0 1 130 330 Z"/>
+          </g>
+          <g class="g" id="gR" clip-path="url(#wclip)">
+            <rect class="band-r" x="130" y="80" width="500" height="167" fill-opacity=".05"/>
+            <rect class="band-r" x="130" y="247" width="500" height="166" fill-opacity=".1"/>
+            <rect class="band-r" x="130" y="413" width="500" height="167" fill-opacity=".17"/>
+            <circle class="spk" cx="300" cy="118" r="3" style="animation-delay:-0.00s;animation-duration:4.0s"/><circle class="spk" cx="345" cy="104" r="3" style="animation-delay:-0.37s;animation-duration:4.7s"/><circle class="spk" cx="392" cy="112" r="3" style="animation-delay:-0.74s;animation-duration:5.4s"/><circle class="spk" cx="440" cy="106" r="3" style="animation-delay:-1.11s;animation-duration:6.1s"/><circle class="spk" cx="470" cy="128" r="3" style="animation-delay:-1.48s;animation-duration:4.0s"/><circle class="spk" cx="262" cy="150" r="3" style="animation-delay:-1.85s;animation-duration:4.7s"/><circle class="spk" cx="232" cy="196" r="3" style="animation-delay:-2.22s;animation-duration:5.4s"/><circle class="spk" cx="210" cy="228" r="3" style="animation-delay:-2.59s;animation-duration:6.1s"/><circle class="spk" cx="268" cy="224" r="3" style="animation-delay:-2.96s;animation-duration:4.0s"/><circle class="spk" cx="300" cy="236" r="3" style="animation-delay:-3.33s;animation-duration:4.7s"/><circle class="spk" cx="498" cy="150" r="3" style="animation-delay:-3.70s;animation-duration:5.4s"/><circle class="spk" cx="530" cy="190" r="3" style="animation-delay:-4.07s;animation-duration:6.1s"/><circle class="spk" cx="556" cy="226" r="3" style="animation-delay:-4.44s;animation-duration:4.0s"/><circle class="spk" cx="500" cy="228" r="3" style="animation-delay:-4.81s;animation-duration:4.7s"/><circle class="spk" cx="460" cy="232" r="3" style="animation-delay:-0.18s;animation-duration:5.4s"/><circle class="spk" cx="350" cy="140" r="3" style="animation-delay:-0.55s;animation-duration:6.1s"/><circle class="spk" cx="410" cy="146" r="3" style="animation-delay:-0.92s;animation-duration:4.0s"/><circle class="spk" cx="330" cy="226" r="3" style="animation-delay:-1.29s;animation-duration:4.7s"/><circle class="spk" cx="420" cy="224" r="3" style="animation-delay:-1.66s;animation-duration:5.4s"/><circle class="spk" cx="250" cy="180" r="3" style="animation-delay:-2.03s;animation-duration:6.1s"/><circle class="spk" cx="515" cy="172" r="3" style="animation-delay:-2.40s;animation-duration:4.0s"/>
+            <text class="rl" x="380" y="178" text-anchor="middle">Diffuse</text>
+            <text class="rls" x="380" y="198" text-anchor="middle">a crowd, moved by pattern</text>
+            <circle class="cnl" cx="316" cy="292" r="8" style="animation-delay:-0.0s"/><circle class="cnl" cx="348" cy="292" r="8" style="animation-delay:-0.5s"/><circle class="cnl" cx="380" cy="292" r="8" style="animation-delay:-1.0s"/><circle class="cnl" cx="412" cy="292" r="8" style="animation-delay:-1.5s"/><circle class="cnl" cx="444" cy="292" r="8" style="animation-delay:-2.0s"/>
+            <text class="rl" x="380" y="340" text-anchor="middle">Council</text>
+            <text class="rls" x="380" y="360" text-anchor="middle">rival wills, won by politics</text>
+            <circle class="sov" cx="380" cy="456" r="17"/>
+            <text class="rl" x="380" y="506" text-anchor="middle">Sovereign</text>
+            <text class="rls" x="380" y="526" text-anchor="middle">one will, bound by contract</text>
+          </g>
+          <g class="g" id="gG" clip-path="url(#wclip)"><line class="fw" x1="130" y1="150" x2="630" y2="150"/><line class="fw" x1="130" y1="215" x2="630" y2="215"/><line class="fw" x1="130" y1="275" x2="630" y2="275"/><line class="fw" x1="130" y1="385" x2="630" y2="385"/><line class="fw" x1="130" y1="445" x2="630" y2="445"/><line class="fw" x1="130" y1="510" x2="630" y2="510"/>
+            <g class="ag"><path d="M318 262 L226 262" stroke="#ff6f86" stroke-width="5" stroke-linecap="round"/><path d="M228 249 L204 262 L228 275 Z" fill="#ff6f86"/></g>
+            <g class="wg"><path d="M442 262 L534 262" stroke="#62d08f" stroke-width="5" stroke-linecap="round"/><path d="M532 249 L556 262 L532 275 Z" fill="#62d08f"/></g>
+            <text class="sm" x="262" y="296" text-anchor="middle">against the grain</text>
+            <text class="sm" x="498" y="296" text-anchor="middle">with the grain</text>
+          </g>
+          <circle class="edge" cx="380" cy="330" r="250"/>
+          <g class="g" id="gZ"><circle cx="380" cy="330" r="4.5" fill="#efeaf7"/><circle cx="380" cy="330" r="6" fill="none" stroke="#9a8fe8" stroke-width="1.5"><animate attributeName="r" values="6;150" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3.4s" repeatCount="indefinite"/></circle><circle cx="380" cy="330" r="6" fill="none" stroke="#9a8fe8" stroke-width="1.5" opacity="0"><animate attributeName="r" values="6;150" dur="3.4s" begin="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3.4s" begin="1.7s" repeatCount="indefinite"/></circle></g>
+          <g class="g" id="gV">
+            <line class="ax" x1="380" y1="136" x2="380" y2="278"/><line class="ax" x1="380" y1="382" x2="380" y2="530"/>
+            <g class="gvt"><text class="axl" x="380" y="112" text-anchor="middle">DIFFUSE</text>
+            <text class="sm" x="380" y="128" text-anchor="middle">a crowd of small spirits</text>
+            <text class="sm" x="380" y="548" text-anchor="middle">one will rules</text>
+            <text class="axl" x="380" y="564" text-anchor="middle">SOVEREIGN</text></g>
+          </g>
+          <g class="g" id="gH">
+            <line class="ax" x1="216" y1="330" x2="328" y2="330"/><line class="ax" x1="432" y1="330" x2="544" y2="330"/>
+            <text class="axl" x="177" y="335" text-anchor="middle">COMPEL</text>
+            <text class="axl" x="583" y="335" text-anchor="middle">ACCORD</text>
+          </g>
+          <g class="g" id="gT">
+            <text class="qt qe" x="235" y="196" text-anchor="middle">Extraction</text>
+            <text class="qt qs" x="525" y="196" text-anchor="middle">Stewardship</text>
+            <text class="qt qd" x="235" y="474" text-anchor="middle">Domination</text>
+            <text class="qt qx" x="525" y="474" text-anchor="middle">Exchange</text>
+          </g>
+          <g class="g" id="gD">
+            <text class="dg2 qe" x="235" y="215" text-anchor="middle">runs out</text>
+            <text class="dg2 qs" x="525" y="215" text-anchor="middle">demands consistency</text>
+            <text class="dg2 qd" x="235" y="493" text-anchor="middle">gets revenge</text>
+            <text class="dg2 qx" x="525" y="493" text-anchor="middle">comes due</text>
+          </g>
+          <g class="g" id="gPex"><path class="pl" stroke="#3fc6c9" d="M200 262 L366 323"/><circle r="5" fill="#3fc6c9"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M200 262 L366 323"/></circle><circle r="5" fill="#3fc6c9"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M200 262 L366 323"/></circle></g>
+          <g class="g" id="gPst"><path class="pl" stroke="#62d08f" d="M392 316 C400 250,430 190,470 150 C480 210,450 270,392 316"/><circle r="5" fill="#62d08f"><animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" path="M392 316 C400 250,430 190,470 150 C480 210,450 270,392 316"/></circle><circle r="5" fill="#62d08f"><animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" path="M392 316 C400 250,430 190,470 150 C480 210,450 270,392 316"/></circle></g>
+          <g class="g" id="gPxc"><path class="pl" stroke="#ae90ff" d="M565 398 L394 337"/><circle r="5" fill="#ae90ff"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M565 398 L394 337"/></circle><circle r="6" fill="none" stroke="#ae90ff" stroke-width="2"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M394 337 L565 398"/></circle></g>
+          <g class="g" id="gPdo"><path class="pl" stroke="#ff6f86" style="stroke-dasharray:7 4;stroke-opacity:.7" d="M195 400 L366 337"/><circle r="5" fill="#ff6f86"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M195 400 L366 337"/></circle><circle r="5" fill="#ff6f86"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M195 400 L366 337"/></circle></g>
+          <g class="g" id="gY"><circle cx="380" cy="330" r="11" fill="#16121f" stroke="#efeaf7" stroke-width="2"/><text class="sm" x="380" y="334" text-anchor="middle" style="font-size:9px">you</text></g>
+          <g class="g" id="gS">
+            <circle cx="380" cy="330" r="52" fill="#16121f" stroke="#efeaf7" stroke-width="2"/>
+            <text class="qt" x="380" y="328" text-anchor="middle" fill="#efeaf7" style="font-size:16px">SELF</text>
+            <text class="dg2" x="380" y="342" text-anchor="middle" fill="#efeaf7" style="font-size:9.5px">the default payer</text>
+          </g>
+          <g class="g" id="gX">
+            
+            <g transform="translate(380,286) scale(0.2) translate(-430,-70)"><circle cx="430" cy="98" r="28" class="xbody"/><path class="xbody" d="M430 128 C400 132 384 142 380 160 L388 250 C384 290 384 330 390 362 L396 540 L424 540 L430 384 L436 540 L464 540 L470 362 C476 330 476 290 472 250 L480 160 C476 142 460 132 430 128 Z"/></g>
+            <g class="xsoul2"><circle cx="380" cy="309.2" r="10" fill="url(#soulg)"/><circle cx="380" cy="309.2" r="2.8" fill="#ff6f86"/><circle cx="380" cy="309.2" r="4" fill="none" stroke="#ff6f86" stroke-width=".8"><animate attributeName="r" values="4;13" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.6s" repeatCount="indefinite"/></circle></g><g class="xspirit"><circle cx="380" cy="330" r="58" fill="none" stroke="#ae90ff" stroke-width=".9" stroke-dasharray="1.6 3"/><g fill="#ae90ff"><circle cx="435.4" cy="347.1" r="1.8"/><circle cx="414.8" cy="376.4" r="1.8"/><circle cx="380.8" cy="388.0" r="1.8"/><circle cx="346.6" cy="377.4" r="1.8"/><circle cx="325.1" cy="348.7" r="1.8"/><circle cx="324.6" cy="312.9" r="1.8"/><circle cx="345.2" cy="283.6" r="1.8"/><circle cx="379.2" cy="272.0" r="1.8"/><circle cx="413.4" cy="282.6" r="1.8"/><circle cx="434.9" cy="311.3" r="1.8"/></g></g>
+            <g id="sring"><g class="sdot" data-i="0"><path class="sds" d="M0 6 L5 12 L11 2 L17 12 L22 6 L22 20 L0 20 Z" transform="translate(-11,-11)" style="--e:-0.00s;--l:0.0s"/></g><g class="sdot" data-i="1"><path class="sds" d="M1 3 L21 3 L11 21 Z" transform="translate(-11,-11)" style="--e:-0.57s;--l:0.6s"/></g><g class="sdot" data-i="2"><path class="sds" d="M2 2 Q11 8 20 2 Q14 11 20 20 Q11 14 2 20 Q8 11 2 2 Z" transform="translate(-11,-11)" style="--e:-1.14s;--l:1.2s"/></g><g class="sdot" data-i="3"><path class="sds" d="M11 20 C-3 10 4 -1 11 6 C18 -1 25 10 11 20 Z" transform="translate(-11,-11)" style="--e:-1.71s;--l:1.8s"/></g><g class="sdot" data-i="4"><path class="sds" d="M16 2 A10 10 0 1 0 20 16 A8 8 0 1 1 16 2 Z" transform="translate(-11,-11)" style="--e:-2.29s;--l:2.4s"/></g><g class="sdot" data-i="5"><path class="sds" d="M11 2 A9 9 0 1 0 11.01 2 Z" transform="translate(-11,-11)" style="--e:-2.86s;--l:3.0s"/></g><g class="sdot" data-i="6"><path class="sds" d="M11 2 C20 9 22 14 16 19 C13 21 9 21 6 19 C0 14 2 9 11 2 Z" transform="translate(-11,-11)" style="--e:-3.43s;--l:3.6s"/></g></g>
+            <g class="xbon">
+              <g class="xbi"><line x1="380" y1="283" x2="380" y2="272.5" stroke="var(--ex)" stroke-width="1"/><path d="M380 266 L383.4 271 L380 276 L376.6 271 Z" fill="var(--ex)"/><text class="dN" x="389" y="270" fill="var(--ex)">IMPLEMENT</text><text class="dS" x="389" y="273.6">approach to the world</text></g>
+              <g class="xbf"><path d="M382 300 C396 296 402 294 410 287" fill="none" stroke="var(--xc)" stroke-width=".8" stroke-dasharray="2 1.6"/><circle cx="413" cy="285" r="3.4" fill="none" stroke="var(--xc)" stroke-width="1"/><circle cx="413" cy="285" r="1.3" fill="var(--xc)"/><circle r="1" fill="var(--xc)"><animateMotion dur="3s" repeatCount="indefinite" path="M382 300 C396 296 402 294 410 287"/></circle><circle r="1" fill="var(--xc)"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" path="M382 300 C396 296 402 294 410 287"/></circle><text class="dN" x="398" y="280" fill="var(--xc)">FAMILIAR</text><text class="dS" x="398" y="283.6">power both ways</text></g>
+              <g class="xbd"><ellipse cx="380" cy="382" rx="16" ry="4.4" fill="none" stroke="var(--st)" stroke-width="1" stroke-dasharray="3 2.4"/><ellipse cx="380" cy="382" rx="7" ry="2" fill="none" stroke="var(--st)" stroke-width=".7"><animate attributeName="rx" values="7;20" dur="3.2s" repeatCount="indefinite"/><animate attributeName="ry" values="2;5.6" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3.2s" repeatCount="indefinite"/></ellipse><text class="dN" x="401" y="378" fill="var(--st)">DEMESNE</text><text class="dS" x="401" y="381.6">the self, made a place</text></g>
+            </g>
+            <g class="xlay">
+              <polyline class="xl" points="300,262 322,262 339,289"/><text class="xN" x="292" y="256" fill="#ae90ff">SPIRIT</text><text class="xS" x="292" y="262.5">the idea of you</text>
+              <polyline class="xl" points="441,262 424,262 413,297"/><text class="xN" x="420" y="256" fill="#efeaf7">SELF</text><text class="xS" x="420" y="262.5">you, right now</text>
+              <polyline class="xl" points="300,402 322,402 374,315"/><text class="xN" x="292" y="414" fill="#ff6f86">SOUL</text><text class="xS" x="292" y="420.5">the blueprint</text>
+            </g>
+            <g class="xdep"><g class="xd" data-i="0"><text class="dN" x="333" y="292.0">CROWN</text><text class="dS" x="333" y="295.6">spiritual</text><polyline class="dL" points="346.2,290.9 368,290.9 376.0,284.2"/></g><g class="xd" data-i="1"><text class="dN" x="333" y="304.4">BROW</text><text class="dS" x="333" y="308.0">awareness</text><polyline class="dL" points="344.0,303.3 368,303.3 376.0,291.2"/></g><g class="xd" data-i="2"><text class="dN" x="333" y="316.8">THROAT</text><text class="dS" x="333" y="320.4">connections</text><polyline class="dL" points="348.5,315.7 368,315.7 376.0,300.0"/></g><g class="xd" data-i="3"><text class="dN" x="333" y="329.2">HEART</text><text class="dS" x="333" y="332.8">health</text><polyline class="dL" points="346.2,328.1 368,328.1 376.0,309.2"/></g><g class="xd" data-i="4"><text class="dN" x="333" y="341.6">SOLAR PLEXUS</text><text class="dS" x="333" y="345.2">absorption</text><polyline class="dL" points="362.0,340.5 368,340.5 376.0,319.2"/></g><g class="xd" data-i="5"><text class="dN" x="333" y="354.0">SACRUM</text><text class="dS" x="333" y="357.6">wantings</text><polyline class="dL" points="348.5,352.9 368,352.9 376.0,330.8"/></g><g class="xd" data-i="6"><text class="dN" x="333" y="366.4">WOOHOO</text><text class="dS" x="333" y="370.0">legacy</text><polyline class="dL" points="348.5,365.3 368,365.3 376.0,342.0"/></g></g>
+          </g>
+          <g id="dots"></g>
+          <g id="dlabels"></g>
+          
+          
+        </g>
+        <g class="g" id="gI">
+          <rect class="inev" x="190" y="626" width="380" height="46" rx="23"/>
+          <text class="axl" x="182" y="653" text-anchor="end">EVADE</text>
+          <text class="axl" x="578" y="653">SERVE</text>
+          <text class="axl" x="380" y="692" text-anchor="middle">INEVITABLE</text>
+        </g>
+        <g class="g" id="gDi"><text class="dg2" x="380" y="709" text-anchor="middle" fill="#efeaf7">no appeal</text></g>
+        <g id="idots"></g>
+        <g id="ilabels"></g>
+      </svg>
+      <svg class="mini" id="mini" data-hl="" viewBox="0 0 60 70" aria-hidden="true"><path class="m-ex" d="M30 30 L4 30 A26 26 0 0 1 30 4 Z"/><path class="m-st" d="M30 30 L30 4 A26 26 0 0 1 56 30 Z"/><path class="m-xc" d="M30 30 L56 30 A26 26 0 0 1 30 56 Z"/><path class="m-do" d="M30 30 L30 56 A26 26 0 0 1 4 30 Z"/><circle class="m-se" cx="30" cy="30" r="7" style="stroke:#16121f;stroke-width:2"/><rect class="m-iv" x="12" y="61" width="36" height="7" rx="3.5"/></svg>
+    </div>
+    <div class="steps">
+      <div class="stp" data-s="1"><div class="card"><h3>Every spell has a bill.</h3><p>Somebody always pays for a working. This wheel sorts magic by who that is, using two questions.</p><a class="skip" href="#explore">Skip to the full map</a></div></div>
+      <div class="stp" data-s="2"><div class="card"><h3>How coordinated is the other side?</h3><p>At the top, a diffuse crowd of small spirits that answers to pattern. In the middle, a council of Others with rival interests. At the bottom, one sovereign will.</p></div></div>
+      <div class="stp" data-s="3"><div class="card"><h3>Do you compel it, or reach an accord?</h3><p>Everything has a grain, a way it already flows. On the left you push against it and make the source pay. On the right you move with it. Two answers to two questions give four regions.</p></div></div>
+      <div class="stp" data-s="4"><div class="card"><span class="k c" style="color:#3fc6c9">Extraction</span><h3>Compel the diffuse.</h3><p>Wizards force the Weave with formula and components. Glintstone sorcerers mine fallen stars. Defilers drain the land to ash. Power flows one way, toward you. Nobody objects, until it runs out.</p></div></div>
+      <div class="stp" data-s="5"><div class="card"><span class="k c" style="color:#62d08f">Stewardship</span><h3>Accord with the diffuse.</h3><p>Druids belong to nature and keep its taboos. Paladins ease reality's work and are carried by it. Psychopomps help the spirits with theirs. Power circulates: what you give comes back. It demands consistency.</p></div></div>
+      <div class="stp" data-s="6"><div class="card"><span class="k c" style="color:#ae90ff">Exchange</span><h3>Accord with a will.</h3><p>Warlocks borrow from patrons. Clerics keep a bargain through worship. Elden Ring's faithful serve an Outer God. Power arrives, and a debt travels back the other way. It comes due.</p></div></div>
+      <div class="stp" data-s="7"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Compel a will.</h3><p>Binders restrain Others and extract service. Blood mages spend a life that is not theirs. Goblin kings rule by dominance. Power is dragged out of something that would rather keep it. It gets revenge.</p></div></div>
+      <div class="stp" data-s="8"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>When nobody is on the other side, you pay.</h3><p>Sorcerers, Hydes and the Heartless draw on themselves. If no price is named, the Self pays by default, and it burns out.</p></div></div>
+      <div class="stp" data-s="8.1"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Three layers deep.</h3><p>Spirit is the idea of you, and refills slowly. Self is you right now, and pays when no other price is named. Soul is the blueprint, and never comes back.</p></div></div>
+      <div class="stp" data-s="8.2"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>The Self has departments.</h3><p>Seven points on the body, crown to root. The bill drains them evenly unless the method tilts it: pay in blood, and the body takes the hit.</p></div></div>
+      <div class="stp" data-s="d0"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Crown.</h3><p>Where the Self reaches out to the worlds and realms: the link to practice itself.</p></div></div>
+      <div class="stp" data-s="d1"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Brow.</h3><p>Sight and the Sight. Third eye, regular eyes, nose and the main senses.</p></div></div>
+      <div class="stp" data-s="d2"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Throat.</h3><p>Where everyday social ties are rooted: word, breath, communication, society.</p></div></div>
+      <div class="stp" data-s="d3"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Heart.</h3><p>Physicality and wellness. Someone who is good for you may be rooted here, and the soul sits deepest behind this point.</p></div></div>
+      <div class="stp" data-s="d4"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Solar plexus.</h3><p>Digesting outside influences, deeper knowledge and spirits. Verona's shorthand: wisdom.</p></div></div>
+      <div class="stp" data-s="d5"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Sacrum.</h3><p>Appetites, fun, creativity: the fuel that drives us. Digested power can settle here.</p></div></div>
+      <div class="stp" data-s="d6"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>The woohoo.</h3><p>Opposite the crown: roots to its branches. Family, deepest ties, the work you leave behind. The name is Verona's, and it stuck.</p></div></div>
+      <div class="stp" data-s="bx"><div class="card"><span class="k c" style="color:#efeaf7">Self</span><h3>Three ways to extend it.</h3><p>An implement at the crown: your approach to the world, made a thing. A familiar at the throat: a bond to another being, power flowing both ways. A demesne at the root: the inner self, made a place. Each is a ritual, and each is a new place the bill can land.</p></div></div>
+      <div class="stp" data-s="bi"><div class="card"><span class="k c" style="color:var(--ex)">Implement</span><h3>Your approach, made a thing.</h3><p>Taken after an achievement that shows how you work, and rooted at the crown. Convention counts twenty-two, chains to wands, each with a meaning. Overinvest and you end up Grasping: tied more to the tool than to the world.</p></div></div>
+      <div class="stp" data-s="bf"><div class="card"><span class="k c" style="color:var(--xc)">Familiar</span><h3>A bond to another being.</h3><p>Taken after an achievement that shows who you stand with. Power flows both ways down the thread. When the other end is stronger, it holds the reins: a warlock is the weak end of somebody else's familiar bond.</p></div></div>
+      <div class="stp" data-s="bdm"><div class="card"><span class="k c" style="color:var(--st)">Demesne</span><h3>The inner self, made a place.</h3><p>Taken after an achievement that shows who you are. Inside it you are secure, deep, and allowed to break the rules. Left distorted, it can be usurped, or breed a Horror.</p></div></div>
+      <div class="stp" data-s="9"><div class="card"><span class="k c" style="color:#cfc7de">Inevitable</span><h3>Some forces are laws, not wills.</h3><p>Death, Fate and the Seal take no bargains and no orders. You cannot compel them or strike an accord, only serve them or evade them.</p></div></div>
+      <div class="stp" data-s="10"><div class="card"><h3>Each region fails in its own way.</h3><p>Extraction runs out. Stewardship demands consistency. Exchange comes due. Domination gets revenge. The Self burns out. The Inevitable allows no appeal.</p></div></div>
+      <div class="stp" data-s="12" id="explore"><div class="card"><h3>Explore the map.</h3>
+        <div class="mapctl" id="mapctl">
+          <button aria-pressed="true" data-v="ex">Examples</button>
+          <button aria-pressed="false" data-v="pd">Pact Dice</button>
+          <button aria-pressed="false" data-v="both">Both</button>
+          <select id="mapfield" aria-label="Pact Dice field" disabled><option value="">All fields</option></select>
+          <button aria-pressed="false" id="maplab">Show labels</button>
+        </div>
+        <p class="maphint" id="maphint" style="text-align:left;margin:12px 0 0">Hover or tap a dot for details.</p>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sysx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sysx button{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.sysx button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr);gap:26px 22px;margin-top:18px}
+.sy{position:relative;background:var(--card);border-radius:14px;padding:16px 16px 14px}
+.sy:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;border:7px solid transparent;border-left-color:var(--mute);transform:translateY(-50%)}
+.sy.last{background:var(--ink);color:var(--bg)}
+.sy .n{font-size:13px;font-weight:700;color:var(--mute)}.sy.last .n{color:inherit;opacity:.7}
+.sy h3{font-size:19px;margin:2px 0 4px}
+.sy .qq{font-size:14.5px;margin:0 0 10px;opacity:.85}
+.sy .cs{display:flex;flex-wrap:wrap;gap:5px}
+.sc{font-size:13.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);opacity:.45;transition:all .3s}
+.sc.on{opacity:1;background:var(--xc);border-color:var(--xc);color:#fff;font-weight:700;transform:scale(1.06)}
+.sy.last .sc{border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.sy .fm{font-size:15px;font-weight:600;min-height:3em;margin:0}
+.sy .at{font-size:12.5px;color:var(--mute);margin:10px 0 0}.sy.last .at{color:inherit;opacity:.6}
+.sysout{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,2vw,22px);line-height:1.35;margin-top:22px;max-width:60ch;text-wrap:balance}
+@media(max-width:980px){.sys{grid-template-columns:minmax(0,1fr);gap:22px}.sy:not(:last-child)::after{right:50%;top:auto;bottom:-18px;border:7px solid transparent;border-top-color:var(--mute);transform:translateX(50%)}}
+</style>
+<section class="band" id="system">
+  <div class="wrap">
+    <h2>The system in one line</h2>
+    <p class="lede">Everything on this page hangs off one chain. A practice is four choices, and the choices decide how it fails. Pick an example and follow it across.</p>
+    <div class="sysx" id="sysx"></div>
+    <div class="sys" id="sys">
+      <div class="sy"><span class="n">Choice 1</span><h3>Source</h3><p class="qq">Who is on the other side?</p><div class="cs" data-k="1"></div><p class="at">The wheel's vertical axis, and the coordination ladder</p></div>
+      <div class="sy"><span class="n">Choice 2</span><h3>Stance</h3><p class="qq">How do you get it to pay?</p><div class="cs" data-k="2"></div><p class="at">The wheel's horizontal axis, and the steward's loop</p></div>
+      <div class="sy"><span class="n">Choice 3</span><h3>Currency</h3><p class="qq">What is the bill written in?</p><div class="cs" data-k="3"></div><p class="at">The ledgers, and what gets spent</p></div>
+      <div class="sy"><span class="n">Choice 4</span><h3>Form</h3><p class="qq">What is the working made of?</p><p class="fm" id="sysfm"></p><p class="at">Reading Wildbow's grid</p></div>
+      <div class="sy last"><span class="n">Result</span><h3>Consequence</h3><p class="qq">How does it fail?</p><div class="cs" data-k="5"></div><p class="at">How each region fails</p></div>
+    </div>
+    <p class="sysout" id="sysout" aria-live="polite"></p>
+  </div>
+</section>
+
+
+
+<style>
+.lad2{display:grid;grid-template-columns:minmax(190px,1.5fr) minmax(0,.9fr) minmax(0,1fr) repeat(4,minmax(0,1fr));gap:0;margin-top:22px;background:var(--bg);border-radius:16px;padding:6px 8px 10px}
+.lad2>*{padding:12px 12px;display:flex;align-items:center}
+.lad2 .lhd{font-size:13px;font-weight:700;color:var(--mute);align-items:end;border-bottom:2px solid var(--line);padding-bottom:10px}
+.lad2 .lhd i{width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:7px;flex:none;font-style:normal}
+.lad2 .rw{border-bottom:1px solid var(--line)}
+.lad2 .rg{gap:12px}
+.lad2 .rg svg{width:64px;height:44px;flex:none;fill:var(--c);color:var(--c)}
+.lad2 .rg b{font-family:Cinzel,Georgia,serif;font-size:19px;display:block;line-height:1.1}
+.lad2 .rg small{color:var(--mute);font-size:13.5px}
+.lad2 .dl2{font-weight:600;font-size:15.5px}
+.lad2 .lg b{display:block;font-size:15.5px}.lad2 .lg small{color:var(--mute);font-size:13px}
+.mt{position:relative;width:100%;height:12px;border-radius:6px;background:var(--card);cursor:help}
+.mt>i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c)}
+.mt:focus{outline:2px solid var(--ink);outline-offset:3px}
+.mt .pk{position:absolute;right:-2px;top:-17px;font-size:11px;font-weight:700;color:var(--c);font-style:normal;letter-spacing:.03em}
+.lad2 .wl{grid-column:1/-1;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--mute);border-bottom:1px dashed var(--line);justify-content:center;letter-spacing:.04em}
+.edgec{margin-top:16px;background:var(--bg);border-radius:14px;padding:16px 22px;border:1.5px dashed var(--line)}
+.edgec p{margin:0}
+@media(max-width:900px){.lad2{grid-template-columns:repeat(4,minmax(0,1fr));padding:4px}.lad2 .lhd.hide{display:none}.lad2 .lhd{display:none}.lad2 .rg{grid-column:1/-1;border-bottom:0;padding-bottom:4px}.lad2 .dl2,.lad2 .lg{grid-column:span 2;border-bottom:0;padding-block:2px;font-size:14.5px}.lad2 .dl2::before{content:"Deal:";color:var(--mute);font-weight:600;margin-right:5px}.lad2 .lg b::before{content:"Ledger: ";color:var(--mute);font-weight:600}.lad2 .mc{flex-direction:column;align-items:stretch;gap:4px;padding:6px 8px 14px}.lad2 .mc::before{content:attr(data-l);font-size:11.5px;color:var(--mute);font-weight:700}.lad2 .wl{display:none}}
+</style>
+<section class="band alt" id="ladder">
+  <div class="wrap">
+    <h2>The coordination ladder</h2>
+    <p class="lede">Read it top to bottom, like the map. As the will on the other side gets more coordinated, the ledger sharpens, the power stiffens and mistakes cost more. Room to negotiate is the one exception: it peaks at the council and is gone by the bottom.</p>
+    <div class="lad2" role="table" aria-label="The coordination ladder">
+      <span class="lhd">Rung</span><span class="lhd">How you deal</span><span class="lhd">Ledger</span><span class="lhd" style="--c:var(--st)"><i></i>Room to negotiate</span><span class="lhd" style="--c:var(--xc)"><i></i>Ledger precision</span><span class="lhd" style="--c:var(--ex)"><i></i>Flexibility</span><span class="lhd" style="--c:var(--do)"><i></i>Cost of a mistake</span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 30%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="8" cy="10" r="2.6"/><circle cx="20" cy="6" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="47" cy="7" r="2.6"/><circle cx="57" cy="15" r="2.6"/><circle cx="12" cy="24" r="2.6"/><circle cx="26" cy="21" r="2.6"/><circle cx="40" cy="26" r="2.6"/><circle cx="52" cy="30" r="2.6"/><circle cx="6" cy="36" r="2.6"/><circle cx="19" cy="37" r="2.6"/><circle cx="32" cy="34" r="2.6"/><circle cx="45" cy="39" r="2.6"/><circle cx="58" cy="38" r="2.6"/></svg><div><b>Diffuse</b><small>a crowd of small spirits</small></div></div><span class="rw dl2">Pattern</span><div class="rw lg"><div><b>Karma</b><small>felt as luck</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Diffuse" data-td="A crowd cannot bargain, though pattern can move it"><i style="width:32%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Diffuse" data-td="Karma: a vague tally, felt as luck"><i style="width:14%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Diffuse" data-td="Spirits are everywhere and easy to adjust"><i style="width:94%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Diffuse" data-td="Bad luck, arriving slowly"><i style="width:20%"></i></span></span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 55%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="16" cy="14" r="6"/><circle cx="32" cy="10" r="6"/><circle cx="48" cy="15" r="6"/><circle cx="23" cy="31" r="6"/><circle cx="41" cy="31" r="6"/></svg><div><b>Council</b><small>rival Others</small></div></div><span class="rw dl2">Politics: standing, or faction</span><div class="rw lg"><div><b>Reputation</b><small>who owes whom</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Council" data-td="The most room: rival interests can be played and won over"><i style="width:95%"></i><em class="pk">PEAK</em></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Council" data-td="Reputation: who owes whom, remembered loosely"><i style="width:44%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Council" data-td="A court offers many kinds of favour"><i style="width:70%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Council" data-td="Enemies who talk"><i style="width:52%"></i></span></span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 80%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="32" cy="22" r="13"/><circle cx="32" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg><div><b>Sovereign</b><small>one will</small></div></div><span class="rw dl2">Contract or bind</span><div class="rw lg"><div><b>Contract</b><small>terms and a due date</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Sovereign" data-td="One will sets the terms. Accept or refuse"><i style="width:58%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Sovereign" data-td="Contract: exact terms and a due date"><i style="width:80%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Sovereign" data-td="A sovereign grants only what it chooses"><i style="width:44%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Sovereign" data-td="A creditor who collects"><i style="width:82%"></i></span></span><span class="wl">BELOW THE WHEEL</span><div class="rw rg" style="--c:var(--ink)"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="18" width="56" height="8" rx="4"/><rect x="4" y="9" width="3" height="26" rx="1.5"/><rect x="57" y="9" width="3" height="26" rx="1.5"/></svg><div><b>Inevitable</b><small>a law, not a will</small></div></div><span class="rw dl2">Serve or evade</span><div class="rw lg"><div><b>Law</b><small>oaths, the Forsworn</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Inevitable" data-td="None. You serve or you evade"><i style="width:3%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Inevitable" data-td="Law: no slack at all"><i style="width:98%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Inevitable" data-td="Heavy, unwieldy and hard to work around"><i style="width:10%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Inevitable" data-td="Forsworn: every protection gone"><i style="width:97%"></i></span></span>
+    </div>
+    <p class="note">Bar lengths are qualitative, my reading of Pact Dice rather than numbers from it. Hover a bar for the reasoning.</p>
+    <div class="edgec"><p><b>Below the wheel.</b> Inevitable forces take no bargains and no orders, so the only choices left are to serve or to evade. Psychopomps and Law practitioners serve, and are paid for it.</p></div>
+  </div>
+</section>
+
+<style>
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
+.panel{background:var(--card);border-radius:14px;padding:16px 18px 18px}
+.panel svg{display:block;width:100%;height:auto}
+.fl{fill:none;stroke:var(--line);stroke-width:2}
+.panel h3{margin-top:12px}
+.panel .tag{font-weight:700;color:var(--c);margin:4px 0}
+.panel .cost{color:var(--mute);font-size:15.5px}
+.gl{font-size:12px;fill:var(--mute)}
+@media(max-width:860px){.panels{grid-template-columns:minmax(0,1fr)}.panel svg{max-width:440px;margin:0 auto}}
+</style>
+<style>
+.loop svg{display:block;width:100%;min-width:620px;height:auto;max-width:900px;margin:18px auto 0}
+.bx{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.bxo{fill:var(--card);stroke:var(--st);stroke-width:2}
+.bxb{fill:var(--card);stroke:var(--do);stroke-width:2}
+.lt{font-size:14px;font-weight:600;fill:var(--ink)}
+.ls{font-size:12.5px;fill:var(--mute)}
+.ar{fill:none;stroke:var(--st);stroke-width:2}
+.arb{fill:none;stroke:var(--do);stroke-width:2;stroke-dasharray:6 5}
+.mw{fill:var(--st)}.my{fill:var(--do)}
+.lc{font-family:Cinzel,Georgia,serif!important;font-size:17px;fill:var(--ink)}
+</style>
+<section class="band" id="loop">
+  <div class="wrap">
+    <h2>The steward's loop</h2>
+    <p class="lede">Keep faith and you get carried. The universe rewards consistency, not goodness, which is why Vengeance and Conquest paladins still work. Psychopomps in Pact Dice run the same loop.</p>
+    <div class="scroll loop">
+    <svg viewBox="0 0 780 380" role="img" aria-label="A cycle: keeps the oath, low friction, the universe eases the path, power to act, back to keeping the oath. A dashed branch: swerves from the oath, support withdrawn, something darker fills the gap.">
+      <defs>
+        <marker id="mw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mw" d="M0 0 L10 5 L0 10 Z"/></marker>
+        <marker id="my" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="my" d="M0 0 L10 5 L0 10 Z"/></marker>
+      </defs>
+      <text class="lc" x="240" y="196" text-anchor="middle">Kept faith</text>
+      <path class="ar" marker-end="url(#mw)" d="M330 56 Q390 56 390 163"/>
+      <path class="ar" marker-end="url(#mw)" d="M390 213 Q390 330 334 330"/>
+      <path class="ar" marker-end="url(#mw)" d="M150 330 Q90 330 90 217"/>
+      <path class="ar" marker-end="url(#mw)" d="M90 167 Q90 50 146 50"/>
+      <rect class="bxo" x="150" y="27" width="180" height="46" rx="10"/>
+      <text class="lt" x="240" y="55" text-anchor="middle">Keeps the oath</text>
+      <rect class="bx" x="300" y="167" width="180" height="46" rx="10"/>
+      <text class="lt" x="390" y="187" text-anchor="middle">Low friction</text>
+      <text class="ls" x="390" y="203" text-anchor="middle">predictable, cheap to support</text>
+      <rect class="bx" x="150" y="307" width="180" height="46" rx="10"/>
+      <text class="lt" x="240" y="335" text-anchor="middle">Universe eases the path</text>
+      <rect class="bx" x="0" y="167" width="180" height="46" rx="10"/>
+      <text class="lt" x="90" y="187" text-anchor="middle">Power to act</text>
+      <text class="ls" x="90" y="203" text-anchor="middle">smites, auras, healing</text>
+      <path class="arb" marker-end="url(#my)" d="M330 38 C430 38 450 90 526 90"/>
+      <text class="ls" x="428" y="30" text-anchor="middle">breaks it</text>
+      <rect class="bxb" x="530" y="67" width="230" height="46" rx="10"/>
+      <text class="lt" x="645" y="95" text-anchor="middle">Swerves from the oath</text>
+      <path class="arb" marker-end="url(#my)" d="M645 113 L645 163"/>
+      <rect class="bxb" x="530" y="167" width="230" height="46" rx="10"/>
+      <text class="lt" x="645" y="187" text-anchor="middle">Friction</text>
+      <text class="ls" x="645" y="203" text-anchor="middle">support withdrawn</text>
+      <path class="arb" marker-end="url(#my)" d="M645 213 L645 263"/>
+      <rect class="bxb" x="530" y="267" width="230" height="46" rx="10"/>
+      <text class="lt" x="645" y="287" text-anchor="middle">Something darker fills the gap</text>
+      <text class="ls" x="645" y="303" text-anchor="middle">the Oathbreaker</text>
+    </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.strata{display:grid;gap:0;margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.sh,.sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:16px 22px}
+.sh{font-size:13.5px;font-weight:700;color:var(--mute);background:var(--bg)}
+.sh span:last-child,.sl>div:last-child{text-align:end}
+.sl{border-top:1px solid var(--line);background:color-mix(in srgb,var(--se) var(--d),var(--bg))}
+.sl b.t{font-family:Cinzel,Georgia,serif;font-size:21px;display:block}
+.sl p{margin:4px 0 0;font-size:15.5px}
+.sl .who{font-size:15px}
+.rf{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--ink)}
+.selfx{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px;gap:clamp(20px,4vw,48px);margin-top:34px;align-items:start}
+.dfig svg{display:block;width:100%;max-width:520px;margin:0 auto;height:auto;font-family:Kalam,"Segoe Print","Bradley Hand",cursive}
+.dfig svg text{font-family:inherit}
+.ppr{fill:#fbfaf1;stroke:#1a1622;stroke-width:1.5}
+.fig{fill:#1a1622}
+.ico{fill:none;stroke:#1a1622;stroke-width:1.8;stroke-linejoin:round}
+.hn{font-size:17px;font-weight:700;fill:#1a1622}.hs{font-size:16px}
+.hd2{font-size:14.5px;fill:#1a1622}
+.ldr{fill:none;stroke:#1a1622;stroke-width:1.4;stroke-dasharray:3 3;transition:stroke .2s,stroke-width .2s}
+.dp{cursor:default;outline:none;transition:opacity .25s}
+.hit{fill:transparent}
+.hlb{fill:#7a4fe0;fill-opacity:0;transition:fill-opacity .25s}
+.hlk{fill:#7a4fe0;transform-box:fill-box;transform-origin:center;transform:scaleY(0);transition:transform .25s}
+.halo{fill:#ae90ff;fill-opacity:0;transform-box:fill-box;transform-origin:center;transition:fill-opacity .25s}
+.bic{fill:#1a1622;stroke:#fbfaf1;stroke-width:2;stroke-linejoin:round;transform-box:fill-box;transform-origin:center;transition:fill .2s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.dp:is(:hover,:focus-visible) .hlb{fill-opacity:.13}
+.dp:is(:hover,:focus-visible) .hlk{transform:none}
+.dp:is(:hover,:focus-visible) .ldr{stroke:#7a4fe0;stroke-width:2;animation:march .5s linear infinite}
+.dp:is(:hover,:focus-visible) .halo{fill-opacity:.55;animation:halo 1.4s ease-in-out infinite}
+.dp:is(:hover,:focus-visible) .bic{fill:#7a4fe0;transform:scale(1.25)}
+.dp:is(:hover,:focus-visible) .ico{stroke:#7a4fe0;stroke-width:2.2}
+.dfig svg:has(.dp:is(:hover,:focus-visible)) .dp:not(:hover,:focus-visible){opacity:.4}
+@keyframes march{to{stroke-dashoffset:-6}}
+@keyframes halo{50%{transform:scale(1.25);fill-opacity:.3}}
+.dcap{font-size:13.5px;color:var(--mute);margin:8px 2px 2px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{background:var(--bg);border-radius:12px;padding:12px 16px;font-size:15.5px}
+.rules b{display:block}
+@media(max-width:760px){.selfx{grid-template-columns:minmax(0,1fr)}}
+.two2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:34px;align-items:start}
+.cre{display:grid;grid-template-columns:minmax(120px,1.3fr) repeat(4,minmax(0,1fr));gap:6px 10px;align-items:center;background:var(--bg);border-radius:16px;padding:16px 18px}
+.cre .ch{font-size:13px;font-weight:700;color:var(--mute);text-align:center}
+.cre .en b{display:block;font-size:15.5px}
+.cre .en span{font-size:13px;color:var(--mute)}
+.dv{position:relative;height:22px;border-radius:6px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--line) calc(50% - 1px),var(--line) calc(50% + 1px),transparent calc(50% + 1px));cursor:help}
+.dv i{position:absolute;top:4px;bottom:4px;border-radius:4px}
+.dv:focus{outline:2px solid var(--xc);outline-offset:2px}
+.grade{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:12px;font-size:12.5px;font-weight:700}
+.grade span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;cursor:help}
+@media(max-width:860px){.two2{grid-template-columns:minmax(0,1fr)}.sh{display:none}.sl{grid-template-columns:minmax(0,1fr)}.sl>div:last-child{text-align:start}.sl .who::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}}
+</style>
+<section class="band alt" id="spent">
+  <div class="wrap">
+    <h2>What gets spent</h2>
+    <p class="lede">Who pays is half the bill. The other half is how deep the payment cuts. Every person holds three layers, from the idea of you down to the blueprint of you. Hollow practices spend their own, and Rapacious practices take someone else's.</p>
+    <div class="strata">
+      <div class="sh"><span>Hollow: your own</span><span>Layer</span><span>Rapacious: someone else's</span></div>
+      <div class="sl" style="--d:10%"><div class="who" data-l="Hollow">Channeler, Haunted</div><div><b class="t">Spirit</b><p>The abstract, idea-driven you: self-image, how others see you, your dreams. Perhaps the kite that pulls you forward and feeds you growth. It can patch missing Self, at the risk of pollution.</p><span class="rf">Refills slowly, a little weaker</span></div><div class="who" data-l="Rapacious">Dream Thief, Cursewright</div></div>
+      <div class="sl" style="--d:22%"><div class="who" data-l="Hollow">Hyde, Wolfskin, Deferred</div><div><b class="t">Self</b><p>You as you are now: spirit, substance, power and the connections that define you. Up close it is a whole ecology of smaller spirits. Spent for quick, efficient power. Drain all of it and the person dies.</p><span class="rf">Refills</span> <span class="rf" style="background:var(--ink);color:var(--bg)">The default payer</span></div><div class="who" data-l="Rapacious">Glazier, Organ Thief, Ritual Killer</div></div>
+      <div class="sl" style="--d:38%"><div class="who" data-l="Hollow">Heartless, Cloistered</div><div><b class="t">Soul</b><p>The blueprint and foundation. We start as derivatives of our parents, and connections shape us from there. Lose it and everything begins to distort you: a drawing of a drawing of a drawing, easy to manipulate, and unlikely to find the way back from the edge of death.</p><span class="rf">Never refills</span></div><div class="who" data-l="Rapacious">Taker of Names, soul traders</div></div>
+    </div>
+    <p class="note">Layer definitions combine Pact Dice with Verona's in-world notes in Pale (extra material for chapter 8.2). The practice names on each side are my placement, read from the Hollow and Rapacious grids.</p>
+<div class="selfx">
+      
+      <div>
+        <h3>Where the Self pays from</h3>
+        <p class="lede" style="margin-bottom:10px">The Self is spread across seven departments mapped onto the body, and the way you pay decides which one takes the hit.</p>
+        <ul class="rules">
+          <li><b>No price named, Self pays.</b> Unless you say how you are paying, or set expectations beforehand, the cost comes out of the Self. It is hard to notice until you have paid a lot: weaker, slower, worse at relationships and at practice.</li>
+          <li><b>The method moves the bill.</b> By default the Self is drained evenly. Pay in blood and the body takes more of it. Hosts dig a hollow in one department to house an Other.</li>
+          <li><b>What goes in must fit.</b> Spirit and echoes can boost you, but only if they blend. Mismatched power is less an upgrade than a knife stuck in you, and it can rewrite you at the core. Big boosts often have minds of their own. Small steps, or the formality of deals and duels, make borrowed power more cooperative.</li>
+          <li><b>Weak points follow departments.</b> Ghouls are vulnerable at the heart and gut, where their hunger and odd vitality live.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.bwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:20px}
+.bsvg,.msvg{display:block;width:100%;height:auto;overflow:visible}.msvg{max-width:780px;margin:0 auto}
+.bpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bpick button{min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid var(--c,var(--line));background:var(--bg);color:var(--ink)}
+.bpick button[aria-pressed=true]{background:var(--c,var(--ink));color:var(--bg);border-color:var(--c,var(--ink))}
+.demb{fill:color-mix(in srgb,var(--st) 8%,transparent);stroke:var(--st);stroke-width:2;stroke-dasharray:6 5;transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025)}}
+.bsil2{fill:var(--ink)}
+.bfloat{animation:bob 4s ease-in-out infinite}
+.soulb{fill:var(--do);fill-opacity:.16;transform-box:fill-box;transform-origin:center;animation:sov 4s ease-in-out infinite}
+.dsym path{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.dsym{transform-box:fill-box;transition:opacity .3s}
+.dsym path{transition:fill .3s}
+.bsvg[data-f=imp] .dsym:not(.d-crown),.bsvg[data-f=fam] .dsym:not(.d-throat),.bsvg[data-f=dem] .dsym:not(.d-woohoo){opacity:.25}
+.bsvg[data-f=imp] .d-crown path{fill:var(--ex)}.bsvg[data-f=fam] .d-throat path{fill:var(--xc)}.bsvg[data-f=dem] .d-woohoo path{fill:var(--st)}
+.drip{fill:none;stroke:var(--st);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.bsvg[data-f=dem] .drip{animation:drip 2.6s ease-out infinite}
+@keyframes drip{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(17)}}
+.fth{fill:none;stroke:var(--xc);stroke-width:2}
+.ith{fill:none;stroke:var(--ex);stroke-width:2.5}
+.bl{font-size:15px;font-weight:700;letter-spacing:.06em}
+.bs{font-size:13px;fill:var(--mute)}
+.bp{transition:opacity .35s}
+.bsvg[data-f=imp] .bp:not(.bp-imp),.bsvg[data-f=fam] .bp:not(.bp-fam),.bsvg[data-f=dem] .bp:not(.bp-dem){opacity:.12}
+.bdet{background:var(--card);border-radius:14px;padding:16px 18px;min-height:150px}
+.bdet h3{font-size:20px;color:var(--c)}
+.bdet p{margin:.4em 0 0;font-size:15.5px}.bdet .bnote{font-size:13.5px;color:var(--mute)}
+.btab{width:100%;border-collapse:collapse;margin-top:26px;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+.btab th,.btab td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.btab th{font-size:14px;color:var(--c,var(--mute));font-weight:700}
+.btab td:first-child{font-weight:700;color:var(--mute);font-size:14px;white-space:nowrap}
+.btab tr:last-child td{border-bottom:0}
+.btab tr.gap td{color:var(--mute);font-style:italic}
+.icl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ic{font-size:13.5px;padding:4px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.ic.on{border-color:var(--ex);background:color-mix(in srgb,var(--ex) 14%,var(--bg));font-weight:700}
+.mbig{fill:var(--card);stroke:var(--xc);stroke-width:2}
+.msm{fill:var(--bg);stroke:var(--xc);stroke-width:1.6}
+.mth{stroke:var(--xc);stroke-width:2;fill:none}
+.ml{font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;fill:var(--ink)}
+.ms{font-size:11.5px;fill:var(--mute)}
+.mcap{font-size:13px;font-weight:700;fill:var(--ink)}
+.wl{background:var(--card);border-radius:16px;padding:16px 10px 6px;margin-top:20px}
+.js .bonds:not(.in) .btab tr{opacity:0;transform:translateY(10px)}
+.btab tr{transition:opacity .45s,transform .45s}
+@media(max-width:820px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.btab{font-size:13.5px}.btab th,.btab td{padding:9px 8px}.btab td:first-child{white-space:normal}}
+</style>
+
+
+<style>
+.dg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
+.dg article{background:var(--card);border-radius:14px;padding:16px;border-top:5px solid var(--c);display:flex;flex-direction:column;gap:6px}
+.dg .ql{font-size:13px;font-weight:700;color:var(--c)}
+.dg h3{font-size:19px}
+.dg .h{color:var(--mute);font-size:15px;margin:0}
+.dg .ends{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:6px}
+.dg .cs{display:flex;flex-wrap:wrap;gap:6px}
+.dg .tt{display:inline-block;font-size:14px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);cursor:help}
+.dg .tt:hover,.dg .tt:focus{border-color:var(--c);outline:none}
+@media(max-width:1100px){.dg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="karma">
+  <div class="wrap">
+    <h2>The ledger</h2>
+    <p class="lede">How you act decides what you can do. Awakening trades your freedom to lie for the Sight: from then on your word is a contract, and the spirits keep the books. Toggle what kind of practitioner you have been.</p>
+    <div class="kwrap">
+      <div>
+        <div class="kacts" id="kacts">
+          <button class="tt" data-w="2" data-tt="Kept your word" data-td="Oaths kept compound. The spirits read you as solid, and workings go smoother.">Kept your word</button>
+          <button class="tt" data-w="1" data-tt="Hospitality honored" data-td="Guest and host rules are old law. Honoring them earns standing with everything watching.">Hospitality honored</button>
+          <button class="tt" data-w="1" data-tt="Gift given freely" data-td="A gift with no strings puts the world in your debt, a little.">Gift given freely</button>
+          <button class="tt" data-w="-1" data-tt="Convenient lie" data-td="Practitioners who shade the truth get read as crooked. Workings start failing on technicalities.">Convenient lie</button>
+          <button class="tt" data-w="-2" data-tt="Boon taken, unpaid" data-td="Favors from Others accrue interest. Left unpaid, they collect themselves.">Boon taken, unpaid</button>
+          <button class="tt kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Forsworn. The Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
+        </div>
+        <p class="kverd" id="kverd" aria-live="polite"></p>
+        <p class="dcap">Karma is not morality. It is bookkeeping: promises kept, debts carried, lines crossed. The spirits do not care why.</p>
+      </div>
+      <svg class="ksvg" id="ksvg" viewBox="0 0 640 330" role="img" aria-label="A balance scale. Acts you toggle add weight to what you owe or what you are owed, and the beam tilts.">
+        <g class="kfulc" stroke-width="2.5" fill="none"><path d="M320 160 L302 296 L338 296 Z"/><line x1="230" y1="298" x2="410" y2="298"/></g>
+        <g id="kbeam"><line x1="140" y1="158" x2="500" y2="158" stroke-width="3"/><circle cx="320" cy="158" r="5"/></g>
+        <g id="kpanl"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="1.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU OWE</text></g>
+        <g id="kpanr"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="1.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU ARE OWED</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<style>
+.kwrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:18px}
+@media(max-width:760px){.kwrap{grid-template-columns:minmax(0,1fr)}}
+.ksvg{display:block;width:100%;height:auto;overflow:visible}
+.kacts{display:flex;flex-wrap:wrap;gap:8px}
+.kacts button{min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.kacts button[aria-pressed=true]{background:color-mix(in srgb,var(--xc) 16%,var(--bg));border-color:var(--xc)}
+.kacts button.kfsw[aria-pressed=true]{background:color-mix(in srgb,var(--do) 16%,var(--bg));border-color:var(--do)}
+.kverd{margin:14px 0 6px;font-weight:700;min-height:1.4em}
+.kverd.bad{color:var(--do)}.kverd.good{color:var(--st)}
+#kbeam,#kpanl,#kpanr{transition:transform 1.1s cubic-bezier(.34,1.3,.5,1)}
+.kfulc{stroke:var(--ink);fill:none}.kfulc path{fill:var(--bg)}
+#kbeam line{stroke:var(--ink);transition:stroke .5s}#kbeam circle{fill:var(--ink)}
+.kstr{stroke:var(--mute)}.kpan{fill:var(--card);stroke:var(--mute);transition:stroke .5s}
+#ksvg.fsw #kbeam line{stroke:var(--do)}
+#ksvg.fsw #kpanl .kpan{stroke:var(--do)}
+.kpl{font-size:11px;letter-spacing:.08em;fill:var(--mute);font-weight:700}
+</style>
+<script>
+(function(){
+  const sv=document.getElementById('ksvg'),beam=document.getElementById('kbeam'),pl=document.getElementById('kpanl'),pr=document.getElementById('kpanr'),verd=document.getElementById('kverd');
+  const btns=[...document.querySelectorAll('#kacts button')];
+  const CX=320,CY=158,ARM=180;
+  function layout(){
+    let net=0,fsw=false;const L=[],R=[];
+    btns.forEach(b=>{if(b.getAttribute('aria-pressed')!=='true')return;const w=+b.dataset.w;net+=w;if(b.dataset.fsw)fsw=true;(w<0?L:R).push(w);});
+    const a=fsw?-26:Math.max(-20,Math.min(20,net*4));
+    const r=a*Math.PI/180;
+    beam.style.transform=`rotate(${a}deg)`;beam.style.transformOrigin=`${CX}px ${CY}px`;
+    const lx=CX-ARM*Math.cos(r),ly=CY-ARM*Math.sin(r),rx=CX+ARM*Math.cos(r),ry=CY+ARM*Math.sin(r);
+    pl.style.transform=`translate(${lx}px,${ly}px)`;pr.style.transform=`translate(${rx}px,${ry}px)`;
+    
+    const dot=(g,xs,col)=>{g.innerHTML=xs.map((x,i)=>`<circle cx="${x}" cy="${33-Math.floor(i/5)*7}" r="3.4" style="fill:${col}"/>`).join('')};
+    const spread=n=>Array.from({length:n},(_,i)=>(i%5)*8-16);
+    dot(pl.querySelector('.kdots'),spread(L.reduce((t,w)=>t-w,0)),fsw?'var(--do)':'var(--xc)');
+    dot(pr.querySelector('.kdots'),spread(R.reduce((t,w)=>t+w,0)),'var(--st)');
+    sv.classList.toggle('fsw',fsw);
+    let msg,cls='';
+    if(fsw){msg='Forsworn. Protections void, power forfeit, and every Other may collect.';cls='bad'}
+    else if(net>=2){msg='Favored. Coincidence leans your way, and ambiguity breaks in your favor.';cls='good'}
+    else if(net>=0){msg='Square. The books are quiet, for now.'}
+    else if(net>=-2){msg='In arrears. Doors stick, rituals misfire on technicalities.';cls='bad'}
+    else{msg='Deep in debt. The world starts collecting on its own schedule.';cls='bad'}
+    verd.textContent=msg;verd.className='kverd '+cls;
+  }
+  btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');layout()})});
+  layout();
+})();
+</script>
+
+<section class="band alt" id="fails">
+  <div class="wrap">
+    <h2>How each region fails</h2>
+    <p class="lede">Every region of the map has its own way of going wrong, and most failures have a face: the Other that the practitioner, or their victim, becomes. Hover a name for what it means.</p>
+    <div class="dg">
+      <article style="--c:var(--ex)"><span class="ql">Extraction</span><h3>It runs out.</h3><p class="h">The mine is empty, and the city was built on it.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Horror" data-td="A stable form bent wrong, most often when realms are altered or practice misfires.">Horror</span><span class="tt" tabindex="0" data-tt="Scoured ground" data-td="What a Storm leaves once it has stripped the life out of a place.">Scoured ground</span></div></article>
+      <article style="--c:var(--st)"><span class="ql">Stewardship</span><h3>It demands consistency.</h3><p class="h">The vow meets a case it never imagined.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Oathbreaker" data-td="D&amp;D: when the oath breaks, the support goes and something darker fills the gap.">Oathbreaker</span><span class="tt" tabindex="0" data-tt="Bad karma" data-td="The system stops backing you. Monsters pick you first and luck turns.">Bad karma</span></div></article>
+      <article style="--c:var(--do)"><span class="ql">Domination</span><h3>It gets revenge.</h3><p class="h">The bound thing has been patient.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Clotted" data-td="Many victims bound together by a shared horror.">Clotted</span><span class="tt" tabindex="0" data-tt="Indelible" data-td="A victim who keeps coming back, like a solid echo.">Indelible</span><span class="tt" tabindex="0" data-tt="The Glazed" data-td="Weak alone, until a kernel of the old Self wakes and strikes back.">The Glazed</span></div></article>
+      <article style="--c:var(--xc)"><span class="ql">Exchange</span><h3>It comes due.</h3><p class="h">The creditor asks for something you love.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Forsworn" data-td="Break a contract and every protection goes: practice fails, karma turns, and your soul is anyone's to take.">Forsworn</span><span class="tt" tabindex="0" data-tt="Noticed" data-td="The vast thing you siphoned from finally sees who was siphoning.">Noticed</span></div></article>
+      <article style="--c:var(--se)"><span class="ql">Self</span><h3>It burns out.</h3><p class="h">One spell left in you, and two problems.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Hag" data-td="A Heartless who feeds on dreams, murder or captive toil to keep going.">Hag</span><span class="tt" tabindex="0" data-tt="Fraward" data-td="A Hyde whose alter ego wins the war for the Self.">Fraward</span><span class="tt" tabindex="0" data-tt="Fulminate" data-td="A Harbinger spent and rooted to the spot in a ring of ruined ground.">Fulminate</span><span class="tt" tabindex="0" data-tt="Paper Men" data-td="The tempered remains of someone consumed by power.">Paper Men</span></div></article>
+      <article style="--c:var(--ink)"><span class="ql">Inevitable</span><h3>There is no appeal.</h3><p class="h">Death does not renegotiate.</p><span class="ends">Ends as</span><div class="cs"><span class="tt" tabindex="0" data-tt="Gainsaid" data-td="Caught in a lie: practice falters for days, and whoever called it out takes some of your power.">Gainsaid</span><span class="tt" tabindex="0" data-tt="Forsworn's end" data-td="Aging, sickness, war and poverty hold nothing back.">Forsworn's end</span></div></article>
+    </div>
+    <p class="note">Rapacious practices carry a built-in way out for the victim, because the universe likes fairness. Without one, pressure builds and the backlash is total. That is the mechanism behind "domination gets revenge".</p>
+  </div>
+</section>
+
+
+<style>
+.dnd .lk2{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--mute)}
+.dnd .lk2 span{display:inline-flex;align-items:center;gap:6px}.dnd .lk2 i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.dc{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:14px 16px 12px;border-top:4px solid var(--c);transition:opacity .5s,transform .5s}
+.dc.an{border-top-style:dashed;background:transparent;outline:1.5px dashed var(--line);outline-offset:-1.5px}
+.dl3{font-size:12px;font-weight:700;color:var(--mute)}
+.pr{margin:4px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;line-height:1.2}
+.pk{font-family:Cinzel,Georgia,serif;font-size:17px;font-weight:700;color:var(--c)}
+.dc[style*="--ink"] .pk{color:var(--ink)}
+.eq{color:var(--mute);font-size:17px}
+.pr b{font-size:16px}
+.ln{margin:0 0 10px;font-size:15px;color:var(--mute);line-height:1.4}
+.ed{align-self:flex-start;margin-top:auto;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--card);color:var(--ink)}
+.dc.an .ed::after{content:" · my link";font-weight:400;color:var(--mute)}
+.ivs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:22px;background:var(--ink);color:var(--bg);border-radius:14px;overflow:hidden}
+.ivh{grid-column:1/-1;padding:14px 18px 4px;font-family:Cinzel,Georgia,serif;font-size:18px;font-weight:700}
+.ivh small{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:400;font-size:14px;opacity:.7;margin-left:8px}
+.iv2{padding:10px 18px 16px;display:flex;flex-direction:column;gap:2px;border-left:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.iv2:nth-child(2){border-left:0}
+.iv2 b{font-size:16px}.iv2 span{font-size:14px;opacity:.75}.iv2 em{font-style:normal;font-size:13.5px;font-weight:700;margin-top:4px;color:color-mix(in srgb,var(--xc) 70%,var(--bg))}
+.js .dnd:not(.in) .dc{opacity:0;transform:translateY(16px)}
+@media(max-width:700px){.ivs{grid-template-columns:repeat(2,minmax(0,1fr))}.iv2:nth-child(4){border-left:0}}
+</style>
+<section class="band dnd" id="dnd">
+  <div class="wrap">
+    <h2>D&amp;D already does this</h2>
+    <p class="lede">Every link in the chain has a counterpart somewhere in D&amp;D's history. Raw material for fleshing things out.</p>
+    <p class="lk2"><span style="--c:var(--ex)"><i></i>Source</span><span style="--c:var(--xc)"><i></i>Stance</span><span style="--c:var(--do)"><i></i>Currency</span><span style="--c:var(--st)"><i></i>Pattern</span><span style="--c:var(--ink)"><i></i>Consequence</span><span>Dashed card: my analogy, not a rules match</span></p>
+    <div class="dgrid"><article class="dc" style="--c:var(--ex)"><span class="dl3">Source</span><p class="pr"><span class="pk">Diffuse</span><span class="eq" aria-hidden="true">≈</span><b>Primal spirits</b></p><p class="ln">Spirits of hill and river. Allied with, never worshipped.</p><span class="ed">4e</span></article><article class="dc" style="--c:var(--ex)"><span class="dl3">Source</span><p class="pr"><span class="pk">Council</span><span class="eq" aria-hidden="true">≈</span><b>Seelie and Unseelie</b></p><p class="ln">Two courts, split by rivalry, not morality.</p><span class="ed">5e</span></article><article class="dc" style="--c:var(--ex)"><span class="dl3">Source</span><p class="pr"><span class="pk">Sovereign</span><span class="eq" aria-hidden="true">≈</span><b>Gods and belief</b></p><p class="ln">Believe hard enough and the planes move.</p><span class="ed">Planescape</span></article><article class="dc" style="--c:var(--ex)"><span class="dl3">Source</span><p class="pr"><span class="pk">Realm as creditor</span><span class="eq" aria-hidden="true">≈</span><b>Domains of Dread and Delight</b></p><p class="ln">A realm with a ruler: darklord or archfey.</p><span class="ed">5e</span></article><article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Exchange</span><span class="eq" aria-hidden="true">≈</span><b>Planar ally</b></p><p class="ln">Ask the god’s servant. Agree the price first.</p><span class="ed">3.5, 5e</span></article><article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Domination</span><span class="eq" aria-hidden="true">≈</span><b>Planar binding</b></p><p class="ln">Trap it in a circle. It tests the circle every day.</p><span class="ed">3.5, PF1</span></article><article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Stewardship</span><span class="eq" aria-hidden="true">≈</span><b>The paladin’s cause</b></p><p class="ln">Power from the cause as much as the god.</p><span class="ed">5e</span></article><article class="dc" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Departments</span><span class="eq" aria-hidden="true">≈</span><b>Incarnum chakras</b></p><p class="ln">Crown, brow, throat, heart. Soul-stuff worn on the body.</p><span class="ed">3.5</span></article><article class="dc" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Soul</span><span class="eq" aria-hidden="true">≈</span><b>Soul coins</b></p><p class="ln">Souls minted into the currency of Hell.</p><span class="ed">5e</span></article><article class="dc" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Rapacious</span><span class="eq" aria-hidden="true">≈</span><b>Night hag soul bag</b></p><p class="ln">Stitched flesh. One stolen soul at a time.</p><span class="ed">5e</span></article><article class="dc an" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Stake</span><span class="eq" aria-hidden="true">≈</span><b>Essentia</b></p><p class="ln">Soul invested, not spent. A fourth way to pay.</p><span class="ed">3.5</span></article><article class="dc an" style="--c:var(--st)"><span class="dl3">Pattern</span><p class="pr"><span class="pk">Seals and the Paths</span><span class="eq" aria-hidden="true">≈</span><b>Binder and vestiges</b></p><p class="ln">Seals call forgotten things. A bad pact leaks their quirks into you.</p><span class="ed">3.5</span></article><article class="dc" style="--c:var(--ink)"><span class="dl3">Consequence</span><p class="pr"><span class="pk">Karma</span><span class="eq" aria-hidden="true">≈</span><b>Ravenloft powers checks</b></p><p class="ln">Evil earns gifts. Gifts become curses.</p><span class="ed">2e, 3e</span></article><article class="dc" style="--c:var(--ink)"><span class="dl3">Consequence</span><p class="pr"><span class="pk">Forsworn</span><span class="eq" aria-hidden="true">≈</span><b>The False</b></p><p class="ln">Betray a faith you swore to. Be judged for it.</p><span class="ed">3e Realms</span></article></div>
+    <div class="ivs" aria-label="D&amp;D Inevitables and their Pact Dice counterparts"><div class="ivh">The Inevitable rung, already cast<small>D&amp;D's Inevitables, 3e and 5e</small></div><div class="iv2"><b>Kolyarut</b><span>enforces oaths and contracts</span><em>Law, the Forsworn</em></div><div class="iv2"><b>Marut</b><span>enforces death</span><em>the Death Incarnation</em></div><div class="iv2"><b>Zelekhut</b><span>enforces fugitives</span><em>hunts the Fugitive</em></div><div class="iv2"><b>Quarut</b><span>enforces time and space</span><em>the Time Incarnation</em></div></div>
+  </div>
+</section>
+<style>
+.lk{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,var(--bg));color:var(--ink);border:1px solid var(--c)}
+.wgr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 14px;align-items:center;margin-top:20px;background:var(--bg);border-radius:16px;padding:18px 20px}
+.wgr>span:nth-child(odd){font-size:13.5px;font-weight:700;color:var(--mute)}
+.wgr>div{display:flex;flex-wrap:wrap;gap:8px}
+.wg2{display:inline-flex;flex-direction:column;gap:4px;align-items:flex-start;background:var(--card);border-radius:10px;padding:8px 12px;font-size:15px}
+.xl{display:inline-block;margin-top:16px;font-weight:700;color:var(--xc)}
+@media(max-width:560px){.wgr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="grid">
+  <div class="wrap">
+    <h2>Reading Wildbow's grid</h2>
+    <p class="lede">Pact Dice sorts every practice by a column and a row. Tag each heading with the choice it really answers, and you can see why his grid overlaps with itself: Source shows up on both sides, and Stance and Currency each get one heading. He says himself that row versus column barely matters.</p>
+    <div class="wgr"><span>Columns</span><div><span class="wg2"><b>Conflict</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Deals</b><em class="lk" style="--c:var(--xc)">Stance</em></span><span class="wg2"><b>Visceral</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Immaterial</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Divine</b><em class="lk" style="--c:var(--ex)">Source</em></span></div><span>Rows</span><div><span class="wg2"><b>Conjure</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Prices</b><em class="lk" style="--c:var(--do)">Currency</em></span><span class="wg2"><b>Tools</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Realms</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Interact</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Lore</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Protect</b><em class="lk" style="--c:var(--se)">Form</em></span></div></div>
+    <p class="note">The tags are my reading of his definitions. Lore as Form and Interact as Source are the most arguable.</p>
+    <a class="xl" href="https://claude.ai/artifact/2MzEUk74f8LGza73TRSM4t">Open the practice explorer: all 383 named practices on his grid</a>
+  </div>
+</section>
+<section class="band" style="padding-block:40px">
+  <div class="wrap">
+    <p class="close">Taking creates victims. Spending creates limits. Bargaining creates relationships. Stewardship creates obligations. The Inevitable creates rules.</p>
+  </div>
+</section>
+<style>.close{font-family:Cinzel,Georgia,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.35;margin:0;max-width:52ch;text-wrap:balance}</style>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+
+  /* grain panels */
+  const wave=(y0,f)=>{let d='';for(let x=0;x<=300;x+=10){d+=(x?' L':'M')+x+' '+f(x,y0).toFixed(1)}return d};
+  for(const s of document.querySelectorAll('.panel svg')){
+    const k=s.dataset.k,ys=[28,55,82,109,136,163];let h='';
+    if(k==='with'){
+      ys.forEach(y0=>{h+=`<path class="fl" d="${wave(y0,(x,y)=>95+(y-95)*(1-.55*x/300)+3*Math.sin(x/28))}"/>`});
+      h+=`<path d="M30 95 L238 95" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><path d="M236 80 L266 95 L236 110 Z" fill="var(--c)"/>`;
+    }else{
+      ys.forEach((y0,i)=>{h+=`<path class="fl" d="${wave(y0,(x,y)=>y+5*Math.sin(x/30+i))}"/>`});
+      if(k==='against'){
+        h+=`<path d="M250 160 L72 52" stroke="var(--c)" stroke-width="5" stroke-linecap="round"/><path d="M58 44 L88 46 L76 70 Z" fill="var(--c)"/>`;
+        [[205,133],[160,106],[116,79]].forEach(([x,y])=>{h+=`<path d="M${x-9} ${y+12} L${x+9} ${y-12} M${x-12} ${y-4} L${x+12} ${y+4}" stroke="var(--do)" stroke-width="2.5" stroke-linecap="round"/>`});
+      }else{
+        h+=`<clipPath id="dc"><circle cx="150" cy="95" r="46"/></clipPath><circle cx="150" cy="95" r="46" fill="var(--bg)" stroke="var(--c)" stroke-width="3"/><g clip-path="url(#dc)">`;
+        ys.forEach((y0,i)=>{h+=`<path fill="none" stroke="var(--c)" stroke-width="2.5" d="${wave(y0,(x,y)=>y+5*Math.sin(x/30+i))}"/>`});
+        h+='</g>';
+      }
+    }
+    h+=`<text class="gl" x="296" y="186" text-anchor="end">grain of reality →</text>`;
+    s.innerHTML=h;
+  }
+
+
+  /* shared tooltip */
+  const tip=document.getElementById('tip');
+  let pinned=null;
+  const showTip=(html,x,y)=>{tip.innerHTML=html;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;let L=x+14,T=y+14;if(L+w>innerWidth-8)L=x-w-14;if(T+h>innerHeight-8)T=y-h-14;tip.style.left=Math.max(8,L)+'px';tip.style.top=Math.max(8,T)+'px'};
+  const hideTip=()=>{if(!pinned)tip.classList.remove('on')};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const atEl=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+  const bindTips=(root,sel,html)=>{
+    root.addEventListener('mouseover',e=>{const t=e.target.closest(sel);if(!t||pinned)return;showTip(html(t),e.clientX,e.clientY)});
+    root.addEventListener('mousemove',e=>{const t=e.target.closest(sel);if(!t||pinned)return;showTip(html(t),e.clientX,e.clientY)});
+    root.addEventListener('mouseout',e=>{if(e.target.closest(sel))hideTip()});
+    root.addEventListener('focusin',e=>{const t=e.target.closest(sel);if(!t)return;const [x,y]=atEl(t);showTip(html(t),x,y)});
+    root.addEventListener('focusout',e=>{if(e.target.closest(sel)){pinned=null;hideTip()}});
+  };
+  document.addEventListener('click',e=>{if(!e.target.closest('.dt,.d,.tt')){pinned=null;tip.classList.remove('on')}});
+  addEventListener('scroll',()=>{pinned=null;tip.classList.remove('on')},{passive:true});
+
+  const G={"Base grid":[["War Magic"],["Summoner"],["Elemental"],["Necromancer"],["Evangelist"],["Harbinger"],["Host"],["Blood"],["Heartless"],["Cultist"],["Goblin"],["Sympath"],["Collector"],["Luck"],["Chosen"],["Scourge"],["Nomad/City"],["Technomancer"],["Astrology"],["Draoidhe"],["Oni"],["Faerie"],["Enchant"],["Finder/Chaos"],["Shaman"],["Heroic"],["Binding"],["Alchemy"],["Augury"],["Priest"],["Ogre"],["Seals"],["Wards"],["Chrono"],["Law"]],"Spirits":[[],[],[],["Spirit Breather"],["Psychopomp"],[],[],[],["Channeler"],["Sacrificial Adept"],[],[],[],["Spiritwielder"],["Fetishist"],[],[],[],["Astral Traveler"],["Dweller in Spirit"],[],[],[],["Muse"],["Oracle"],[],[],[],["Spirit Doctor"],["Umbral Consul"],[],[],[],["Tattooed"],["Totemist"]],"Elemental":[["8 Corner Adept"],["Rudite"],["Transfigurist"],["Brainstormer"],["Djinkissed"],["Brassheart"],[],["Cataclyst"],[],[],["Elemental Jar"],[],["Kindler"],[],[],["Storm Chaser"],["Mayeure"],["Coercere"],["Slip"],["Stormsheart"],["Rustbelter"],[],["Shockjack"],[],[],["Greatspark"],[],["Principium"],[],[],["Ogre Magi"],[],["Gaian"],[],[]],"Faerie":[[],["Glamour Aesthete"],[],[],[],[],["Beguiled"],[],[],[],[],["Court Connoisseur"],[],[],[],[],["Court Ambassador"],[],[],[],["Fae Duelist"],["Fae Mage"],["Summer Child"],["Thistlewitch"],["Winter Graced"],[],["Strange Spymaster"],[],[],[],[],["Court Consort"],[],[],[]],"Warrens":[["Gang Slanger"],[],["Dumpster Divers"],[],[],["Goblin Gamer"],[],["Wound Licker"],[],[],["Fleshbinder"],["Warrens Whip"],["Chiurgeon","Slapdash"],["Assclowns"],["Killionaire"],["Gore Runner"],[],["Fomorite"],["Bogdown Witch"],[],["Namecaller"],["Brown Crowns"],["Warrens Runner","Smellamentalist"],["Namecaller"],["Argumancer"],["Warrens Ranger"],[],["Weirdo"],[],[],["Scarred"],[],["Nardbody"],[],[]],"Worship":[["Zealot"],["Herald"],["Begetter"],["Deceiver"],["Evangelist"],["Harbinger"],[],[],[],["Cultist"],[],[],[],[],["Chosen"],[],[],[],[],["Caller/Draoidhe"],[],[],[],[],["Prophets"],[],[],[],[],["Priest, Docent"],["Monk"],["Tender"],["Vessel"],["Mourner"],["Demigod"]],"Ruins":[[],["Ghost Caller"],[],["Echoist"],[],[],[],[],["Haunted"],[],[],[],["Corpsestitcher"],["Gravedigger"],["Embalmer"],[],[],[],["Ruins Delver"],[],[],[],[],["Shadowright"],[],[],[],[],["Bygone"],[],[],[],[],["Deathwarden"],[]],"Incarnations":[[],[],[],["Author of Omens"],["Arbitrator"],[],[],[],["Yoked"],["Fugitive"],[],[],[],["Burdened"],["Tanner"],[],[],[],["Apple Eater"],["Pillar Climber"],[],[],[],["Emissary"],["Ominous"],[],[],[],["Ritual Inc. Pract'r."],["Pry"],["Immortal Warrior"],["Contestant"],["Badge of Office"],["Incarnate"],["Inevitable"]],"Alchemy":[[],[],["Genesis"],[],[],[],[],["Hyde"],[],[],["Gallipot"],["Dealer"],["Chiurgeon"],["Phantasmanaut"],["Conceptor"],[],[],["Infusion"],[],["Extractor"],["Blighter"],["Maquillage"],["Glazier"],["Asphyxiant"],[],[],[],["Classic Alchemist","Principium"],[],[],["Muckamuck"],[],["Lazarus"],[],[]],"Hollow":[[],[],[],[],[],["Deathless","Wolfskin","Harbingers"],["Hosts"],["Deferred","Hyde","Abomination"],["Dream Thief","Masque","Haunted"],["Cloistered","Penitent","Cultist"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],"Rapacious":[[],["Wishmaker"],["Bloodied"],["Dream Thief"],[],["Rapparee"],["Envoy","Taker of Names"],["Ritual Killer"],["Proctor"],["Vainglory"],["Madcap"],["Peddler"],["Toymaker"],["Heartfisher","Heartforger"],["Blackforester"],[],["Conductor"],["Keeper"],[],[],["Swipe"],["Maquillage"],["Glazier"],["Cursewright"],["Deimos"],[],["Corruptor"],["Organ Thief"],[],[],[],["Interloper"],[],["Phobos"],[]],"Security":[[],[],["Thornwreath"],[],[],[],[],[],["Baskerville"],[],[],[],["Signetory"],[],[],[],[],[],["Banisher"],[],["Alarum"],["Spellbinder"],["Pin"],["Sweven"],[],[],[],[],[],[],["Monk","Realmswall"],["Censure"],["Destroyer","Conservators"],["Chainer"],["Angsturm"]],"Horror":[[],[],[],["Choir of One"],[],[],["Crossed Fingers"],["Wound Licker"],[],[],[],[],[],[],[],["Nail Biter"],["Right Hand Man"],["Shape Whipper"],["Tearjerkers"],["Upper Hand"],[],["Crossed Fingers"],[],[],[],[],[],[],[],[],["Knuckle Dragger"],["Buttoned Lips"],["Bone Picker"],["Living Soul"],["True Form"]],"Chronicles":[["Banner"],[],["Conspiracist"],["Heterodox"],["Apocryphal"],["Black Sheep"],[],[],[],[],["Keepsake"],[],[],[],[],["Estate"],["City Magic"],[],[],["Historian"],["Troupe"],[],[],["Crest"],[],["Heroic"],["Signatory"],["Exhumed","Excavator"],[],["Inheritor"],["Vigil"],[],[],[],[]],"Knots":[[],[],[],[],[],["Shark"],[],[],["Deadbeat"],[],["Knotted Stave"],["Crossroads Trader"],["Complex Craftsman"],["Cross Gardener"],[],["Knotted Nomad"],["Undercity Thane"],["Fountain Seeker"],["Unraveler"],["Odysseiac"],[],[],[],[],[],["Oddfather"],["Friend of the Valley"],["Crossbreeder"],["Subversive"],["Warped Worshiper"],[],[],["Ageless"],[],["Beyul Protector"]],"Creation":[["Draw"],["Summoner"],["Genesis"],["Insufflate"],["Fountainhead"],[],[],["Promethean Spark"],[],["Usurper"],[],["Delusives"],["Clay Sculptor"],["Heartforger"],["Engraver"],[],[],["Prime Mover"],["Fisher King"],["Demiurge"],[],[],[],[],["Aspirant"],[],[],["Principium"],[],["Docent"],[],[],[],[],["Steward"]],"Magic Items":[[],[],["Flourish"],[],[],[],[],["Irrupter","Swordswallower"],[],[],["Unsheathed","Fleshbinder","Keepsake"],["Hatcher","Peddler","Delusive"],["Craftsman","Collector","Toymaker"],["Suborned","Heartforger"],["Chosen","Grailseeker","Dragonslayer"],[],[],["Fomorite","Relic Alcazarite"],[],[],[],[],["Swordbearer","Vaultbreaker"],[],[],[],[],["Construant"],[],[],[],[],["Conservator","Konchak"],[],[]],"Paths":[[],["Dream Parade"],[],["Whimsy"],[],[],["Chaos Mage"],[],["Lost Soul"],[],[],["Boonkeep"],[],["Dream Gard'r"],[],["Little Wolf"],["Finders"],["Grounded"],["Path Runner","Receiver"],["Founder"],[],["‘Napper"],[],["Wanders"],[],[],["Seeker"],[],["The Curious"],[],[],["Loser"],[],["Transient"],[]],"Law":[[],["Castigator"],[],[],[],[],["Ivory Mask"],[],["Deadbeat"],["Penitent"],[],["Icaruscean"],[],[],["Engraver"],[],["Manuwhiri"],[],[],[],[],["Swordbearer"],[],[],[],["Heroic (variant)"],["Foregone"],["Inculpate"],["Auditor"],["Truenamer"],["Duelists"],["Contestant"],["Vanquisher"],["Agents"],["Law Mage"]],"Scrivening":[[],["Scribbler"],[],[],[],["Harbingers"],["Stigma"],[],[],[],[],["Insignia"],[],[],[],[],["Signposter"],[],[],[],[],["Memetic Pract."],[],[],[],["Mime"],["Scrivener"],["Cicatrix"],["Storytellers"],["Hieroglyph"],[],["Censure"],[],[],[]],"Dolls":[[],[],[],[],[],[],[],[],[],[],["Battle Puppeteer"],["Modeler"],["Toymaker"],["Curse Moppet"],["Engraver"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],"Antediluvian":[["Sonorite"],[],[],[],["Whilom"],["Harbinger"],[],[],[],["Primigenial"],["Fossilized"],[],["Signetory"],[],["Charkh-e-Kuhan"],["Avara"],[],[],[],[],["Ant. Companion"],["Atavistic"],["Sammu"],["Gloaming"],["Cimmerian"],["Antiquarian"],[],[],[],["Truenamer"],["Primal"],["Tremulous"],["Zahr"],["Tattooed"],["Torchbearer"]]};
+
+  /* map */
+  const QC={ex:'#3fc6c9',st:'#62d08f',do:'#ff6f86',xc:'#ae90ff',se:'#efeaf7',iv:'#cfc7de'};
+  const QN={ex:'Extraction',st:'Stewardship',do:'Domination',xc:'Exchange',se:'Self',iv:'Inevitable'};
+  const ivSide=s=>s<-.25?'leans toward evading':s>.25?'leans toward serving':'works within it';
+  const EX=[
+    ['Wizard','D&D',-.55,.3,'Forces the diffuse Weave with formula and components'],
+    ['Glintstone sorcery','Elden Ring',-.75,.2,'Mines star fragments for power'],
+    ['Defiler','Dark Sun',-.8,.58,'Drains the living land to ash'],
+    ['Technomancer','Pact Dice, Visceral × Realms',-.42,.52,'Commands machines and the spirits in them'],
+    ['Bard','D&D',-.12,.24,'Sympathy: music the Weave recognises'],
+    ['Collector','Pact Dice, Visceral × Tools',-.2,.42,'Power from the unity of a collection'],
+    ['Heroic','Pact Dice, Conflict × Lore',-.3,.7,'Calls on the pattern of history'],
+    ['Glamour','Pale',0,.45,'Deceives the universe into paying'],
+    ['Druid','D&D',0.62,0.62,'Belongs to nature and keeps its taboos'],
+    ['Paladin','D&D',0.35,0.22,'Eases reality’s work and is carried by it'],
+    ['Psychopomp','Pact Dice, Divine × Conjure',0.7,0.36,'Joins the spirits’ important work to gain leeway'],
+    ['Preserver','Dark Sun',.72,.56,'Draws gently so the land recovers'],
+    ['Fae Mage','Pact Dice, Deals × Interact',.38,1,'Politics with a court of Others'],
+    ['Namecaller','Pact Dice, Warrens',-.38,1,'Works a goblin pecking order'],
+    ['Blood mage','Many',-.22,1.22,'Spends a reserve that belongs to someone else'],
+    ['Collector (Taker)','Pale',-.38,1.48,'Takes what other practitioners own'],
+    ['Goblin King','Pact Dice, Warrens',-.55,1.34,'Rules a horde by dominance'],
+    ['Binder','Pact',-0.6,1.8,'Restrains a will and extracts service'],
+    ['Cleric','D&D',0.3,1.4,'A bargain kept through worship'],
+    ['Incantations','Elden Ring',0.7,1.36,'Faith in an Outer God, agenda attached'],
+    ['Warlock','D&D',.52,1.76,'Power on loan from a patron'],
+    ['Cultist','Pact Dice, Divine × Prices',.12,1.86,'Siphons a vast power and hopes it never notices'],
+    ['Sorcerer','D&D','self',0,'Pays from an innate reserve'],
+    ['Witch or wizard','Harry Potter','self',1,'Skill and stamina, little else'],
+    ['Hyde','Pact Dice, Hollow','self',2,'Splits the Self into a rival alter ego'],
+    ['Heartless','Pact Dice, Hollow','self',3,'Trades away humanity piece by piece'],
+    ['Fugitive','Pact Dice, Incarnations',-.55,3,'Evades an Inevitable force'],
+    ['Incarnate','Pact Dice, Incarnations',.05,3,'Takes on part of an Incarnation’s role'],
+    ['Law Mage','Pact Dice, Law',.55,3,'Administers the Law itself']
+  ];
+  const CC=['Conflict','Deals','Visceral','Immaterial','Divine'],CR=['Conjure','Prices','Tools','Realms','Interact','Lore','Protect'];
+  const FL=Object.keys(G).filter(f=>f!=='Base grid');
+  const FY={Spirits:.2,Elemental:.15,Scrivening:.3,Alchemy:.4,Dolls:.45,'Magic Items':.45,Chronicles:.55,Paths:.6,Ruins:.65,Horror:.7,Knots:.85,Warrens:.95,Faerie:1.05,Rapacious:1.25,Antediluvian:1.5,Security:1.6,Creation:1.75,Worship:1.85,Incarnations:3,Law:3,Hollow:'self'};
+  const CYA=[0,.15,-.1,-.05,.25],CXA=[-.55,.45,-.35,-.05,.3],RXA=[-.1,0,-.05,0,.05,.1,.25];
+  const FXA={Rapacious:-.45,Security:-.25,Worship:.2,Faerie:.15,Law:.2,Creation:.05};
+  const hsh=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return ((h>>>0)%1000)/1000};
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const PD=[];let selfN=4;
+  FL.forEach(f=>G[f].forEach((L,i)=>L.forEach(n=>{
+    const ci=i%5,ri=Math.floor(i/5),fy=FY[f];
+    const j1=(hsh(n+f)-.5)*.14,j2=(hsh(f+n)-.5)*.14;
+    let s,c;
+    if(fy==='self'){s='self';c=selfN++}
+    else if(fy===3){s=cl((CXA[ci]+RXA[ri]+(FXA[f]||0))*1.3+j1*4,-.98,.98);c=3}
+    else{s=cl((CXA[ci]+RXA[ri]+(FXA[f]||0))*(ri===1?.55:1)+j1,-.92,.92);c=cl(fy+CYA[ci]+j2,.2,1.94)}
+    PD.push([n,'Pact Dice, '+f+', '+CC[ci]+' × '+CR[ri],s,c,'',f]);
+  })));
+  const quad=(s,c)=>s==='self'?'se':c>=2.5?'iv':c<1?(s<0?'ex':'st'):(s<0?'do':'xc');
+  const pos=(s,c,nSelf)=>{
+    if(s==='self'){const a=-Math.PI/4+c*(2*Math.PI/Math.max(nSelf,1)),r=nSelf<=8?40:(c%2?31:45);return [380+r*Math.cos(a),330+r*Math.sin(a)]}
+    if(c>=2.5)return [380+s*176,649];
+    const y=80+c*250,half=Math.sqrt(Math.max(0,250*250-(y-330)**2))-14;return [380+s*half,y];
+  };
+  const dotsG=document.getElementById('dots'),labG=document.getElementById('dlabels');
+  const ms={v:'ex',f:'',lab:false};
+  const fsel=document.getElementById('mapfield');
+  fsel.innerHTML+=FL.filter(f=>f!=='Hollow'||true).map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join('');
+  let ALL=[];
+  const FT=new Set(['Wizard','Glintstone sorcery','Defiler','Druid','Paladin','Psychopomp','Warlock','Cleric','Incantations','Binder','Blood mage','Goblin King']);
+  const idotsG=document.getElementById('idots'),ilabG=document.getElementById('ilabels');
+  const story={step:0,mode:'ex'};
+  const drawMap=()=>{
+    const mode=story.mode||ms.v;
+    const ex=mode!=='pd'?EX.map(d=>[...d,null,true]):[];
+    let pd=mode!=='ex'?PD.filter(d=>!ms.f||d[5]===ms.f).map(d=>[...d,false]):[];
+    pd.filter(d=>d[2]==='self').forEach((d,k)=>{d[3]=k+(ex.length?4:0)});
+    ALL=[...pd,...ex];
+    const nSelf=ALL.filter(d=>d[2]==='self').length;
+    const iv=ALL.map((d,i)=>[d,i]).filter(([d])=>d[2]!=='self'&&d[3]>=2.5).sort((a,b)=>a[0][2]-b[0][2]);
+    const ivPos={},LN=[649,640,658,632,666],last=LN.map(()=>-99);
+    iv.forEach(([d,i])=>{const x=380+d[2]*176;let k=LN.findIndex((_,j)=>x-last[j]>=11);if(k<0)k=LN.reduce((b,_,j)=>last[j]<last[b]?j:b,0);last[k]=x;ivPos[i]=[x,LN[k]]});
+    let h='',lh='',ih='',il='';
+    ALL.forEach((d,i)=>{
+      const [x,y]=ivPos[i]||pos(d[2],d[3],nSelf),q=quad(d[2],d[3]),isEx=d[6],k=isEx?'ex':'pd';
+      const dl=isEx?(i%29)*45:(i*13)%700;
+      const kk=k+(isEx&&FT.has(d[0])?' ft':''),lft=d[2]==='self'&&x<380;
+      const c=`<circle class="dt ${kk} q-${q}" style="transition-delay:${dl}ms" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isEx?6.5:4.2}" fill="${QC[q]}" tabindex="${isEx?0:-1}" role="button" aria-label="${esc(d[0])}"></circle>`;
+      const t=((isEx||ms.f)&&!(ivPos[i]&&iv.length>4))?`<text class="dl ${kk} q-${q}" x="${(x+(lft?-9:9)).toFixed(1)}" y="${(y+4).toFixed(1)}"${lft?' text-anchor="end"':''}>${esc(d[0])}</text>`:'';
+      if(ivPos[i]){ih+=c;il+=t}else{h+=c;lh+=t}
+    });
+    dotsG.innerHTML=h;labG.innerHTML=lh;idotsG.innerHTML=ih;ilabG.innerHTML=il;
+    document.getElementById('maphint').textContent=(ALL.length+' practices shown. Hover or tap a dot for details.')+(mode!=='ex'?' Pact Dice positions are estimated from column, row and field, so read them as a rough map.':'');
+  };
+  const mapTip=t=>{const d=ALL[+t.dataset.i],q=quad(d[2],d[3]);return `<b>${esc(d[0])}</b><span class="m">${esc(d[1])}</span><br><span style="color:${QC[q]}">${QN[q]}${q==='iv'?', '+ivSide(d[2]):''}</span>${d[4]?'<br>'+esc(d[4]):''}`};
+  bindTips(document.getElementById('map'),'.dt',mapTip);
+  document.getElementById('map').addEventListener('click',e=>{const t=e.target.closest('.dt');if(!t)return;pinned=t;const [x,y]=atEl(t);showTip(mapTip(t),x,y);e.stopPropagation()});
+  document.getElementById('map').addEventListener('keydown',e=>{const t=e.target.closest('.dt');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pinned=t;const [x,y]=atEl(t);showTip(mapTip(t),x,y)}});
+  document.getElementById('mapctl').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='maplab'){ms.lab=!ms.lab;b.setAttribute('aria-pressed',ms.lab)}
+    else{ms.v=b.dataset.v;for(const x of b.parentNode.querySelectorAll('button[data-v]'))x.setAttribute('aria-pressed',x===b);fsel.disabled=ms.v==='ex'}
+    applyStep('12',true);
+  });
+  fsel.addEventListener('change',()=>{ms.f=fsel.value;applyStep(12,true)});
+  const mapEl=document.getElementById('map');
+  const A=['gV','gH','gQ','gT'],B2=[...A,'gS','gI','gD'],qs=(q,g,sd)=>({g:[...A,'gY',g],hl:q,cam:q,v:['ft','lab','ax'+sd]});
+  const SS={1:{g:['gZ']},2:{g:['gR']},3:{g:['gV','gH','gQ','gG']},4:qs('ex','gPex','l'),5:qs('st','gPst','r'),6:qs('xc','gPxc','r'),7:qs('do','gPdo','l'),
+    8:{g:[...A,'gS'],hl:'se',cam:'se',v:['ft','self','lab']},'8.1':{g:['gQ','gS','gX'],hl:'se',cam:'ly',v:['lay']},'8.2':{g:['gQ','gS','gX'],hl:'se',cam:'bd',v:['dep']},d0:{g:['gQ','gS','gX'],hl:'se',cam:'b0',v:['dep','dp0']},d1:{g:['gQ','gS','gX'],hl:'se',cam:'b1',v:['dep','dp1']},d2:{g:['gQ','gS','gX'],hl:'se',cam:'b2',v:['dep','dp2']},d3:{g:['gQ','gS','gX'],hl:'se',cam:'b3',v:['dep','dp3']},d4:{g:['gQ','gS','gX'],hl:'se',cam:'b4',v:['dep','dp4']},d5:{g:['gQ','gS','gX'],hl:'se',cam:'b5',v:['dep','dp5']},d6:{g:['gQ','gS','gX'],hl:'se',cam:'b6',v:['dep','dp6']},bx:{g:['gQ','gS','gX'],hl:'se',cam:'bn',v:['dep','bon']},bi:{g:['gQ','gS','gX'],hl:'se',cam:'c1',v:['dep','bon','bni']},bf:{g:['gQ','gS','gX'],hl:'se',cam:'c2',v:['dep','bon','bnf']},bdm:{g:['gQ','gS','gX'],hl:'se',cam:'c3',v:['dep','bon','bnd']},9:{g:[...A,'gS','gI'],hl:'iv',cam:'iv',v:['ft','self','inev','lab']},
+    10:{g:B2,cam:'full',v:['ex','self','inev']},11:{g:B2,cam:'full',v:['ex','self','inev','pd'],mode:'both'},12:{g:B2,cam:'full',v:['ex','self','inev','pd'],free:true}};
+  const VB={wh:[100,50,560,560],full:[100,36,560,690],ex:[105,62,300,284],st:[355,62,300,284],xc:[355,314,300,284],do:[105,314,300,284],se:[250,207,260,246],ly:[290,236,180,200],bd:[330,276,100,111],iv:[128,500,504,230],b0:[330,276.0,100,111],b1:[330,278.9,100,111],b2:[330,282.6,100,111],b3:[330,286.5,100,111],b4:[330,290.7,100,111],b5:[330,295.6,100,111],b6:[330,300.3,100,111],bn:[316,250,134,149],c1:[328,244,112,124],c2:[330,250,112,124],c3:[326,276,112,124]};
+  let vbCur=[...VB.wh],vbAnim=0,vbKey='wh';mapEl.setAttribute('viewBox',VB.wh.join(' '));
+  const mini=document.getElementById('mini');
+  const gYel=document.getElementById('gY');
+  const camTo=k=>{k=k||'wh';if(k===vbKey)return;vbKey=k;const to=VB[k],from=[...vbCur],t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1000;cancelAnimationFrame(vbAnim);
+    const tick=now=>{const t=D?Math.min(1,(now-t0)/D):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;vbCur=from.map((v,i)=>v+(to[i]-v)*e);gYel.style.transform=`scale(${(vbCur[2]*.008442).toFixed(3)})`;mapEl.setAttribute('viewBox',vbCur.map(v=>v.toFixed(1)).join(' '));if(t<1)vbAnim=requestAnimationFrame(tick)};vbAnim=requestAnimationFrame(tick)};
+  const stEls=[...document.querySelectorAll('.stp')];
+  function applyStep(n,force){
+    const st=SS[n];if(!st||(n===story.step&&!force))return;
+    const mode=st.free?null:(st.mode||'ex');
+    const redraw=force||mode!==story.mode||st.free!==!!SS[story.step]?.free;
+    story.step=n;story.mode=mode;
+    const v=[...(st.v||[])];if(st.free&&ms.lab)v.push('lab');
+    mapEl.setAttribute('class',[...st.g.map(x=>'v-'+x),...v.map(x=>'v-'+x),st.hl?'hl-'+st.hl:''].join(' '));
+    camTo(st.cam);mini.dataset.hl=st.hl||'';
+    if(redraw)drawMap();
+    stEls.forEach(el=>el.classList.toggle('on',el.dataset.s===n));
+  }
+  drawMap();applyStep('1',true);
+  const mob=matchMedia('(max-width:620px)').matches;
+  const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)applyStep(e.target.dataset.s)})},{rootMargin:mob?'-54% 0px -34% 0px':'-22% 0px -68% 0px'});
+  stEls.forEach(el=>sio.observe(el));
+
+
+
+
+
+  /* generic hover chips */
+  const ttHtml=t=>`<b>${esc(t.dataset.tt)}</b>${t.dataset.ts?`<span class="m">${esc(t.dataset.ts)}</span>`:''}${t.dataset.td?'<br>'+esc(t.dataset.td):''}`;
+  bindTips(document.body,'.tt',ttHtml);
+  document.body.addEventListener('click',e=>{const t=e.target.closest('.tt');if(!t)return;pinned=t;const [x,y]=atEl(t);showTip(ttHtml(t),x,y);e.stopPropagation()});
+
+
+
+
+
+  /* system chain */
+  const SV={1:['Diffuse','Council','Sovereign','Inevitable','Nobody'],2:['Compel','Accord','Evade','Serve','Spend'],3:['Karma','Reputation','Contract','Law','Spirit','Self','Soul'],5:['Runs out','Demands consistency','Comes due','Gets revenge','Burns out','No appeal']};
+  const SX=[
+    ['Wizard','Diffuse','Compel','Karma','The Weave, through formula and components','Runs out','A wizard compels a diffuse source and lets karma keep the tab. It runs out.'],
+    ['Paladin','Diffuse','Accord','Karma','An ideal, through an oath','Demands consistency','A paladin keeps an accord with a diffuse world, and karma pays it back. It demands consistency.'],
+    ['Fae mage','Council','Accord','Reputation','A court of Others, through favours and etiquette','Comes due','A fae mage wins standing with a council and trades on reputation. It comes due.'],
+    ['Warlock','Sovereign','Accord','Contract','A patron, through a pact','Comes due','A warlock strikes an accord with a sovereign will, on contract. It comes due.'],
+    ['Blood mage','Sovereign','Compel','Self','A living body, through blood','Gets revenge','A blood mage compels another will and spends that person\u2019s Self. It gets revenge.'],
+    ['Hyde','Nobody','Spend','Self','Their own body, through alchemy','Burns out','A Hyde has nobody on the other side, so their own Self pays. It burns out.'],
+    ['Law mage','Inevitable','Serve','Law','The Seal, through oaths and precedent','No appeal','A law mage serves a force that cannot be bargained with, and is bound by its Law. There is no appeal.']];
+  document.querySelectorAll('#sys .cs').forEach(el=>{el.innerHTML=SV[el.dataset.k].map(v=>`<span class="sc">${v}</span>`).join('')});
+  const sysx=document.getElementById('sysx');
+  sysx.innerHTML=SX.map((x,i)=>`<button aria-pressed="false" data-i="${i}">${x[0]}</button>`).join('');
+  const sysShow=i=>{const x=SX[i],pick={1:x[1],2:x[2],3:x[3],5:x[5]};
+    for(const b of sysx.children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+    document.querySelectorAll('#sys .cs').forEach((el,n)=>[...el.children].forEach(c=>{c.style.transitionDelay=(n*140)+'ms';c.classList.toggle('on',c.textContent===pick[el.dataset.k])}));
+    document.getElementById('sysfm').textContent=x[4];document.getElementById('sysout').textContent=x[6]};
+  sysx.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sysShow(+b.dataset.i)});
+  sysShow(3);
+
+  
+
+  /* reveal on scroll */
+  const RV=[['.lad2','.mt>i',(el,i)=>Math.floor(i/4)*140+(i%4)*60],['.strata','.sl',(el,i)=>i*140],['.selfx','.bic',(el,i)=>i*90],['.cre','.dv i',(el,i)=>Math.floor(i/4)*120+(i%4)*50],['.dnd','.dc',(el,i)=>i*55],['.bonds','.btab tr',(el,i)=>i*60],['.dg','article',(el,i)=>i*90],['.mx','.mxd',(el,i)=>i*80],['.panels','.panel',(el,i)=>i*140],['.tx','.cl .tt',(el,i)=>i*45],['.cg','.d',(el,i)=>(i*4)%900],['.loop','svg',()=>0]];
+  const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rio.unobserve(el);
+    const r=RV.find(r=>el.matches(r[0]));const kids=[...el.querySelectorAll(r[1])];kids.forEach((k,i)=>k.style.transitionDelay=r[2](k,i)+'ms');
+    requestAnimationFrame(()=>el.classList.add('in'));setTimeout(()=>kids.forEach(k=>k.style.transitionDelay=''),2600)})},{threshold:.18});
+  RV.forEach(([sel])=>document.querySelectorAll(sel).forEach(el=>rio.observe(el)));
+
+  /* contents */
+  const tocb=document.getElementById('tocb'),tocl=document.getElementById('tocl');
+  const tocSet=o=>{tocl.hidden=!o;tocb.setAttribute('aria-expanded',o)};
+  tocb.addEventListener('click',e=>{e.stopPropagation();tocSet(tocl.hidden)});
+  tocl.addEventListener('click',e=>{if(e.target.closest('a'))tocSet(false)});
+  document.addEventListener('click',e=>{if(!e.target.closest('#toc'))tocSet(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tocl.hidden){tocSet(false);tocb.focus()}});
+  const tocA=[...tocl.querySelectorAll('a')];
+  const tio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)tocA.forEach(a=>a.classList.toggle('cur',a.dataset.t===e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+  tocA.forEach(a=>{const el=document.getElementById(a.dataset.t);if(el)tio.observe(el)});
+}
+
+(function(){var map=document.getElementById('map'),ds=[].slice.call(document.querySelectorAll('#sring .sdot'));if(!ds.length)return;
+var OP=[61,96,140,186,236,294,350],DY=OP.map(function(v){return 286+(v-70)*.2}),t=0,last=performance.now(),th=0,hs=[1,1,1,1,1,1,1];
+function ez(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function f(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(!map.classList.contains('v-gX')&&t===0)return requestAnimationFrame(f);var on=map.classList.contains('v-dep');
+t+=(on?1:-1)*dt/1.4;t=Math.max(0,Math.min(1,t));if(t<1)th-=dt*2*Math.PI/40;
+var act=-1;map.classList.forEach(function(c){if(c.length===5&&c.indexOf('v-dp')===0)act=+c[4]});
+ds.forEach(function(g){var d=+g.dataset.i,a=th+d*2*Math.PI/7-Math.PI/2,k=ez(Math.min(1,Math.max(0,t*1.3-d*.05))),
+x=380+47*Math.cos(a),y=330+47*Math.sin(a);x+=(380-x)*k;y+=(DY[d]-y)*k;
+var tg=act<0?1:(d===act?2:.92);hs[d]+=(tg-hs[d])*Math.min(1,dt*6);
+g.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+') scale('+((.34-.05*k)*hs[d]).toFixed(3)+')')});requestAnimationFrame(f)}
+requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
