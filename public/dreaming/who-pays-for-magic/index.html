@@ -15,8 +15,8 @@
    PICTURE: a quartered wheel (will x stance) with the self at its centre and each danger at its corners
    COLOUR and TYPE: night-ink field; teal, green, crimson, violet for the four quadrants; Cinzel + Source Sans 3
    LAYOUT: wheel band, will slider, dangers, grain panels, steward loop, five axes, translations, ledger */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110e18);--ink:light-dark(#1a1622,#ece8f4);--mute:light-dark(#5d566b,#a9a2b8);--line:light-dark(#dcd6e6,#2e2a3c);--card:light-dark(#f6f4fa,#1a1724);--ex:light-dark(#0b7f86,#3fc6c9);--st:light-dark(#2a8a4c,#62d08f);--do:light-dark(#c23149,#ff6f86);--xc:light-dark(#5a35c9,#ae90ff);--se:light-dark(#6b6478,#cfc7de);--hbg:#16121f;--hink:#efeaf7}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#110e18);--ink:light-dark(#1a1622,#ece8f4);--mute:light-dark(#5d566b,#a9a2b8);--line:light-dark(#dcd6e6,#2e2a3c);--card:light-dark(#f6f4fa,#1a1724);--ex:light-dark(#0b7f86,#3fc6c9);--st:light-dark(#2a8a4c,#62d08f);--do:light-dark(#c23149,#ff6f86);--xc:light-dark(#5a35c9,#ae90ff);--se:light-dark(#6b6478,#cfc7de);--hbg:#16121f;--hink:#efeaf7}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
@@ -150,7 +150,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xc);outline-off
 .js #map.v-dp6 .xd[data-i="6"] .dN{fill:#ae90ff}
 .gvt{transition:transform 1s cubic-bezier(.55,0,.2,1)}
 .gvt .sm{transition:opacity .6s}
-.js #map.v-axl .gvt .sm,.js #map.v-axr .gvt .sm{opacity:0}
+.js #map.v-axl .gvt .sm,.js #map.v-axr .gvt .sm,.js #map.v-ex .gvt .sm,.js #map.v-ft .gvt .sm{opacity:0}
 .js #map.v-axl .gvt{transform:translateX(-130px)}
 .js #map.v-axr .gvt{transform:translateX(130px)}
 .xlay,.xdep,.xbon{opacity:0;transition:opacity .6s}
@@ -194,7 +194,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xc);outline-off
 .stick svg#map{display:block;width:100%;height:calc(100vh - 28px)}
 .stp{min-height:80vh;display:flex;align-items:flex-start}
 .stp:first-child{min-height:55vh;padding-top:8vh}
-.stp:last-child{min-height:90vh}
+.stp:last-child{min-height:90vh;padding-top:64px}
 .card{background:#1d1828;border:1px solid #3a3150;border-radius:16px;padding:22px 24px;transition:border-color .4s,box-shadow .4s}
 .stp.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
 .card .k{font-size:13px;font-weight:700;color:#b9b1c9;letter-spacing:.03em}
@@ -247,7 +247,7 @@ html{scroll-behavior:smooth}
 <div id="tip" role="tooltip"></div>
 <nav class="toc" id="toc" aria-label="Contents">
   <button class="tocb" id="tocb" aria-expanded="false" aria-controls="tocl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contents</span></button>
-  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li></ol>
+  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#words" data-t="words">New to Pact and Pale?</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li><li><a href="#v2" data-t="v2">Version 2: one chart</a></li><li><a href="#sources" data-t="sources">Sources</a></li></ol>
 </nav>
 
 <header class="band hero" id="story">
@@ -339,7 +339,7 @@ html{scroll-behavior:smooth}
               <polyline class="xl" points="441,262 424,262 413,297"/><text class="xN" x="420" y="256" fill="#efeaf7">SELF</text><text class="xS" x="420" y="262.5">you, right now</text>
               <polyline class="xl" points="300,402 322,402 374,315"/><text class="xN" x="292" y="414" fill="#ff6f86">SOUL</text><text class="xS" x="292" y="420.5">the blueprint</text>
             </g>
-            <g class="xdep"><g class="xd" data-i="0"><text class="dN" x="333" y="292.0">CROWN</text><text class="dS" x="333" y="295.6">spiritual</text><polyline class="dL" points="346.2,290.9 368,290.9 376.0,284.2"/></g><g class="xd" data-i="1"><text class="dN" x="333" y="304.4">BROW</text><text class="dS" x="333" y="308.0">awareness</text><polyline class="dL" points="344.0,303.3 368,303.3 376.0,291.2"/></g><g class="xd" data-i="2"><text class="dN" x="333" y="316.8">THROAT</text><text class="dS" x="333" y="320.4">connections</text><polyline class="dL" points="348.5,315.7 368,315.7 376.0,300.0"/></g><g class="xd" data-i="3"><text class="dN" x="333" y="329.2">HEART</text><text class="dS" x="333" y="332.8">health</text><polyline class="dL" points="346.2,328.1 368,328.1 376.0,309.2"/></g><g class="xd" data-i="4"><text class="dN" x="333" y="341.6">SOLAR PLEXUS</text><text class="dS" x="333" y="345.2">absorption</text><polyline class="dL" points="362.0,340.5 368,340.5 376.0,319.2"/></g><g class="xd" data-i="5"><text class="dN" x="333" y="354.0">SACRUM</text><text class="dS" x="333" y="357.6">wantings</text><polyline class="dL" points="348.5,352.9 368,352.9 376.0,330.8"/></g><g class="xd" data-i="6"><text class="dN" x="333" y="366.4">WOOHOO</text><text class="dS" x="333" y="370.0">legacy</text><polyline class="dL" points="348.5,365.3 368,365.3 376.0,342.0"/></g></g>
+            <g class="xdep"><g class="xd" data-i="0"><text class="dN" x="333" y="281.3">CROWN</text><text class="dS" x="333" y="284.5">spiritual</text><polyline class="dL" points="346.2,280.2 368,280.2 376.0,284.2"/></g><g class="xd" data-i="1"><text class="dN" x="333" y="292.3">BROW</text><text class="dS" x="333" y="295.5">awareness</text><polyline class="dL" points="344.0,291.2 368,291.2 376.0,291.2"/></g><g class="xd" data-i="2"><text class="dN" x="333" y="301.1">THROAT</text><text class="dS" x="333" y="304.3">connections</text><polyline class="dL" points="348.5,300.0 368,300.0 376.0,300.0"/></g><g class="xd" data-i="3"><text class="dN" x="333" y="310.3">HEART</text><text class="dS" x="333" y="313.5">health</text><polyline class="dL" points="346.2,309.2 368,309.2 376.0,309.2"/></g><g class="xd" data-i="4"><text class="dN" x="333" y="320.3">SOLAR PLEXUS</text><text class="dS" x="333" y="323.5">absorption</text><polyline class="dL" points="362.0,319.2 368,319.2 376.0,319.2"/></g><g class="xd" data-i="5"><text class="dN" x="333" y="331.9">SACRUM</text><text class="dS" x="333" y="335.1">wantings</text><polyline class="dL" points="348.5,330.8 368,330.8 376.0,330.8"/></g><g class="xd" data-i="6"><text class="dN" x="333" y="343.1">WOOHOO</text><text class="dS" x="333" y="346.3">legacy</text><polyline class="dL" points="348.5,342.0 368,342.0 376.0,342.0"/></g></g>
           </g>
           <g id="dots"></g>
           <g id="dlabels"></g>
@@ -416,6 +416,21 @@ html{scroll-behavior:smooth}
 .sysout{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,2vw,22px);line-height:1.35;margin-top:22px;max-width:60ch;text-wrap:balance}
 @media(max-width:980px){.sys{grid-template-columns:minmax(0,1fr);gap:22px}.sy:not(:last-child)::after{right:50%;top:auto;bottom:-18px;border:7px solid transparent;border-top-color:var(--mute);transform:translateX(50%)}}
 </style>
+<style>
+.gls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gls .tt{font-size:15px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:help}
+.gls .tt:hover,.gls .tt:focus{border-color:var(--xc);outline:none}
+.gw{border-bottom:1.5px dotted color-mix(in srgb,var(--xc) 70%,transparent);cursor:help}
+.gw:focus{outline:2px solid var(--xc);outline-offset:2px;border-radius:2px}
+</style>
+<section class="band alt" id="words">
+  <div class="wrap">
+    <h2>New to Pact and Pale?</h2>
+    <p class="lede">This guide borrows its terms from Wildbow's web serials Pact and Pale, and his tabletop game Pact Dice. You don't need to have read them. These are the words that come up; hover or tap one for its meaning, and look for the dotted underline further down.</p>
+    <div class="gls" id="gls"></div>
+  </div>
+</section>
+
 <section class="band" id="system">
   <div class="wrap">
     <h2>The system in one line</h2>
@@ -425,7 +440,7 @@ html{scroll-behavior:smooth}
       <div class="sy"><span class="n">Choice 1</span><h3>Source</h3><p class="qq">Who is on the other side?</p><div class="cs" data-k="1"></div><p class="at">The wheel's vertical axis, and the coordination ladder</p></div>
       <div class="sy"><span class="n">Choice 2</span><h3>Stance</h3><p class="qq">How do you get it to pay?</p><div class="cs" data-k="2"></div><p class="at">The wheel's horizontal axis, and the steward's loop</p></div>
       <div class="sy"><span class="n">Choice 3</span><h3>Currency</h3><p class="qq">What is the bill written in?</p><div class="cs" data-k="3"></div><p class="at">The ledgers, and what gets spent</p></div>
-      <div class="sy"><span class="n">Choice 4</span><h3>Form</h3><p class="qq">What is the working made of?</p><p class="fm" id="sysfm"></p><p class="at">Reading Wildbow's grid</p></div>
+      <div class="sy"><span class="n">Choice 4</span><h3>Form</h3><p class="qq">What is the working made of?</p><div class="cs" data-k="4"></div><p class="fm" id="sysfm" style="margin-top:8px"></p><p class="at">Reading Wildbow's grid</p></div>
       <div class="sy last"><span class="n">Result</span><h3>Consequence</h3><p class="qq">How does it fail?</p><div class="cs" data-k="5"></div><p class="at">How each region fails</p></div>
     </div>
     <p class="sysout" id="sysout" aria-live="polite"></p>
@@ -747,7 +762,7 @@ html{scroll-behavior:smooth}
       <span class="tt bad" tabindex="0" data-tt="Subverted" data-td="The familiar ends up running the relationship.">Subverted</span>
       <span class="tt bad" tabindex="0" data-tt="Collapsed" data-td="A higher Other's power floods through and leaves the practitioner a shell.">Collapsed</span>
     </div>
-    <p class="note">The text also names Loose, Parallel and Casual bonds. Rule of thumb from the same text: check what you are bonding first, and adapt an existing arrangement rather than building one from nothing. Sources: Famulus, Implementum and Demesnes texts (Pale extra material 6.1, 6.3, 6.5). The later chapters of the last two I only read in summary.</p>
+    <p class="note">The text also names Loose, Parallel and Casual bonds. Rule of thumb from the same text: check what you are bonding first, and adapt an existing arrangement rather than building one from nothing.</p>
   </div>
 </section>
 
@@ -778,7 +793,7 @@ html{scroll-behavior:smooth}
 .bqs{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
 .bqs svg{display:block;width:100%;max-height:88vh;height:auto}
 .bqp{min-height:78vh;display:flex;align-items:center}
-.bqp:first-child{min-height:60vh}
+.bqp:first-child{min-height:48vh}
 .bqp:last-child{min-height:95vh}
 .bqp.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
 .bqp .card .t2{display:block;margin-top:10px;font-size:13px;font-weight:700;color:#b9b1c9}
@@ -792,7 +807,7 @@ html{scroll-behavior:smooth}
 #bqv .bqx{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.6,0,.3,1);transition-delay:var(--d,0s);transform-box:fill-box}
 #bqv .fade{opacity:0;transition:opacity .8s;transition-delay:var(--d,0s)}
 #bqv .dash{stroke-dasharray:6 6;stroke-dashoffset:0}
-#bqv.m-up .g-up,#bqv.m-keep .g-keep,#bqv.m-def .g-def,#bqv.m-lock .g-lock,#bqv.m-cliff .g-cliff,#bqv.m-skip .g-skip{opacity:1}
+#bqv.m-0 .g-0,#bqv.m-up .g-up,#bqv.m-keep .g-keep,#bqv.m-def .g-def,#bqv.m-lock .g-lock,#bqv.m-cliff .g-cliff,#bqv.m-skip .g-skip{opacity:1}
 #bqv.m-up .g-up .br,#bqv.m-keep .g-keep .br,#bqv.m-def .g-def .br,#bqv.m-skip .g-skip .br{transform:none}
 #bqv.m-cliff .g-cliff .bqx,#bqv.m-lock .g-lock .bqx{transform:none}
 #bqv.m-def .g-def .fade,#bqv.m-skip .g-skip .fade,#bqv.m-cliff .g-cliff .fade,#bqv.m-lock .g-lock .fade{opacity:1}
@@ -884,6 +899,7 @@ html{scroll-behavior:smooth}
           <text class="lb fade" x="548" y="138" text-anchor="end" style="--d:1.6s">growth, still owed</text>
         </g>
 
+        <g class="mo g-0"><path class="dash" d="M100 300 C220 200 420 200 560 300" fill="none" stroke="#8a7fa6" stroke-width="2"/><text class="lb2" x="150" y="270">one working's bill</text><text class="lb" x="330" y="196" text-anchor="middle" style="font-size:22px">?</text><text class="lb" x="470" y="226" text-anchor="middle" style="font-size:22px">?</text><text class="lb" x="560" y="286" text-anchor="middle" style="font-size:22px">?</text></g>
         <g id="bqcoin" style="transform:translate(87px,300px)"><circle class="c2" r="20"/><circle class="c1" r="11"/></g>
       </svg>
     </div>
@@ -897,7 +913,7 @@ html{scroll-behavior:smooth}
       <div class="bqp" data-m="skip"><div class="card"><span class="k c" style="color:#3fc6c9">Skipped growth</span><h3>The shortcut keeps a tab.</h3><p>Running a Path gives the payoff of a journey without the growth the journey would have made. Its prizes often run on broken logic.</p><span class="t2">Principle</span><p class="tb">A shortcut leaves the growth as an unpaid debt.</p><span class="t2">At the table</span><p class="tb">A boon now, a flaw or Experience owed later.</p><p class="tb" style="margin-top:12px">Pale keeps a visible meter for drift: the Barometer, an item bound to you that darkens and frays as you go wrong. There is one in the corner of this page. Try the prototypes and watch it.</p></div></div>
     </div>
   </div>
-  <div class="wrap" style="padding-bottom:clamp(28px,4vw,64px)"><p class="note" style="color:#b9b1c9">Sources: Notes on Others, Bedtime Reading, Magic Item Identification, Faerie Courts &amp; Goblins, Path Practicalities (1.2, 4.5, 9.z, 5.2, 9.3). The last three are image pages read through reader transcripts. The contract wording is mine.</p></div>
+  <div class="wrap" style="padding-bottom:clamp(28px,4vw,64px)"><p class="note" style="color:#b9b1c9">The contract wording is mine.</p></div>
 </section>
 
 <section class="band alt" id="others">
@@ -919,7 +935,7 @@ html{scroll-behavior:smooth}
         <div class="oc"><b>The community</b><p>Killing a being that kept the balance is blamed on greed, and those who stayed and cooperated are called as good as complicit.</p><p class="pr2">Harm to a shared keeper spreads to all.</p></div>
       </div>
     </div>
-    <p class="note">My reading, building on the fairness rule in Rapacious practices: the further a bill travels from the person who chose it, the more backlash it stores. Sources: Spell Notes #2, Information Packet, Bedtime Reading, Just in Case, Famulus text (2.3, 4.1, 4.5, 11.2, 6.1).</p>
+    <p class="note">My reading, building on the fairness rule in Rapacious practices: the further a bill travels from the person who chose it, the more backlash it stores.</p>
   </div>
 </section>
 
@@ -930,21 +946,22 @@ html{scroll-behavior:smooth}
     <div class="kwrap">
       <div>
         <div class="kacts" id="kacts">
-          <button class="tt" data-w="2" data-tt="Kept your word" data-td="Oaths kept compound. The spirits read you as solid, and workings go smoother.">Kept your word</button>
-          <button class="tt" data-w="1" data-tt="Hospitality honored" data-td="Guest and host rules are old law. Honoring them earns standing with everything watching.">Hospitality honored</button>
-          <button class="tt" data-w="1" data-tt="Gift given freely" data-td="A gift with no strings puts the world in your debt, a little.">Gift given freely</button>
-          <button class="tt" data-w="-1" data-tt="Convenient lie" data-td="Practitioners who shade the truth get read as crooked. Workings start failing on technicalities.">Convenient lie</button>
-          <button class="tt" data-w="-2" data-tt="Boon taken, unpaid" data-td="Favors from Others accrue interest. Left unpaid, they collect themselves.">Boon taken, unpaid</button>
-          <button class="tt kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Forsworn. The Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
+          <button data-w="2" data-tt="Kept your word" data-td="Oaths kept compound. The spirits read you as solid, and workings go smoother.">Kept your word</button>
+          <button data-w="1" data-tt="Hospitality honored" data-td="Guest and host rules are old law. Honoring them earns standing with everything watching.">Hospitality honored</button>
+          <button data-w="1" data-tt="Gift given freely" data-td="A gift with no strings puts the world in your debt, a little.">Gift given freely</button>
+          <button data-w="-1" data-tt="Convenient lie" data-td="Practitioners who shade the truth get read as crooked. Workings start failing on technicalities.">Convenient lie</button>
+          <button data-w="-2" data-tt="Boon taken, unpaid" data-td="Favors from Others accrue interest. Left unpaid, they collect themselves.">Boon taken, unpaid</button>
+          <button class="kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Forsworn. The Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
         </div>
         <p class="kverd" id="kverd" aria-live="polite"></p>
+        <p class="dcap" id="kdesc" style="min-height:2.8em;color:var(--ink)">Toggle an act to see what it does to the books.</p>
         <p class="dcap">Karma is not morality. It is bookkeeping: promises kept, debts carried, lines crossed. The spirits do not care why.</p>
       </div>
       <svg class="ksvg" id="ksvg" viewBox="0 0 640 330" role="img" aria-label="A balance scale. Acts you toggle add weight to what you owe or what you are owed, and the beam tilts.">
-        <g class="kfulc" stroke-width="2.5" fill="none"><path d="M320 160 L302 296 L338 296 Z"/><line x1="230" y1="298" x2="410" y2="298"/></g>
-        <g id="kbeam"><line x1="140" y1="158" x2="500" y2="158" stroke-width="3"/><circle cx="320" cy="158" r="5"/></g>
-        <g id="kpanl"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="1.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU OWE</text></g>
-        <g id="kpanr"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="1.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU ARE OWED</text></g>
+        <g class="kfulc" stroke-width="3.5" fill="none"><path d="M320 160 L302 296 L338 296 Z"/><line x1="230" y1="298" x2="410" y2="298"/></g>
+        <g id="kbeam"><line x1="140" y1="158" x2="500" y2="158" stroke-width="5" stroke-linecap="round"/><circle cx="320" cy="158" r="5"/></g>
+        <g id="kpanl"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1.6"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1.6"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="2.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU OWE</text></g>
+        <g id="kpanr"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1.6"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1.6"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="2.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU ARE OWED</text></g>
       </svg>
     </div>
   </div>
@@ -985,7 +1002,7 @@ html{scroll-behavior:smooth}
     const spread=n=>Array.from({length:n},(_,i)=>(i%5)*8-16);
     dot(pl.querySelector('.kdots'),spread(L.reduce((t,w)=>t-w,0)),fsw?'var(--do)':'var(--xc)');
     dot(pr.querySelector('.kdots'),spread(R.reduce((t,w)=>t+w,0)),'var(--st)');
-    sv.classList.toggle('fsw',fsw);window.jpDrift&&jpDrift('karma',fsw?45:Math.max(0,-net)*6);
+    sv.classList.toggle('fsw',fsw);window.jpDrift&&jpDrift('karma',fsw?35:Math.max(0,-net)*5);
     let msg,cls='';
     if(fsw){msg='Forsworn. Protections void, power forfeit, and every Other may collect.';cls='bad'}
     else if(net>=2){msg='Favored. Coincidence leans your way, and ambiguity breaks in your favor.';cls='good'}
@@ -994,7 +1011,7 @@ html{scroll-behavior:smooth}
     else{msg='Deep in debt. The world starts collecting on its own schedule.';cls='bad'}
     verd.textContent=msg;verd.className='kverd '+cls;
   }
-  btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');layout()})});
+  btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');document.getElementById('kdesc').textContent=b.dataset.td;layout()})});
   layout();
 })();
 </script>
@@ -1026,7 +1043,9 @@ html{scroll-behavior:smooth}
 .cnum{color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums}
 .kwrap2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:20px}
 .kfig svg{display:block;width:100%;height:auto}
-.kfig .gnd{fill:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+.kfig .gnd{fill:url(#kgr)}
+.kfig .arr{stroke-dasharray:2 11;animation:flow 1.1s linear infinite}
+@media(prefers-reduced-motion:reduce){.kfig .arr{animation:none}}
 .kfig .pool{transition:d .5s}
 .kfig .arr{fill:none;stroke-linecap:round;transition:stroke-width .4s}
 .kfig .ah{transition:transform .4s}
@@ -1057,7 +1076,7 @@ html{scroll-behavior:smooth}
         <li style="--c:var(--se)"><b>Witnesses set the price of harm.</b>Dangerous Others in knots are only punished if word gets out. And a title nobody can verify is only a claim.</li>
       </ul>
     </div>
-    <p class="note">Sources: Magic Item Identification, Implementum text, Bedtime Reading, Faerie Courts &amp; Goblins, Knots &amp; Depressions (9.z, 6.3, 4.5, 5.2, 12.7). The gift rule comes from a reader's transcript in the comments, not the post itself.</p>
+    <p class="note">The gift rule comes from a reader's transcript, not the post itself.</p>
   </div>
 </section>
 
@@ -1076,7 +1095,7 @@ html{scroll-behavior:smooth}
         <p id="cwhy" style="margin:6px 0 0"></p>
       </div>
     </div>
-    <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; a chalk circle holds only while its maker stays inside; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine. Sources: Notes on Practices, Binding &amp; Countermeasures (1.4, 6.9); 6.9 I only saw in summary, so treat it loosely.</p>
+    <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; a chalk circle holds only while its maker stays inside; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine.</p>
   </div>
 </section>
 
@@ -1085,7 +1104,7 @@ html{scroll-behavior:smooth}
     <h2>Places that keep books</h2>
     <p class="lede">Between the diffuse crowd and the council sits a creditor the wheel leaves out: the place. A knot is a place where things flow in and out. The balance of that flow decides what it becomes, and the residents who stay make it more so.</p>
     <div class="kwrap2">
-      <div class="kfig"><svg viewBox="0 0 520 260" id="ksv" role="img" aria-label="A basin in the ground with an inflow arrow on the left and an outflow arrow on the right. The level in the basin rises or falls with the balance of the flow, and its colour shows what is pooling there."><defs><marker id="kahi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ex)"/></marker><marker id="kaho" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--xc)"/></marker></defs><path class="gnd" d="M0 120 L120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 L520 120 L520 260 L0 260 Z"/><clipPath id="kclip"><path d="M120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 Z"/></clipPath><rect id="kpool" clip-path="url(#kclip)" x="0" y="236" width="520" height="40" style="transition:y .5s"/><path class="arr" id="kin" style="stroke:var(--ex)" d="M20 70 C70 70 110 80 150 128" marker-end="url(#kahi)"/><path class="arr" id="kout" style="stroke:var(--xc)" d="M370 128 C410 80 450 70 500 70" marker-end="url(#kaho)"/></svg></div>
+      <div class="kfig"><svg viewBox="0 0 520 260" id="ksv" role="img" aria-label="A basin in the ground with an inflow arrow on the left and an outflow arrow on the right. The level in the basin rises or falls with the balance of the flow, and its colour shows what is pooling there."><defs><linearGradient id="kgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#16121f"/></linearGradient><marker id="kahi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ex)"/></marker><marker id="kaho" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--xc)"/></marker></defs><path class="gnd" d="M0 120 L120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 L520 120 L520 260 L0 260 Z"/><path d="M0 160 L150 160 M370 160 L520 160 M0 200 L170 200 M350 200 L520 200" stroke="#4a4060" stroke-width="1.5" stroke-dasharray="1 7"/><clipPath id="kclip"><path d="M120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 Z"/></clipPath><rect id="kpool" clip-path="url(#kclip)" x="0" y="236" width="520" height="40" style="transition:y .5s"/><path class="arr" id="kin" style="stroke:var(--ex)" d="M20 70 C70 70 110 80 150 128" marker-end="url(#kahi)"/><path class="arr" id="kout" style="stroke:var(--xc)" d="M370 128 C410 80 450 70 500 70" marker-end="url(#kaho)"/></svg></div>
       <div class="cctl">
         <div class="pg"><b>What flows in</b><input type="range" id="kin2" min="0" max="10" value="6" aria-label="Inflow"></div>
         <div class="pg"><b>What flows out</b><input type="range" id="kout2" min="0" max="10" value="5" aria-label="Outflow"></div>
@@ -1095,7 +1114,7 @@ html{scroll-behavior:smooth}
       </div>
     </div>
     <div class="seat"><b>Seats are pre-funded accounts.</b><p>Excess power sinks into a depression and fills it, making something like a demesne. A judge's seat is a depression dug in advance, and karma cooperates with whoever sits in it. An office is a store of power that pays its holder.</p></div>
-    <p class="note">Knot states and the seat idea come from Knots &amp; Depressions (12.7), read through a reader's transcript. The reader's source puts about three in four knots on the way to the noose. Thresholds in the prototype are mine.</p>
+    <p class="note">Knot states and the seat idea come from a reader's transcript. The reader's source puts about three in four knots on the way to the noose. Thresholds in the prototype are mine.</p>
   </div>
 </section>
 
@@ -1164,7 +1183,7 @@ html{scroll-behavior:smooth}
         <tr><td>The deferred bill</td><td>Faerie price, ten times later</td><td>A patron's favour, called in by the DM <span class="tg">add</span></td><td>Fear, banked by the GM and spent later</td></tr>
         <tr><td>Claim on things</td><td>Lifelines, implements that return</td><td>Attunement slots</td><td>No direct rule <span class="tg">add</span></td></tr>
         <tr><td>Shared bonds</td><td>Familiar, both ways</td><td>Find Familiar; Pact of the Chain</td><td>The Beastbound ranger's companion</td></tr>
-        <tr><td>Domination gets revenge</td><td>Bindings, Clotted, the Glazed</td><td>Planar Binding; the revenge after it ends is yours to add <span class="tg">add</span></td><td>An adversary's Fear moves, aimed at the binder <span class="tg">add</span></td></tr>
+        <tr><td>Domination gets revenge</td><td>Bindings, Clotted, the Glazed</td><td>Planar Binding; nothing for after it ends <span class="tg">add</span></td><td>An adversary's Fear moves, aimed at the binder <span class="tg">add</span></td></tr>
         <tr><td>Oaths and the ledger</td><td>Karma, Forsworn, Gainsaid</td><td>Paladin oaths and the Oathbreaker</td><td>Hope as favour; nothing for breaking your word <span class="tg">add</span></td></tr>
         <tr><td>Places keep books</td><td>Knots, depressions, demesnes</td><td>Hallow; Ravenloft's domains</td><td>Environments with their own Fear features</td></tr>
       </tbody>
@@ -1201,7 +1220,7 @@ html{scroll-behavior:smooth}
     <a class="xl" href="https://claude.ai/artifact/2MzEUk74f8LGza73TRSM4t">Open the practice explorer: all 383 named practices on his grid</a>
   </div>
 </section>
-<section class="band" style="padding-block:40px">
+<section class="band" style="padding-block:40px 120px">
   <div class="wrap">
     <p class="close">Taking creates victims. Spending creates limits. Bargaining creates relationships. Stewardship creates obligations. Delay creates interest. The Inevitable creates rules.</p>
   </div>
@@ -1358,7 +1377,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   const SS={1:{g:['gZ']},2:{g:['gR']},3:{g:['gV','gH','gQ','gG']},4:qs('ex','gPex','l'),5:qs('st','gPst','r'),6:qs('xc','gPxc','r'),7:qs('do','gPdo','l'),
     8:{g:[...A,'gS'],hl:'se',cam:'se',v:['ft','self','lab']},'8.1':{g:['gQ','gS','gX'],hl:'se',cam:'ly',v:['lay']},'8.2':{g:['gQ','gS','gX'],hl:'se',cam:'bd',v:['dep']},d0:{g:['gQ','gS','gX'],hl:'se',cam:'b0',v:['dep','dp0']},d1:{g:['gQ','gS','gX'],hl:'se',cam:'b1',v:['dep','dp1']},d2:{g:['gQ','gS','gX'],hl:'se',cam:'b2',v:['dep','dp2']},d3:{g:['gQ','gS','gX'],hl:'se',cam:'b3',v:['dep','dp3']},d4:{g:['gQ','gS','gX'],hl:'se',cam:'b4',v:['dep','dp4']},d5:{g:['gQ','gS','gX'],hl:'se',cam:'b5',v:['dep','dp5']},d6:{g:['gQ','gS','gX'],hl:'se',cam:'b6',v:['dep','dp6']},bx:{g:['gQ','gS','gX'],hl:'se',cam:'bn',v:['dep','bon']},bi:{g:['gQ','gS','gX'],hl:'se',cam:'c1',v:['dep','bon','bni']},bf:{g:['gQ','gS','gX'],hl:'se',cam:'c2',v:['dep','bon','bnf']},bdm:{g:['gQ','gS','gX'],hl:'se',cam:'c3',v:['dep','bon','bnd']},9:{g:[...A,'gS','gI'],hl:'iv',cam:'iv',v:['ft','self','inev','lab']},
     10:{g:B2,cam:'full',v:['ex','self','inev']},11:{g:B2,cam:'full',v:['ex','self','inev','pd'],mode:'both'},12:{g:B2,cam:'full',v:['ex','self','inev','pd'],free:true}};
-  const VB={wh:[100,50,560,560],full:[100,36,560,690],ex:[105,62,300,284],st:[355,62,300,284],xc:[355,314,300,284],do:[105,314,300,284],se:[250,207,260,246],ly:[290,236,180,200],bd:[330,276,100,111],iv:[128,500,504,230],b0:[330,276.0,100,111],b1:[330,278.9,100,111],b2:[330,282.6,100,111],b3:[330,286.5,100,111],b4:[330,290.7,100,111],b5:[330,295.6,100,111],b6:[330,300.3,100,111],bn:[316,250,134,149],c1:[328,244,112,124],c2:[330,250,112,124],c3:[326,276,112,124]};
+  const VB={wh:[100,50,560,560],full:[100,36,560,690],ex:[100,62,315,298],st:[345,62,315,298],xc:[345,300,315,298],do:[100,300,315,298],se:[250,207,260,246],ly:[290,236,180,200],bd:[322,272,116,128],iv:[128,500,504,230],b0:[322,272,116,128],b1:[322,272,116,128],b2:[322,272,116,128],b3:[322,272,116,128],b4:[322,272,116,128],b5:[322,272,116,128],b6:[322,272,116,128],bn:[314,256,134,149],c1:[314,256,134,149],c2:[314,256,134,149],c3:[314,256,134,149]};
   let vbCur=[...VB.wh],vbAnim=0,vbKey='wh';mapEl.setAttribute('viewBox',VB.wh.join(' '));
   const mini=document.getElementById('mini');
   const gYel=document.getElementById('gY');
@@ -1395,7 +1414,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 
   /* system chain */
-  const SV={1:['Diffuse','Council','Sovereign','Inevitable','Nobody'],2:['Compel','Accord','Evade','Serve','Spend'],3:['Karma','Reputation','Contract','Law','Spirit','Self','Soul'],5:['Runs out','Demands consistency','Comes due','Gets revenge','Burns out','No appeal']};
+  const SV={4:['Conflict','Conjure','Tools','Lore','Protect'],1:['Diffuse','Council','Sovereign','Inevitable','Nobody'],2:['Compel','Accord','Evade','Serve','Spend'],3:['Karma','Reputation','Contract','Law','Spirit','Self','Soul'],5:['Runs out','Demands consistency','Comes due','Gets revenge','Burns out','No appeal']};
   const SX=[
     ['Wizard','Diffuse','Compel','Karma','The Weave, through formula and components','Runs out','A wizard compels a diffuse source and lets karma keep the tab. It runs out.'],
     ['Paladin','Diffuse','Accord','Karma','An ideal, through an oath','Demands consistency','A paladin keeps an accord with a diffuse world, and karma pays it back. It demands consistency.'],
@@ -1407,7 +1426,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   document.querySelectorAll('#sys .cs').forEach(el=>{el.innerHTML=SV[el.dataset.k].map(v=>`<span class="sc">${v}</span>`).join('')});
   const sysx=document.getElementById('sysx');
   sysx.innerHTML=SX.map((x,i)=>`<button aria-pressed="false" data-i="${i}">${x[0]}</button>`).join('');
-  const sysShow=i=>{const x=SX[i],pick={1:x[1],2:x[2],3:x[3],5:x[5]};
+  const sysShow=i=>{const x=SX[i],pick={1:x[1],2:x[2],3:x[3],4:['Tools','Conflict','Lore','Conjure','Conflict','Tools','Protect'][i],5:x[5]};
     for(const b of sysx.children)b.setAttribute('aria-pressed',+b.dataset.i===i);
     document.querySelectorAll('#sys .cs').forEach((el,n)=>[...el.children].forEach(c=>{c.style.transitionDelay=(n*140)+'ms';c.classList.toggle('on',c.textContent===pick[el.dataset.k])}));
     document.getElementById('sysfm').textContent=x[4];document.getElementById('sysout').textContent=x[6]};
@@ -1448,7 +1467,9 @@ g.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+') scale('
 requestAnimationFrame(f)})();
 </script>
 <style>
-.baro{position:fixed;left:12px;bottom:12px;z-index:40;font:14px/1.4 "Source Sans 3",system-ui,sans-serif}
+.baro{position:fixed;left:12px;bottom:12px;z-index:40;transition:opacity .4s,transform .4s;}
+.baro.away{opacity:0;transform:translateY(20px);pointer-events:none}
+.baro{font:14px/1.4 "Source Sans 3",system-ui,sans-serif}
 .barob{display:block;padding:6px;border-radius:16px;border:1px solid #4a4060;background:rgba(22,18,31,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .barob:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
 .barob svg{display:block;width:46px;height:68px}
@@ -1471,7 +1492,7 @@ requestAnimationFrame(f)})();
 <div class="baro" id="baro">
   <div class="barop" id="barop" hidden>
     <b>The Barometer</b>
-    <p>An item bound to you. It darkens and frays as your choices on this page cost more.</p>
+    <p>An item bound to you. It darkens and frays as your choices on this page cost more.</p><p>At the table, drift is the GM's tab. Past 50, a cost comes due without warning. At 100, something you rely on fails.</p>
     <ul id="barol"></ul>
     <button id="baror">Wipe the glass</button>
   </div>
@@ -1490,7 +1511,7 @@ requestAnimationFrame(f)})();
 </div>
 <script>
 {
-  const NM={price:'Price tag',karma:'The ledger',contain:'Containment',knot:'Places'};
+  const NM={price:'Price tag',karma:'The ledger',contain:'Containment',knot:'Places',chart:'One chart'};
   const baro=document.getElementById('baro'),liq=document.getElementById('bliq'),btn=document.getElementById('barob'),pop=document.getElementById('barop');
   const r1=document.getElementById('brib1'),r2=document.getElementById('brib2');
   let last=0;
@@ -1508,6 +1529,8 @@ requestAnimationFrame(f)})();
     document.getElementById('barol').innerHTML=rows.length?rows.map(([k,x])=>`<li><span>${NM[k]||k}</span><span>${Math.round(x)}</span></li>`).join('')+`<li><span><b style="font-family:inherit;font-size:14px">Drift</b></span><span><b style="font-family:inherit;font-size:14px">${Math.round(v)}</b></span></li>`:'<li><span>Clear glass. Nothing owed yet.</span><span></span></li>';
   };
   document.addEventListener('drift',draw);
+  const bawayIO=new IntersectionObserver(es=>{es.forEach(e=>baro.classList.toggle('away',e.isIntersecting))},{rootMargin:'0px 0px -40% 0px'});
+  bawayIO.observe(document.getElementById('story'));
   btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden)});
   document.addEventListener('click',e=>{if(!e.target.closest('#baro')){pop.hidden=true;btn.setAttribute('aria-expanded','false')}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){pop.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
@@ -1535,7 +1558,7 @@ requestAnimationFrame(f)})();
     {k:'sig',l:'Do the spirits know you',o:[['A known signature',-2,'Spirits learn family colours and sigils.'],['A stranger',0,'']]},
     {k:'con',l:'Consent of the other side',o:[['Given',-3,'Binding is easiest with consent.'],['Sanctioned by judges',1,'Clearance stands in for consent, at a price.'],['Taken by force',4,'Domination: it will remember.','grudge']]},
     {k:'tgt',l:'State of the target',o:[['Weakened',-2,'Hurt or distracted is cheaper to work on.'],['Whole',0,''],['Two-natured',3,'Press one side and the other pushes back.']]},
-    {k:'grain',l:'Against your bond or tool',o:[['Its own kind of power',-2,'A battle familiar makes combat cheap.'],['Neutral',0,''],['Against its grain',3,'The same familiar makes illusion dear.']]}
+    {k:'grain',l:'Fit with your familiar or tool',o:[['Its own kind of power',-2,'A battle familiar makes combat cheap.'],['Neutral',0,''],['Against its grain',3,'The same familiar makes illusion dear.']]}
   ];
   const PAY=[['Your Self','Burns out, if you keep paying.','your Self'],['A proxy','A calm animal stands in. An agitated one draws worse things.','a proxy'],['Someone unwilling','Rapacious. The universe leaves them a way out.','someone unwilling'],['A patron','Exchange. It comes due.','a patron']];
   const pick={form:0,word:1,sig:1,con:0,tgt:1,grain:1},st={hag:0,pay:0};
@@ -1550,7 +1573,7 @@ requestAnimationFrame(f)})();
     if(st.hag>1)L.push(['Haggling ('+st.hag+' rounds)',st.hag-1]);
     const t=Math.max(1,L.reduce((a,l)=>a+l[1],0));
     document.getElementById('blines').innerHTML=L.map(l=>`<li><span>${e2(l[0])}</span><span class="${l[1]<0?'neg':l[1]>0&&l[0]!=='Base working'?'pos':''}">${l[1]>0?'+':''}${l[1]}</span></li>`).join('');
-    document.getElementById('btotal').textContent=t;jpDrift('price',Math.max(0,t-6)*4);
+    document.getElementById('btotal').textContent=t;jpDrift('price',Math.max(0,t-6)*3);
     document.getElementById('bneedle').style.left=`calc(${Math.min(100,t/25*100)}% - 2px)`;
     const v=t<5?'Trivial. Barely noticed.':t<10?'Felt. A tired evening.':t<15?'Heavy. Something gives.':'Ruinous. Expect it to cost you something that does not come back.';
     const p=PAY[st.pay];
@@ -1609,6 +1632,277 @@ requestAnimationFrame(f)})();
     jpDrift('knot',s==='Knotted noose'?20:s==='Balanced'?0:8);document.getElementById('kst').textContent=s;document.getElementById('kwhy').textContent=t;
   };
   [ki,ko,km].forEach(x=>x.addEventListener('input',kdraw));kdraw();
+}
+</script>
+
+<style>
+/* VERSION 2: one chart. The whole framework as a single summoning circle that builds ring by ring:
+   you at the centre, the wheel of sources around you, when the bill comes as the outer band,
+   who else pays as spokes, laws and places beneath. Ends as a builder that lights one path through it. */
+#v2{background:var(--hbg);color:var(--hink);padding-bottom:0}
+#v2 .lede{color:#b9b1c9;max-width:64ch}
+.v2rule{height:0;border-top:1px solid #4a4060;margin:0 max(5vw,16px)}
+.v2tag{display:inline-block;font-size:13px;font-weight:700;color:#16121f;background:#ae90ff;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.v2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(16px,3vw,56px)}
+.v2s{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.v2s svg{display:block;width:100%;height:calc(100vh - 24px)}
+.v2p{min-height:80vh;display:flex;align-items:center}
+.v2p:first-child{min-height:60vh}
+.v2p:last-child{min-height:100vh;align-items:flex-start;padding-top:72px}
+.v2p.on .card{border-color:#8a7fa6;box-shadow:0 0 0 1px #8a7fa6,0 10px 30px rgba(0,0,0,.35)}
+.v2p .card ul{margin:8px 0 0;padding-left:18px;color:#d8d1e6;font-size:16px}
+.v2p .card li{margin:3px 0}
+#v2svg text{font-family:"Source Sans 3",system-ui,sans-serif;paint-order:stroke;stroke:#16121f;stroke-width:5px;stroke-linejoin:round}
+#v2svg .g2{transition:opacity .7s}
+#v2svg .nm{font-family:Cinzel,Georgia,serif!important;font-weight:700;font-size:22px}
+#v2svg .sb{font-size:15px;fill:#cfc7de;font-style:italic}
+#v2svg .v2x{font-size:15px;font-weight:700;letter-spacing:.06em;fill:#efeaf7}
+#v2svg .v2l{font-size:17px;font-weight:700}
+#v2svg .v2w{font-size:14px}
+#v2svg .q2{transition:fill-opacity .5s}
+#v2svg .ta{transition:fill-opacity .5s}
+#v2svg .tl{font-size:15px;font-weight:700;letter-spacing:.03em;transition:opacity .5s}
+#v2svg .wn{transition:opacity .5s}
+#v2svg .sp2{stroke-dasharray:3 6;transition:opacity .5s,stroke-width .4s}
+#v2svg .soul2{transform-box:fill-box;transform-origin:center;animation:sov 3.4s ease-in-out infinite}
+#v2svg .spin3{transform-box:view-box;transform-origin:400px 370px;animation:spin2 60s linear infinite}
+.v2ctl .pg{margin:0 0 10px}
+.v2ctl .pg>b{color:#b9b1c9}
+.v2ctl .pg button{background:transparent;color:#efeaf7;border-color:#4a4060;min-height:38px;font-size:14.5px}
+.v2ctl .pg button[aria-pressed=true]{background:#efeaf7;color:#16121f;border-color:#efeaf7}
+.v2ctl .pg button:disabled{opacity:.35}
+.v2out{margin-top:12px;padding-top:12px;border-top:1px solid #3a3150}
+.v2out .big{font-family:Cinzel,Georgia,serif;font-size:21px;line-height:1.25;margin:0 0 6px}
+.v2out p{margin:4px 0;font-size:15.5px;color:#d8d1e6}
+.v2out .warn{color:#ff9aab}
+.v2out .tbl{color:#b9b1c9;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){#v2svg .spin3,#v2svg .soul2{animation:none}}
+@media(max-width:620px){
+  .v2{grid-template-columns:minmax(0,1fr);gap:0}
+  .v2s{height:auto;z-index:3;background:var(--hbg);padding:4px 0}
+  .v2s svg{height:48vh}
+  .v2p{min-height:62vh;align-items:flex-start}
+  .v2p .card{opacity:0;transition:opacity .3s}
+  .v2p.on .card{opacity:1}
+  .v2p:last-child .card{opacity:1}
+}
+</style>
+<div class="v2rule"></div>
+<section class="band" id="v2">
+  <div class="wrap">
+    <span class="v2tag">Version 2</span>
+    <h2>Who pays for magic, in one chart</h2>
+    <p class="lede">The same framework, drawn as a single circle that builds itself ring by ring as you scroll. Everything above lives somewhere on it. At the end it becomes a tool: build a practice and watch its bill travel.</p>
+  </div>
+  <div class="v2">
+    <div class="v2s">
+      <svg id="v2svg" viewBox="240 225 540 290" role="img" aria-label="A circular chart. You sit at the centre as three nested layers: Spirit, Self and Soul. Around you, a wheel split into four regions by source (diffuse at the top, sovereign at the bottom) and stance (compel on the left, accord on the right). An outer band shows when each region's bill comes due. Spokes run out to the people who can end up paying: those who agreed on the right, those who inherited at the bottom, those who never agreed on the left. Below the wheel sits a strip for inevitable laws and a strip of ground holding a knot and a judge's seat.">
+        <defs><linearGradient id="v2gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#16121f"/></linearGradient></defs>
+        <circle cx="400" cy="370" r="290" fill="none" stroke="#4a4060" stroke-width="1.2" stroke-dasharray="2 7" class="spin3"/>
+        <g class="g2" id="v2Q"></g>
+        <g class="g2" id="v2T"></g>
+        <g class="g2" id="v2A">
+          <line x1="400" y1="140" x2="400" y2="290" stroke="#6a5e86" stroke-width="1.6"/><line x1="400" y1="450" x2="400" y2="600" stroke="#6a5e86" stroke-width="1.6"/>
+          <line x1="170" y1="370" x2="320" y2="370" stroke="#6a5e86" stroke-width="1.6"/><line x1="480" y1="370" x2="630" y2="370" stroke="#6a5e86" stroke-width="1.6"/>
+          <text class="v2x" x="400" y="166" text-anchor="middle">DIFFUSE</text><text class="sb" x="400" y="186" text-anchor="middle">a crowd of small spirits</text>
+          <text class="v2x" x="400" y="586" text-anchor="middle">SOVEREIGN</text><text class="sb" x="400" y="566" text-anchor="middle">one will, or a council</text>
+          <text class="v2x" x="196" y="362" text-anchor="middle">COMPEL</text><text class="v2x" x="604" y="362" text-anchor="middle">ACCORD</text>
+        </g>
+        <g class="g2" id="v2F"></g>
+        <g class="g2" id="v2W"></g>
+        <g class="g2" id="v2B">
+          <circle cx="292" cy="478" r="34" fill="none" stroke="#ff6f86" stroke-width="2.5"/><circle cx="292" cy="478" r="24" fill="none" stroke="#ff6f86" stroke-width="2" stroke-dasharray="4 4"/><circle cx="292" cy="478" r="7" fill="#ff6f86" class="soul2"/>
+          <text class="v2w" x="292" y="530" text-anchor="middle" fill="#ff9aab">held in a circle, until it overflows</text>
+        </g>
+        <g class="g2" id="v2C">
+          <circle cx="400" cy="370" r="64" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="2 5"/>
+          <circle cx="400" cy="370" r="46" fill="#2a2238" stroke="#efeaf7" stroke-width="2"/>
+          <circle cx="400" cy="370" r="18" fill="#ff6f86" class="soul2"/>
+        </g>
+        <g class="g2" id="v2CL">
+          <polyline points="440,322 470,292 520,292" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="290" class="v2l" fill="#ae90ff">Spirit</text><text x="524" y="306" class="v2w" fill="#cfc7de">the idea of you: refills slowly</text>
+          <polyline points="446,370 520,370" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="368" class="v2l" fill="#efeaf7">Self</text><text x="524" y="384" class="v2w" fill="#cfc7de">you, now: pays by default</text>
+          <polyline points="410,384 440,440 520,440" fill="none" stroke="#8a7fa6" stroke-dasharray="2 3"/><text x="524" y="438" class="v2l" fill="#ff6f86">Soul</text><text x="524" y="454" class="v2w" fill="#cfc7de">the blueprint: never refills</text>
+        </g>
+        <g class="g2" id="v2E">
+          <line x1="400" y1="324" x2="400" y2="290" stroke="#3fc6c9" stroke-width="1.6"/><path d="M400 270 L410 284 L400 298 L390 284 Z" fill="#3fc6c9"/><text x="414" y="276" class="v2l" fill="#3fc6c9">implement</text><text x="414" y="292" class="v2w" fill="#cfc7de">a tool</text>
+          <path d="M446 362 C470 350 480 346 494 336" fill="none" stroke="#ae90ff" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="500" cy="332" r="9" fill="none" stroke="#ae90ff" stroke-width="2"/><circle cx="500" cy="332" r="3.5" fill="#ae90ff"/><text x="514" y="326" class="v2l" fill="#ae90ff">familiar</text><text x="514" y="342" class="v2w" fill="#cfc7de">a bond</text>
+          <ellipse cx="400" cy="440" rx="44" ry="10" fill="none" stroke="#62d08f" stroke-width="2" stroke-dasharray="5 4"/><text x="452" y="452" class="v2l" fill="#62d08f">demesne</text><text x="452" y="468" class="v2w" fill="#cfc7de">a place</text>
+        </g>
+        <g class="g2" id="v2Y"><circle cx="400" cy="370" r="10" fill="#efeaf7"/><circle cx="400" cy="370" r="10" fill="none" stroke="#ae90ff" stroke-width="2"><animate attributeName="r" values="10;60" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="3s" repeatCount="indefinite"/></circle></g>
+        <g class="g2" id="v2I">
+          <rect x="230" y="752" width="340" height="40" rx="20" fill="#efeaf7" fill-opacity=".06" stroke="#8a7fa6" stroke-dasharray="4 5"/>
+          <text class="v2x" x="220" y="778" text-anchor="end">EVADE</text><text class="v2x" x="580" y="778">SERVE</text>
+          <text class="nm" x="400" y="779" text-anchor="middle" fill="#cfc7de" style="font-size:18px">Inevitable</text>
+          <text class="sb" x="400" y="814" text-anchor="middle">laws, not wills: death, fate, the Seal. No appeal.</text>
+        </g>
+        <g class="g2" id="v2L">
+          <path d="M0 840 L520 840 C560 840 570 884 610 884 C650 884 660 840 700 840 L800 840 L800 920 L0 920 Z" fill="url(#v2gr)"/>
+          <path d="M0 866 L540 866 M680 866 L800 866" stroke="#4a4060" stroke-width="1.5" stroke-dasharray="1 7"/>
+          <path d="M560 852 C580 876 640 876 660 852" fill="none" stroke="#62d08f" stroke-width="3" stroke-dasharray="2 8" style="animation:flow 1.2s linear infinite"/>
+          <rect x="70" y="818" width="60" height="22" rx="3" fill="#3a3150" stroke="#8a7fa6"/><rect x="82" y="798" width="36" height="20" rx="3" fill="#3a3150" stroke="#8a7fa6"/>
+          <text class="v2l" x="610" y="830" text-anchor="middle" fill="#62d08f">a knot</text><text class="v2w" x="610" y="908" text-anchor="middle" fill="#cfc7de">becomes what flows through it</text>
+          <text class="v2l" x="70" y="874" fill="#cfc7de">a judge's seat</text><text class="v2w" x="70" y="892" fill="#b9b1c9">pre-funded: karma serves its holder</text>
+        </g>
+      </svg>
+    </div>
+    <div class="v2steps">
+      <div class="v2p" data-s="bill"><div class="card"><h3>Every spell has a bill.</h3><p>This chart answers three questions about it: who pays, how much, and when. It starts with one point: the working, and its cost.</p></div></div>
+      <div class="v2p" data-s="core"><div class="card"><span class="k c">The centre</span><h3>If nobody else is named, you pay.</h3><p>A practitioner is three layers deep. Spending starts at the outside and works in:</p><ul><li><b>Spirit</b>, the idea of you, refills slowly.</li><li><b>Self</b>, you right now, is the default payer.</li><li><b>Soul</b>, your blueprint, never comes back.</li></ul></div></div>
+      <div class="v2p" data-s="ext"><div class="card"><span class="k c">The centre, extended</span><h3>Three ways to make yourself bigger.</h3><p>An <b>implement</b> is a tool bound to you, a <b>familiar</b> a being bonded to you, a <b>demesne</b> a private place made from your inner self. Each gives power, and each is a new place the bill can land: lose your implement and up to a third of your Self goes with it.</p></div></div>
+      <div class="v2p" data-s="axes"><div class="card"><span class="k c">The wheel</span><h3>Usually, someone is on the other side.</h3><p>Two questions. <b>Who?</b> At the top, a diffuse crowd of small spirits. At the bottom, one coordinated will: a patron, a court, a god. <b>How?</b> On the left you compel them. On the right you reach an accord.</p></div></div>
+      <div class="v2p" data-s="quad"><div class="card"><span class="k c">The wheel</span><h3>Two answers, four regions.</h3><ul><li><b style="color:#3fc6c9">Extraction</b>: compel the crowd. Wizards, defilers.</li><li><b style="color:#62d08f">Stewardship</b>: accord with the crowd. Druids, paladins.</li><li><b style="color:#ae90ff">Exchange</b>: accord with a will. Warlocks, clerics.</li><li><b style="color:#ff6f86">Domination</b>: compel a will. Binders, blood mages.</li></ul></div></div>
+      <div class="v2p" data-s="fail"><div class="card"><span class="k c">The wheel</span><h3>Each region fails its own way.</h3><p>Extraction runs out. Stewardship demands consistency. Exchange comes due. Domination gets revenge. And the centre, paying for itself, burns out.</p></div></div>
+      <div class="v2p" data-s="time"><div class="card"><span class="k c">The outer band</span><h3>When the bill comes.</h3><p>Each region has a timing it tends toward. A mine runs dry all at once. A vow costs a little more each year. A bargain is cheap now and ten times dearer later. A bound thing keeps its grudge until the circle breaks.</p><p style="color:#b9b1c9;font-size:14.5px">The pairing of region and timing is my reading. Any timing can turn up anywhere.</p></div></div>
+      <div class="v2p" data-s="who"><div class="card"><span class="k c">The spokes</span><h3>The bill travels.</h3><p>Along bonds, down family lines and onto strangers. The chart puts each payer on the side that matches how they got the bill:</p><ul><li><b style="color:#62d08f">Agreed</b>, on the accord side: a bonded partner, a sponsor.</li><li><b style="color:#ae90ff">Inherited</b>, at the bottom: an heir, a substitute who takes over a life.</li><li><b style="color:#ff6f86">Never agreed</b>, on the compel side: a proxy, bystanders, the community.</li></ul></div></div>
+      <div class="v2p" data-s="bind"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Revenge, held in a circle.</h3><p>A binding circle works like a ditch: it soaks up the pushing until it is full, then breaks. Consent makes binding cheap. Force makes it a debt with interest, and the bound thing is patient.</p></div></div>
+      <div class="v2p" data-s="inev"><div class="card"><span class="k c">Below the wheel</span><h3>Some forces are laws, not wills.</h3><p>Death, fate and the Seal take no bargains and no orders. You can only serve them, and be paid for it, or evade them, and be hunted.</p></div></div>
+      <div class="v2p" data-s="land"><div class="card"><span class="k c">Under everything</span><h3>Places keep books too.</h3><p>A <b>knot</b> becomes what flows through it: kind things in, kind place; predators in, a trap. A judge's seat is power stored in advance, and it serves whoever sits there.</p></div></div>
+      <div class="v2p" data-s="build"><div class="card v2ctl"><span class="k c">Your turn</span><h3>Build a practice.</h3>
+        <div class="pg"><b>Who is on the other side</b><div class="ops" id="v2src"><button data-v="dif">A crowd of spirits</button><button data-v="sov">A will</button><button data-v="none">Nobody</button><button data-v="inev">A law</button></div></div>
+        <div class="pg"><b>How you get it to pay</b><div class="ops" id="v2st"><button data-v="c">Compel</button><button data-v="a">Accord</button></div></div>
+        <div class="pg"><b>Who actually pays</b><div class="ops" id="v2pay"></div></div>
+        <div class="pg"><b>When</b><div class="ops" id="v2when"><button data-v="up">Up front</button><button data-v="keep">Upkeep</button><button data-v="def">Later</button><button data-v="lock">A fixed term</button><button data-v="cliff">Until empty</button></div></div>
+        <div class="v2out" aria-live="polite"><p class="big" id="v2big"></p><p id="v2fail"></p><p class="warn" id="v2warn"></p><p class="tbl" id="v2tbl"></p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const C=[400,370],R=Math.PI/180,pt=(r,a)=>[C[0]+r*Math.cos(a*R),C[1]+r*Math.sin(a*R)];
+  const f=n=>n.toFixed(1);
+  const sector=(r1,r2,a1,a2)=>{const[a,b]=pt(r2,a1),[c,d]=pt(r2,a2),[e,g]=pt(r1,a2),[h,i]=pt(r1,a1);return `M${f(a)} ${f(b)} A${r2} ${r2} 0 0 1 ${f(c)} ${f(d)} L${f(e)} ${f(g)} A${r1} ${r1} 0 0 0 ${f(h)} ${f(i)} Z`};
+  const arc=(r,a1,a2,cw)=>{const[a,b]=pt(r,a1),[c,d]=pt(r,a2);return `M${f(a)} ${f(b)} A${r} ${r} 0 0 ${cw?1:0} ${f(c)} ${f(d)}`};
+  const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry · the cliff'},{k:'st',n:'Stewardship',f:'demands consistency',c:'#62d08f',a:[270,360],t:'upkeep that grows'},{k:'xc',n:'Exchange',f:'comes due',c:'#ae90ff',a:[0,90],t:'deferred · comes due later'},{k:'do',n:'Domination',f:'gets revenge',c:'#ff6f86',a:[90,180],t:'a grudge, held for later'}];
+  document.getElementById('v2Q').innerHTML=Q.map(q=>`<path class="q2" data-q="${q.k}" d="${sector(72,232,q.a[0],q.a[1])}" fill="${q.c}" fill-opacity=".16" stroke="#5e5378" stroke-width="1.2"/>`).join('')+
+    Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="nm" x="${f(x)}" y="${f(y)}" text-anchor="middle" fill="${q.c}">${q.n}</text>`}).join('');
+  document.getElementById('v2F').innerHTML=Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="sb" x="${f(x)}" y="${f(y+22)}" text-anchor="middle" style="fill:${q.c}">${q.f}</text>`}).join('');
+  const TM={ex:'cliff',st:'keep',xc:'def',do:'lock'};
+  document.getElementById('v2T').innerHTML=Q.map((q,i)=>{const top=q.a[0]>=180;const id='v2tp'+i;
+    const p=top?arc(262,q.a[0]+6,q.a[1]-6,true):arc(272,q.a[1]-6,q.a[0]+6,false);
+    return `<path class="ta" data-q="${q.k}" d="${sector(242,284,q.a[0]+1,q.a[1]-1)}" fill="${q.c}" fill-opacity=".14"/><path id="${id}" d="${p}" fill="none"/><text class="tl" data-q="${q.k}" fill="${q.c}"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${q.t}</textPath></text>`}).join('');
+  const W=[{k:'partner',n:'bonded partner',g:'agreed',a:-24},{k:'sponsor',n:'sponsor',g:'agreed',a:22},{k:'heir',n:'heir',g:'inherited',a:68},{k:'sub',n:'substitute',g:'inherited',a:112},{k:'proxy',n:'proxy',g:'never agreed',a:158},{k:'by',n:'bystanders',g:'never agreed',a:196},{k:'com',n:'community',g:'never agreed',a:232}];
+  const GC={'agreed':'#62d08f','inherited':'#ae90ff','never agreed':'#ff6f86'};
+  document.getElementById('v2W').innerHTML=W.map(w=>{const[x1,y1]=pt(70,w.a),[x2,y2]=pt(318,w.a),[lx,ly]=pt(350,w.a),c=GC[w.g];const cs=Math.cos(w.a*R),an=cs>.3?'start':cs<-.3?'end':'middle';
+    return `<g class="wn" data-w="${w.k}"><line class="sp2" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="2"/><circle r="4" fill="${c}"><animateMotion dur="3.2s" repeatCount="indefinite" path="M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)}"/></circle><circle cx="${f(x2)}" cy="${f(y2)}" r="13" fill="#16121f" stroke="${c}" stroke-width="2.5"/><text class="v2l" x="${f(lx)}" y="${f(ly)}" text-anchor="${an}" fill="#efeaf7">${w.n}</text><text class="v2w" x="${f(lx)}" y="${f(ly+17)}" text-anchor="${an}" fill="${c}">${w.g}</text></g>`}).join('');
+
+  const svg=document.getElementById('v2svg'),G=['v2Q','v2T','v2A','v2F','v2W','v2B','v2C','v2CL','v2E','v2Y','v2I','v2L'].map(id=>document.getElementById(id));
+  const VB={core:[240,225,540,290],ext:[230,200,380,340],wheel:[130,110,540,520],time:[90,70,620,600],who:[0,0,800,760],full:[0,0,800,930],bind:[120,240,420,400]};
+  let vb=[...VB.core],raf=0,vk='core';
+  const cam=k=>{if(k===vk)return;vk=k;const to=VB[k],fr=[...vb],t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100;cancelAnimationFrame(raf);
+    const tick=now=>{const t=D?Math.min(1,(now-t0)/D):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;vb=fr.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));if(t<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+  const show=ids=>G.forEach(g=>g.style.opacity=ids.includes(g.id)?1:0);
+  const hl=(q,w,t)=>{
+    svg.querySelectorAll('.q2').forEach(p=>p.setAttribute('fill-opacity',!q?.16:q===p.dataset.q?.42:.05));
+    svg.querySelectorAll('.ta').forEach(p=>p.setAttribute('fill-opacity',!t?.14:t===p.dataset.q?.5:.05));
+    svg.querySelectorAll('.tl').forEach(p=>p.style.opacity=!t||t===p.dataset.q?1:.25);
+    svg.querySelectorAll('.wn').forEach(p=>p.style.opacity=!w||w===p.dataset.w?1:.18);
+  };
+  const base=['v2Q','v2A','v2C'];
+  const S={bill:{g:['v2Y'],c:'core'},core:{g:['v2C','v2CL'],c:'core'},ext:{g:['v2C','v2E'],c:'ext'},axes:{g:['v2A','v2C'],c:'wheel'},quad:{g:base,c:'wheel'},fail:{g:[...base,'v2F'],c:'wheel'},
+    time:{g:[...base,'v2F','v2T'],c:'time'},who:{g:[...base,'v2T','v2W'],c:'who'},bind:{g:[...base,'v2B'],c:'bind',q:'do'},inev:{g:[...base,'v2T','v2W','v2I'],c:'full'},land:{g:[...base,'v2T','v2W','v2I','v2L'],c:'full'},build:{g:[...base,'v2T','v2W','v2I','v2L'],c:'full',b:1}};
+  const steps=[...document.querySelectorAll('.v2p')];
+  let cur='';
+  const go=k=>{if(k===cur)return;cur=k;const s=S[k];show(s.g);cam(s.c);if(s.b)build();else hl(s.q||null,null,null);steps.forEach(el=>el.classList.toggle('on',el.dataset.s===k))};
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(e.target.dataset.s)})},{rootMargin:matchMedia('(max-width:620px)').matches?'-54% 0px -34% 0px':'-30% 0px -60% 0px'});
+  steps.forEach(el=>io2.observe(el));
+  go('bill');
+
+  /* builder */
+  const PAYS=[['self','You'],...W.map(w=>[w.k,w.n[0].toUpperCase()+w.n.slice(1)])];
+  document.getElementById('v2pay').innerHTML=PAYS.map(p=>`<button data-v="${p[0]}">${p[1]}</button>`).join('');
+  const B={src:'sov',st:'a',pay:'self',when:'def'};
+  const grp={src:'v2src',st:'v2st',pay:'v2pay',when:'v2when'};
+  const WH={up:'all of it up front',keep:'a little more each time',def:'cheap now and dearer later',lock:'for a fixed term with no exit',cliff:'until the reserve is empty'};
+  const TB={up:'Costly components in D&D; a Recall cost in Daggerheart.',keep:'Concentration in D&D; a cost that rises each session.',def:'A favour called in later; Daggerheart’s Fear, banked and spent.',lock:'A vow or curse with an end date and no dispel.',cliff:'Recovery that slows sharply below a quarter.'};
+  const sync=()=>{for(const k in grp)document.querySelectorAll('#'+grp[k]+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===B[k]))};
+  const build=()=>{
+    const sb=document.querySelectorAll('#v2st button');
+    sb[0].textContent=B.src==='inev'?'Evade':'Compel';sb[1].textContent=B.src==='inev'?'Serve':'Accord';
+    sb.forEach(b=>b.disabled=B.src==='none');
+    let q=null,reg,fail;
+    if(B.src==='none'){reg='paying for yourself';fail='It burns out.'}
+    else if(B.src==='inev'){reg=B.st==='c'?'evading a law':'serving a law';fail=B.st==='c'?'There is no appeal, and it hunts you.':'There is no appeal; you are paid for service.'}
+    else{q=B.src==='dif'?(B.st==='c'?'ex':'st'):(B.st==='c'?'do':'xc');const qq=Q.find(x=>x.k===q);reg=qq.n;fail='It '+qq.f+'.'}
+    const pw=W.find(w=>w.k===B.pay),payer=pw?'your '+pw.n:'you';
+    const src={dif:'a crowd of spirits',sov:'a will',none:'nobody',inev:'a law'}[B.src];
+    document.getElementById('v2big').textContent=q?`${reg}: you ${B.st==='c'?'compel':'reach an accord with'} ${src}.`:`${reg[0].toUpperCase()+reg.slice(1)}.`;
+    document.getElementById('v2fail').textContent=`The bill falls on ${payer}, ${WH[B.when]}. ${fail}`;
+    const w=[];
+    if(pw&&pw.g==='never agreed')w.push('Someone who never agreed is paying. The universe leaves victims a way out, and backlash builds until they find it.');
+    if(pw&&pw.g==='inherited')w.push('Whoever takes the role takes the debt.');
+    if(q===TM_inv[B.when])w.push('This timing is the region’s natural one: expect it to fail exactly as written.');
+    if(B.src==='none'&&B.when==='cliff')w.push('Spending yourself to empty is how practitioners become Others.');
+    document.getElementById('v2warn').textContent=w.join(' ');
+    document.getElementById('v2tbl').textContent='At the table: '+TB[B.when];
+    const tq=Object.keys(TM).find(k=>TM[k]===B.when)||null;
+    hl(q,pw?pw.k:null,tq);
+    svg.querySelector('#v2C').style.opacity=1;
+    window.jpDrift&&jpDrift('chart',(pw&&pw.g==='never agreed'?20:0)+(B.st==='c'&&B.src==='sov'?10:0)+(B.when==='def'?8:0));
+    sync();
+  };
+  const TM_inv={cliff:'ex',keep:'st',def:'xc',lock:'do'};
+  for(const k in grp)document.getElementById(grp[k]).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;B[k]=b.dataset.v;build()});
+  sync();
+}
+</script>
+
+<section class="band alt" id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <p class="lede">Built from Wildbow's Pact Dice rules and the in-world extra material for Pale. Pages marked with an asterisk are images of handwritten notes, read through readers' transcripts in their comments; Binding &amp; Countermeasures only in summary. Point values, thresholds and examples in the prototypes are mine.</p>
+    <ul class="crules" style="margin-top:16px">
+      <li style="--c:var(--xc)"><b>Pale extra material</b><a href="https://palewebserial.wordpress.com/extra-material/">palewebserial.wordpress.com/extra-material</a>: Notes on Others (1.2), Notes on Practices* (1.4), Spell Notes #2* (2.3), Information Packet (4.1), Bedtime Reading (4.5), Student Guide* (4.7), Spell Notes #3* (4.10), Faerie Courts &amp; Goblins* (5.2), Famulus, Implementum and Demesnes texts (6.1, 6.3, 6.5), Binding &amp; Countermeasures* (6.9), Soul &amp; Self* (8.2), Path Practicalities* (9.3), Magic Item Identification (9.z), Just in Case (11.2), Knots &amp; Depressions* (12.7).</li>
+      <li style="--c:var(--ex)"><b>Pact Dice</b>The practice grid, the Hollow and Rapacious lists, and the field names on the map.</li>
+      <li style="--c:var(--st)"><b>Tabletop rules</b>D&amp;D 5e and Daggerheart core rules, named from memory without page numbers.</li>
+    </ul>
+  </div>
+</section>
+<script>
+{
+  const GL=[
+    ['Practitioner','Someone who does magic in Pact and Pale. Every practitioner has made a deal with the world.'],
+    ['Others','Anything that is not human: spirits, fae, goblins, ghosts, monsters, gods. Most of them want something.'],
+    ['Awakening','The ritual that makes you a practitioner. You gain the Sight, and from then on you cannot lie.'],
+    ['Sight','Seeing the spirit side of the world: connections, intentions, what a place has been through.'],
+    ['Spirit','The idea of you: self-image, reputation, dreams. Refills slowly.'],
+    ['Self','You as you are now: body, power and connections. What pays when no other price is named.'],
+    ['Soul','Your blueprint. Spend it and it never comes back.'],
+    ['Hollow','Practices that spend the practitioner\u2019s own Spirit, Self or Soul.'],
+    ['Rapacious','Practices that take someone else\u2019s Spirit, Self or Soul.'],
+    ['Implement','A tool bound to you by ritual: your approach to the world, made a thing.'],
+    ['Familiar','A being bonded to you. Power and harm flow both ways down the bond.'],
+    ['Demesne','A private space made from your inner self, where you can bend the rules.'],
+    ['Knot','A place where spirit-flow tangles and pools. It becomes what flows through it.'],
+    ['Forsworn','Someone who broke their sworn word. Every protection is gone and anything may collect.'],
+    ['Gainsaid','Caught in a lie. Practice falters for days, and whoever called it out takes some of your power.'],
+    ['Seal','The law above practice that holds practitioners to their word.'],
+    ['Pact Dice','Wildbow\u2019s tabletop game in the same world, with a big grid of named practices.'],
+    ['Verona','One of Pale\u2019s three main characters. Some of her in-world notes are quoted here.']
+  ];
+  const D=Object.fromEntries(GL);
+  document.getElementById('gls').innerHTML=GL.map(([t,d])=>`<span class="tt" tabindex="0" data-tt="${t}" data-td="${d.replace(/"/g,'&quot;')}">${t}</span>`).join('');
+  /* first use of each term below the glossary gets a dotted underline and the same tooltip */
+  const seen=new Set(),terms=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
+  const rx=new RegExp('\\b('+terms.map(t=>t.replace(/ /g,'\\s')).join('|')+')\\b');
+  const start=document.getElementById('words');
+  const roots=[];let n=start.nextElementSibling;while(n){if(n.matches('section,header'))roots.push(n);n=n.nextElementSibling}
+  roots.forEach(r=>{
+    const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest('svg,script,style,button,a,h1,h2,h3,.tt,.gw,.gls,select,label,th,.k,.ql,.ends,.cs')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(t=>{
+      let node=t,m;
+      while(node&&(m=rx.exec(node.data))){
+        const w=m[1].replace(/\s/g,' ');
+        if(seen.has(w)){const rest=node.splitText(m.index+m[0].length);node=rest;continue}
+        seen.add(w);
+        const mid=node.splitText(m.index),rest=mid.splitText(m[0].length);
+        const sp=document.createElement('span');sp.className='gw tt';sp.tabIndex=0;sp.dataset.tt=w;sp.dataset.td=D[w];sp.textContent=mid.data;
+        mid.replaceWith(sp);node=rest;
+      }
+    });
+  });
 }
 </script>
 
