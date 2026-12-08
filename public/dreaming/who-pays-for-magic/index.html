@@ -8,6 +8,7 @@
 <meta name="claude:search" content="An illustrated field guide to magic systems built on one question: who pays for a spell. A scroll-driven wheel sorts practices by source and stance, then sections price the bill, time it, trace who else pays, and translate it to tabletop games. Includes interactive prototypes for spell cost, binding circles and places that pool power, a scroll-driven timeline of when a bill comes due, and a small corner gauge that darkens as choices cost more.">
 <script>document.documentElement.classList.add('js');window.DR={};window.jpDrift=(k,v)=>{window.DR[k]=v;document.dispatchEvent(new Event('drift'))}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: curious, a little arcane, clear like a good rulebook sidebar
@@ -253,6 +254,8 @@ html{scroll-behavior:smooth}
 </nav>
 
 <header class="band hero top" id="top">
+  <svg class="sigbg" viewBox="0 0 100 100" aria-hidden="true"><use href="#sig"/></svg>
+  <a class="cue" href="#v2">the chart starts here<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6 L9 13 L15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <div class="wrap">
     <p class="eyebrow">A field guide, kept by a practitioner who has read the fine print</p>
     <h1 id="h1">Who pays for magic?</h1>
@@ -514,6 +517,7 @@ html{scroll-behavior:smooth}
 
 <section class="fnd" id="notes">
   <div class="wrap">
+    <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><use href="#sig"/></svg>
     <span class="fnk">Field notes</span>
     <h2>Go deeper</h2>
     <p class="lede">The chart, taken apart. Each piece gets its own diagram or toy, in the order the chart builds. Read straight through, or jump in from the chart's <i>Go deeper</i> links.</p>
@@ -528,7 +532,6 @@ html{scroll-behavior:smooth}
     <div class="stick">
       <svg id="map" viewBox="0 0 760 720" role="img" aria-label="A wheel split into four quadrants with practices plotted as dots. The vertical axis runs from diffuse spirits at the top, through a council in the middle, to one sovereign will at the bottom, with a strip for Inevitable forces below the wheel. The horizontal axis runs from compel on the left to accord on the right.">
         <defs><radialGradient id="soulg"><stop offset="0%" stop-color="#ff6f86" stop-opacity=".55"/><stop offset="100%" stop-color="#ff6f86" stop-opacity="0"/></radialGradient><clipPath id="wclip"><circle cx="380" cy="330" r="250"/></clipPath></defs>
-        <defs><clipPath id="wclip"><circle cx="380" cy="330" r="250"/></clipPath></defs>
         <circle class="ring glow" cx="380" cy="330" r="280"/>
         <g id="wheel">
           <g class="g" id="gQ">
@@ -1997,7 +2000,13 @@ requestAnimationFrame(f)})();
 .fnd h2{font-size:clamp(28px,4vw,40px);margin:6px 0 8px}
 .fnd .lede{margin:0 auto;color:var(--mute)}
 .fnk{display:inline-block;font:700 12px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--xc)}
-.fnd::before{content:"";display:block;width:120px;height:120px;margin:0 auto 10px;background:radial-gradient(circle,transparent 52%,var(--xc) 53%,var(--xc) 55%,transparent 56%),conic-gradient(from 0deg,transparent 0 10%,color-mix(in srgb,var(--xc) 40%,transparent) 10% 11%,transparent 11% 35%,color-mix(in srgb,var(--xc) 40%,transparent) 35% 36%,transparent 36% 60%,color-mix(in srgb,var(--xc) 40%,transparent) 60% 61%,transparent 61% 85%,color-mix(in srgb,var(--xc) 40%,transparent) 85% 86%,transparent 86%);border-radius:50%;opacity:.7;animation:spin 60s linear infinite}
+.sigil{display:block;width:112px;height:112px;margin:0 auto 12px;color:var(--xc);opacity:.8;animation:spin 80s linear infinite}
+.sigbg{position:absolute;right:-120px;top:-140px;width:620px;height:620px;color:#ae90ff;opacity:.09;animation:spin 180s linear infinite;pointer-events:none}
+.top .wrap{position:relative;z-index:1}
+.cue{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;font:400 17px/1 Kalam,cursive;color:#b9b1c9;text-decoration:none}
+.cue svg{width:18px;height:18px;animation:cue 1.8s ease-in-out infinite}
+.cue:hover{color:#efeaf7}
+@keyframes cue{50%{transform:translateY(5px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* margin notes */
@@ -2007,13 +2016,17 @@ section.band,header.band,.fnd{position:relative}
 .sn.in{opacity:1;transform:rotate(var(--r,2deg))}
 .hero .sn,#v2 .sn,#when .sn{color:#b9b1c9}
 .sn .who{display:block;font:700 11px/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c,#ae90ff);margin-bottom:2px;cursor:default}
-.sn svg{float:left;width:34px;height:34px;margin:0 6px 0 -4px}
+.sn{display:flex;gap:8px;align-items:flex-start}
+.sn svg{flex:none;width:34px;height:34px;margin-top:2px}
+.sn .snt{min-width:0}
 .sn u{text-decoration:underline wavy color-mix(in srgb,var(--c,#ae90ff) 70%,transparent);text-underline-offset:3px}
 .sn.sight-only{display:none;color:#d9ccff!important;text-shadow:0 0 12px rgba(174,144,255,.9)}
 body.sight .sn.sight-only{display:block}
-@media(max-width:1559px){.sn{position:relative;right:auto;top:auto;width:auto;max-width:34ch;margin:18px auto 0 auto;display:block;padding:0 max(5vw,16px);box-sizing:content-box}
-  .sn.sight-only{display:none}body.sight .sn.sight-only{display:block}}
-@media(max-width:1559px){.sn{margin-left:auto;margin-right:max(5vw,16px);text-align:right}}
+@media(max-width:1559px){.sn{position:relative;right:auto;top:auto;width:fit-content;max-width:min(40ch,calc(100% - 2*max(5vw,16px)));margin:18px max(5vw,16px) 0 auto;color:#6a6278}
+  .hero .sn,#v2 .sn,#when .sn,#tab .sn{color:#cfc7de}
+  .sn.sight-only{display:none}body.sight .sn.sight-only{display:flex}}
+body.sight .sn.sight-only{display:flex}
+#tab .sn{color:#cfc7de}
 
 /* the Sight */
 .sightb{position:fixed;top:12px;right:150px;z-index:40;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid #4a4060;background:rgba(22,18,31,.86);color:#efeaf7;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
@@ -2087,9 +2100,10 @@ body.sight #map,body.sight #v2svg,body.sight #bqv{filter:drop-shadow(0 0 6px rgb
 #payw button:hover{border-color:#ae90ff}
 #payo{font:400 19px/1.4 Kalam,cursive;color:#efeaf7;max-width:46ch;margin:16px auto 0;min-height:2.8em}
 
-@media(prefers-reduced-motion:reduce){.thr-b .thr-i,.fnd::before{animation:none}.sn{transition:opacity .3s}.chalk path{animation-duration:.01s}.stamp.thud,.stamp2.on{animation:none}.ripple{display:none}}
+@media(prefers-reduced-motion:reduce){.thr-b .thr-i,.sigil,.sigbg,.cue svg{animation:none}.sn{transition:opacity .3s}.chalk path{animation-duration:.01s}.stamp.thud,.stamp2.on{animation:none}.ripple{display:none}}
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sig" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="41" stroke-dasharray="1.5 4"/><path d="M50 12 L82.9 69 L17.1 69 Z"/><path d="M50 88 L17.1 31 L82.9 31 Z" opacity=".55"/><circle cx="50" cy="50" r="12"/></g><circle cx="50" cy="50" r="2.6" fill="currentColor"/><g fill="currentColor"><circle cx="50" cy="12" r="2.2"/><circle cx="82.9" cy="69" r="2.2"/><circle cx="17.1" cy="69" r="2.2"/></g></symbol></svg>
 <button class="sightb" id="sightb" aria-pressed="false" title="Open the Sight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="iris" cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>The Sight</span></button>
 <canvas id="sightc" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2130,19 +2144,20 @@ body.sight #map,body.sight #v2svg,body.sight #bqv{filter:drop-shadow(0 0 6px rgb
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
   N.forEach(([id,w,t,r,sight])=>{const sec=document.getElementById(id);if(!sec)return;const d=document.createElement('aside');
     d.className='sn'+(sight?' sight-only':'');d.style.setProperty('--r',r+'deg');d.style.setProperty('--c',WHO[w][0]);
-    d.innerHTML=(w==='gob'?GOB:'')+`<span class="who">${WHO[w][1]()}</span>${t}`;
+    d.innerHTML=(w==='gob'?GOB:'')+`<span class="snt"><span class="who">${WHO[w][1]()}</span>${t}</span>`;
     (id==='top'||id==='story'||id==='v2'||id==='when')?sec.insertBefore(d,sec.children[1]||null):sec.appendChild(d);
     if(RM)d.classList.add('in');else io.observe(d)});
   /* goblin names re-roll, as goblin names do */
-  let ti=0;document.addEventListener('mouseover',e=>{const w=e.target.closest('.sn .who');if(!w||w.parentNode.style.getPropertyValue('--c')!=='#62d08f'||w.dataset.busy)return;
+  let ti=0;document.addEventListener('mouseover',e=>{const w=e.target.closest('.sn .who');if(!w||w.closest('.sn').style.getPropertyValue('--c')!=='#62d08f'||w.dataset.busy)return;
     w.dataset.busy=1;ti=(ti+1)%TITLES.length;w.textContent=TITLES[ti];setTimeout(()=>delete w.dataset.busy,400)});
 
   /* ---- the Sight: motes and the threads between named things ---- */
   const sb=$('#sightb'),cv=$('#sightc'),cx=cv.getContext('2d');let on=false,raf=0,motes=[];
   const fit=()=>{const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)};
   const mk=()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,p:Math.random()*6.28});
+  let els=[],dirty=true,fc=0;const mark=()=>{dirty=true};addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
   const frame=t=>{cx.clearRect(0,0,innerWidth,innerHeight);
-    const els=[...document.querySelectorAll('.gw,.sn.in,h2,.tt')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<innerHeight&&b.width).slice(0,24);
+    if(dirty||++fc>30){els=[...document.querySelectorAll('.gw,.sn.in,h2,.tt')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<innerHeight&&b.width).slice(0,24);dirty=false;fc=0}
     cx.lineWidth=1.4;const n=els.length;
     for(let i=0;i<n;i++){const a=els[i],b=els[(i*5+3)%n];if(a===b)continue;const ax=a.left+a.width/2,ay=a.top+a.height/2,bx=b.left+b.width/2,by=b.top+b.height/2,mx=(ax+bx)/2+Math.sin(t/1400+i)*90,my=Math.min(ay,by)-60-Math.abs(ax-bx)*.15;
       const g=cx.createLinearGradient(ax,ay,bx,by);const s=(Math.sin(t/900+i)+1)/2;g.addColorStop(0,'rgba(174,144,255,.08)');g.addColorStop(Math.max(.01,Math.min(.99,s)),'rgba(220,205,255,.85)');g.addColorStop(1,'rgba(174,144,255,.08)');
@@ -2181,6 +2196,14 @@ body.sight #map,body.sight #v2svg,body.sight #bqv{filter:drop-shadow(0 0 6px rgb
   if(hag){const g=document.createElement('div');g.className='gob';g.innerHTML=GOB+'<p id="gobl">You’re not going to haggle? Wonderful. For me.</p>';hag.closest('.pg').appendChild(g);
     const L=['You’re not going to haggle? Wonderful. For me.','Fine. One coin off. Don’t tell anyone.','Two rounds! You drive a hard bargain. I hate it.','Third time. You know what happens the third time.','Now we’re both tired. Tired is a price too.','Five rounds. I’m adding a sandwich to the bill, out of spite.'];
     hag.addEventListener('input',()=>{const v=+hag.value;document.getElementById('gobl').textContent=L[v];g.classList.toggle('sting',v===3);if(v===3){g.classList.remove('sting');void g.offsetWidth;g.classList.add('sting')}})}
+
+  /* ---- off-screen figures stop their clocks ---- */
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{try{e.isIntersecting?e.target.unpauseAnimations():e.target.pauseAnimations()}catch(_){}}),{rootMargin:'200px'});
+  document.querySelectorAll('svg').forEach(v=>{if(v.querySelector('animate,animateMotion'))pio.observe(v)});
+
+  /* ---- the bottle speaks up when it crosses a line ---- */
+  let lv=0;document.addEventListener('drift',()=>{const v=Object.values(window.DR||{}).reduce((a,b)=>a+b,0),n=v>=80?2:v>=50?1:0;
+    if(n>lv)toast(n===2?'The glass cracks. Something noticed.':'The glass clouds. That one cost something.');lv=n});
 
   /* ---- settle up ---- */
   const NM={price:'The price tag',karma:'The ledger',contain:'Containment',knot:'Places',chart:'Your practice',awake:'Awakening fee'};
