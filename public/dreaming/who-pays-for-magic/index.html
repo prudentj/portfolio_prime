@@ -515,14 +515,45 @@ html{scroll-behavior:smooth}
 }
 </script>
 
+<style>
+/* field notes fold into an index; each opens in place */
+.fgl{max-width:1240px;margin:0 auto;padding:30px max(5vw,16px) 8px;box-sizing:content-box;font:700 12px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--xc)}
+details.fn>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;gap:14px;align-items:center;max-width:1240px;margin:0 auto;padding:15px max(5vw,16px);box-sizing:content-box;border-top:1px solid var(--line);transition:background .2s}
+details.fn>summary::-webkit-details-marker{display:none}
+details.fn>summary:hover .fnt,details.fn[open]>summary .fnt{color:var(--xc)}
+details.fn>summary:hover .fnn{transform:rotate(-6deg) scale(1.1)}
+details.fn>summary:focus-visible{outline:2px solid var(--xc);outline-offset:-2px;border-radius:8px}
+.fnn{font:400 22px/1 Kalam,cursive;color:var(--mute);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fnx{display:grid;gap:2px;min-width:0}
+.fnt{font:700 20px/1.2 Cinzel,Georgia,serif;color:var(--ink);transition:color .2s}
+.fnh{font-size:15.5px;color:var(--mute)}
+.fng{font:700 11px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.fng-toy{border-color:var(--st);color:var(--st)}.fng-scroll{border-color:var(--xc);color:var(--xc)}
+.fnv{width:18px;height:18px;color:var(--mute);transition:transform .3s}
+details.fn[open]>summary .fnv{transform:rotate(180deg)}
+details.fn[open]>summary{border-bottom:1px solid var(--line)}
+details.fn>section>.wrap:first-child>h2:first-child{display:none}
+details.fn[open]>section{animation:fnin .45s ease-out}
+@keyframes fnin{from{opacity:0;transform:translateY(-8px)}}
+.fncw{max-width:1240px;margin:0 auto;padding:22px 0 6px;text-align:center}
+.fnc,.fnall{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14.5px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.fnc:hover,.fnall:hover{border-color:var(--xc);color:var(--ink)}
+.fnall{margin-top:16px}
+#story .fncw,#when .fncw{padding-bottom:22px}
+@media(max-width:620px){details.fn>summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:10px}.fng{display:none}.fnt{font-size:18px}}
+@media(prefers-reduced-motion:reduce){details.fn[open]>section{animation:none}}
+</style>
 <section class="fnd" id="notes">
   <div class="wrap">
     <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><use href="#sig"/></svg>
     <span class="fnk">Field notes</span>
     <h2>Go deeper</h2>
-    <p class="lede">The chart, taken apart. Each piece gets its own diagram or toy, in the order the chart builds. Read straight through, or jump in from the chart's <i>Go deeper</i> links.</p>
+    <p class="lede">The chart, taken apart: seventeen notes, each with its own diagram or toy. Open whichever you are curious about.</p>
+    <button class="fnall" id="fnall" aria-pressed="false">Open them all</button>
   </div>
 </section>
+<p class="fgl">The map</p>
+<details class="fn" id="fn-story"><summary><span class="fnn">01</span><span class="fnx"><span class="fnt">The map, slowly</span><span class="fnh">The wheel with real practices plotted on it, and a figure of the Self.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band hero" id="story">
   <div class="wrap">
     <h2>The map, slowly</h2>
@@ -660,6 +691,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 </section>
+</details>
 
 <style>
 .sysx{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -689,6 +721,7 @@ html{scroll-behavior:smooth}
 .gw:focus{outline:2px solid var(--xc);outline-offset:2px;border-radius:2px}
 </style>
 
+<details class="fn" id="fn-system"><summary><span class="fnn">02</span><span class="fnx"><span class="fnt">The system in one line</span><span class="fnh">A practice is four choices. Mix your own.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="system">
   <div class="wrap">
     <h2>The system in one line</h2>
@@ -704,6 +737,7 @@ html{scroll-behavior:smooth}
     <p class="sysout" id="sysout" aria-live="polite"></p>
   </div>
 </section>
+</details>
 
 
 
@@ -728,6 +762,7 @@ html{scroll-behavior:smooth}
 .edgec p{margin:0}
 @media(max-width:900px){.lad2{grid-template-columns:repeat(4,minmax(0,1fr));padding:4px}.lad2 .lhd.hide{display:none}.lad2 .lhd{display:none}.lad2 .rg{grid-column:1/-1;border-bottom:0;padding-bottom:4px}.lad2 .dl2,.lad2 .lg{grid-column:span 2;border-bottom:0;padding-block:2px;font-size:14.5px}.lad2 .dl2::before{content:"Deal:";color:var(--mute);font-weight:600;margin-right:5px}.lad2 .lg b::before{content:"Ledger: ";color:var(--mute);font-weight:600}.lad2 .mc{flex-direction:column;align-items:stretch;gap:4px;padding:6px 8px 14px}.lad2 .mc::before{content:attr(data-l);font-size:11.5px;color:var(--mute);font-weight:700}.lad2 .wl{display:none}}
 </style>
+<details class="fn" id="fn-ladder"><summary><span class="fnn">03</span><span class="fnx"><span class="fnt">The coordination ladder</span><span class="fnh">Crowd, council, sovereign, law: what changes as the other side gets organised.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="ladder">
   <div class="wrap">
     <h2>The coordination ladder</h2>
@@ -739,6 +774,7 @@ html{scroll-behavior:smooth}
     <div class="edgec"><p><b>Below the wheel.</b> Inevitable forces take no bargains and no orders, so the only choices left are to serve or to evade. Psychopomps and Law practitioners serve, and are paid for it.</p></div>
   </div>
 </section>
+</details>
 
 <style>
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}
@@ -763,6 +799,7 @@ html{scroll-behavior:smooth}
 .mw{fill:var(--st)}.my{fill:var(--do)}
 .lc{font-family:Cinzel,Georgia,serif!important;font-size:17px;fill:var(--ink)}
 </style>
+<details class="fn" id="fn-loop"><summary><span class="fnn">04</span><span class="fnx"><span class="fnt">The steward’s loop</span><span class="fnh">Why the universe rewards consistency, not goodness.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="loop">
   <div class="wrap">
     <h2>The steward's loop</h2>
@@ -804,6 +841,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 </section>
+</details>
 
 <style>
 .strata{display:grid;gap:0;margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
@@ -856,6 +894,8 @@ html{scroll-behavior:smooth}
 .grade span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;cursor:help}
 @media(max-width:860px){.two2{grid-template-columns:minmax(0,1fr)}.sh{display:none}.sl{grid-template-columns:minmax(0,1fr)}.sl>div:last-child{text-align:start}.sl .who::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}}
 </style>
+<p class="fgl">The bill</p>
+<details class="fn" id="fn-spent"><summary><span class="fnn">05</span><span class="fnx"><span class="fnt">What gets spent</span><span class="fnh">Spirit, Self, Soul: how deep a payment cuts.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="spent">
   <div class="wrap">
     <h2>What gets spent</h2>
@@ -882,6 +922,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 </section>
+</details>
 <style>
 .bwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:20px}
 .bsvg,.msvg{display:block;width:100%;height:auto;overflow:visible}.msvg{max-width:780px;margin:0 auto}
@@ -995,6 +1036,7 @@ html{scroll-behavior:smooth}
 @media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pwrap{grid-template-columns:minmax(0,1fr)}.bill{position:static}}
 @media(max-width:620px){.wgrid,.ogrid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<details class="fn" id="fn-bonds"><summary><span class="fnn">06</span><span class="fnx"><span class="fnt">The three extensions, priced</span><span class="fnh">Implement, familiar, demesne: what each costs to hold, and to lose.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band bonds" id="bonds">
   <div class="wrap">
     <h2>The three extensions, priced</h2>
@@ -1023,7 +1065,9 @@ html{scroll-behavior:smooth}
     <p class="note">The text also names Loose, Parallel and Casual bonds. Rule of thumb from the same text: check what you are bonding first, and adapt an existing arrangement rather than building one from nothing.</p>
   </div>
 </section>
+</details>
 
+<details class="fn" id="fn-price"><summary><span class="fnn">07</span><span class="fnx"><span class="fnt">The price tag</span><span class="fnh">Six dials, one bill, and a goblin who haggles.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="price">
   <div class="wrap">
     <h2>The price tag</h2>
@@ -1043,6 +1087,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 </section>
+</details>
 
 <style>
 #when{background:var(--hbg);color:var(--hink);padding-bottom:0}
@@ -1092,6 +1137,7 @@ html{scroll-behavior:smooth}
   .bqp.on .card{opacity:1}
 }
 </style>
+<details class="fn" id="fn-when"><summary><span class="fnn">08</span><span class="fnx"><span class="fnt">When the bill comes</span><span class="fnh">Six shapes a debt can take. Includes a faerie contract; read it closely.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="when">
   <div class="wrap">
     <h2>When the bill comes</h2>
@@ -1174,7 +1220,9 @@ html{scroll-behavior:smooth}
   </div>
   <div class="wrap" style="padding-bottom:clamp(28px,4vw,64px)"><p class="note" style="color:#b9b1c9">The contract wording is mine.</p></div>
 </section>
+</details>
 
+<details class="fn" id="fn-others"><summary><span class="fnn">09</span><span class="fnx"><span class="fnt">Who else pays</span><span class="fnh">Partners, heirs, proxies, bystanders: how a bill travels.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="others">
   <div class="wrap">
     <h2>Who else pays</h2>
@@ -1197,7 +1245,10 @@ html{scroll-behavior:smooth}
     <p class="note">My reading, building on the fairness rule in Rapacious practices: the further a bill travels from the person who chose it, the more backlash it stores.</p>
   </div>
 </section>
+</details>
 
+<p class="fgl">The books</p>
+<details class="fn" id="fn-karma"><summary><span class="fnn">10</span><span class="fnx"><span class="fnt">The ledger</span><span class="fnh">A scale you can tip. Try breaking your word.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="karma">
   <div class="wrap">
     <h2>The ledger</h2>
@@ -1225,6 +1276,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 </section>
+</details>
 <style>
 .kwrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:18px}
 @media(max-width:760px){.kwrap{grid-template-columns:minmax(0,1fr)}}
@@ -1313,6 +1365,7 @@ html{scroll-behavior:smooth}
 .seat p{margin:4px 0 0}
 @media(max-width:820px){.lgrid,.cwrap,.kwrap2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<details class="fn" id="fn-claim"><summary><span class="fnn">11</span><span class="fnx"><span class="fnt">Claim: who holds the rights</span><span class="fnh">The second set of books: who owns what, and who saw it happen.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="claim">
   <div class="wrap">
     <h2>Claim: who holds the rights</h2>
@@ -1338,7 +1391,9 @@ html{scroll-behavior:smooth}
     <p class="note">The gift rule comes from a reader's transcript, not the post itself.</p>
   </div>
 </section>
+</details>
 
+<details class="fn" id="fn-contain"><summary><span class="fnn">12</span><span class="fnx"><span class="fnt">Containment</span><span class="fnh">A circle is a ditch, not a wall. Fill one until it breaks.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="contain">
   <div class="wrap">
     <h2>Containment</h2>
@@ -1357,7 +1412,9 @@ html{scroll-behavior:smooth}
     <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; a chalk circle holds only while its maker stays inside; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine.</p>
   </div>
 </section>
+</details>
 
+<details class="fn" id="fn-places"><summary><span class="fnn">13</span><span class="fnx"><span class="fnt">Places that keep books</span><span class="fnh">Knots and seats: places that become what flows through them.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="places">
   <div class="wrap">
     <h2>Places that keep books</h2>
@@ -1376,7 +1433,9 @@ html{scroll-behavior:smooth}
     <p class="note">Knot states and the seat idea come from a reader's transcript. The reader's source puts about three in four knots on the way to the noose. Thresholds in the prototype are mine.</p>
   </div>
 </section>
+</details>
 
+<details class="fn" id="fn-fails"><summary><span class="fnn">14</span><span class="fnx"><span class="fnt">How each region fails</span><span class="fnh">Every region goes wrong its own way, and most failures have a face.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="fails">
   <div class="wrap">
     <h2>How each region fails</h2>
@@ -1392,6 +1451,7 @@ html{scroll-behavior:smooth}
     <p class="note">Rapacious practices carry a built-in way out for the victim, because the universe likes fairness. Without one, pressure builds and the backlash is total. That is the mechanism behind "domination gets revenge".</p>
   </div>
 </section>
+</details>
 
 
 <style>
@@ -1427,6 +1487,8 @@ html{scroll-behavior:smooth}
 .ttab .tg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:4px}
 @media(max-width:600px){.ttab{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--mute)}.stack td:first-child::before{content:none}}
 </style>
+<p class="fgl">At your table</p>
+<details class="fn" id="fn-translate"><summary><span class="fnn">15</span><span class="fnx"><span class="fnt">At the table</span><span class="fnh">Each principle beside its nearest rule in D&amp;D 5e and Daggerheart.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="translate">
   <div class="wrap">
     <h2>At the table</h2>
@@ -1451,7 +1513,9 @@ html{scroll-behavior:smooth}
     <p class="note">Rules are named from the core books from memory, without page numbers: check them before relying on the wording. A tag marks a gap you would house-rule.</p>
   </div>
 </section>
+</details>
 
+<details class="fn" id="fn-dnd"><summary><span class="fnn">16</span><span class="fnx"><span class="fnt">D&amp;D already does this</span><span class="fnh">Counterparts from D&amp;D’s own history.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band dnd" id="dnd">
   <div class="wrap">
     <h2>D&amp;D already does this</h2>
@@ -1461,6 +1525,7 @@ html{scroll-behavior:smooth}
     <div class="ivs" aria-label="D&amp;D Inevitables and their Pact Dice counterparts"><div class="ivh">The Inevitable rung, already cast<small>D&amp;D's Inevitables, 3e and 5e</small></div><div class="iv2"><b>Kolyarut</b><span>enforces oaths and contracts</span><em>Law, the Forsworn</em></div><div class="iv2"><b>Marut</b><span>enforces death</span><em>the Death Incarnation</em></div><div class="iv2"><b>Zelekhut</b><span>enforces fugitives</span><em>hunts the Fugitive</em></div><div class="iv2"><b>Quarut</b><span>enforces time and space</span><em>the Time Incarnation</em></div></div>
   </div>
 </section>
+</details>
 <style>
 .lk{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,var(--bg));color:var(--ink);border:1px solid var(--c)}
 .wgr{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px 14px;align-items:center;margin-top:20px;background:var(--bg);border-radius:16px;padding:18px 20px}
@@ -1470,6 +1535,7 @@ html{scroll-behavior:smooth}
 .xl{display:inline-block;margin-top:16px;font-weight:700;color:var(--xc)}
 @media(max-width:560px){.wgr{grid-template-columns:minmax(0,1fr)}}
 </style>
+<details class="fn" id="fn-grid"><summary><span class="fnn">17</span><span class="fnx"><span class="fnt">Reading Wildbow’s grid</span><span class="fnh">Pact Dice’s practice grid, re-read through the four choices.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="grid">
   <div class="wrap">
     <h2>Reading Wildbow's grid</h2>
@@ -1479,6 +1545,7 @@ html{scroll-behavior:smooth}
     <a class="xl" href="https://claude.ai/artifact/2MzEUk74f8LGza73TRSM4t">Open the practice explorer: all 383 named practices on his grid</a>
   </div>
 </section>
+</details>
 <section class="band" style="padding-block:40px 120px">
   <div class="wrap">
     <p class="close">Taking creates victims. Spending creates limits. Bargaining creates relationships. Stewardship creates obligations. Delay creates interest. The Inevitable creates rules.</p>
@@ -1955,7 +2022,7 @@ requestAnimationFrame(f)})();
   const seen=new Set(),terms=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
   const rx=new RegExp('\\b('+terms.map(t=>t.replace(/ /g,'\\s')).join('|')+')\\b');
   const start=document.getElementById('words');
-  const roots=[];let n=start.closest('header').nextElementSibling;while(n){if(n.matches('section,header'))roots.push(n);n=n.nextElementSibling}
+  const roots=[...document.querySelectorAll('header~section,header~details>section')];
   roots.forEach(r=>{
     const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest('svg,script,style,button,a,h1,h2,h3,.tt,.gw,.gls,select,label,th,.k,.ql,.ends,.cs')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -2204,6 +2271,17 @@ body.sight #map,body.sight #v2svg,body.sight #bqv{filter:drop-shadow(0 0 6px rgb
   /* ---- the bottle speaks up when it crosses a line ---- */
   let lv=0;document.addEventListener('drift',()=>{const v=Object.values(window.DR||{}).reduce((a,b)=>a+b,0),n=v>=80?2:v>=50?1:0;
     if(n>lv)toast(n===2?'The glass cracks. Something noticed.':'The glass clouds. That one cost something.');lv=n});
+
+  /* ---- field notes: links open the note they point at ---- */
+  const fns=[...document.querySelectorAll('details.fn')],fnall=$('#fnall');
+  fns.forEach(d=>d.querySelector('section').insertAdjacentHTML('beforeend','<div class="fncw"><button class="fnc">Close this note</button></div>'));
+  const reveal=id=>{const t=id&&document.getElementById(id);if(!t)return null;const d=t.closest('details.fn');if(!d)return null;d.open=true;return t===d.querySelector('section')?d:t};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(a){const id=a.getAttribute('href').slice(1),t=reveal(id);if(t){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});history.replaceState(null,'','#'+id)}return}
+    const c=e.target.closest('.fnc');if(c){const d=c.closest('details.fn');d.open=false;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true});return}
+    if(e.target.closest('#fnall')){const o=fns.some(d=>!d.open);fns.forEach(d=>d.open=o);fnall.textContent=o?'Close them all':'Open them all';fnall.setAttribute('aria-pressed',o)}});
+  if(location.hash){const t=reveal(location.hash.slice(1));t&&requestAnimationFrame(()=>t.scrollIntoView({block:'start'}))}
 
   /* ---- settle up ---- */
   const NM={price:'The price tag',karma:'The ledger',contain:'Containment',knot:'Places',chart:'Your practice',awake:'Awakening fee'};
