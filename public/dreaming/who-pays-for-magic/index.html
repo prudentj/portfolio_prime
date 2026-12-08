@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who Pays for Magic</title>
+<meta name="claude:search" content="An illustrated field guide to magic systems built on one question: who pays for a spell. A scroll-driven wheel sorts practices by source and stance, then sections price the bill, time it, trace who else pays, and translate it to tabletop games. Includes interactive prototypes for spell cost, binding circles and places that pool power.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -246,7 +247,7 @@ html{scroll-behavior:smooth}
 <div id="tip" role="tooltip"></div>
 <nav class="toc" id="toc" aria-label="Contents">
   <button class="tocb" id="tocb" aria-expanded="false" aria-controls="tocl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contents</span></button>
-  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li></ol>
+  <ol class="tocl" id="tocl" hidden><li><a href="#story" data-t="story">The wheel</a></li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li></ol>
 </nav>
 
 <header class="band hero" id="story">
@@ -672,6 +673,143 @@ html{scroll-behavior:smooth}
 @media(max-width:1100px){.dg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.dg{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.btab.ext th:first-child{width:15%}
+.btab.ext td{font-size:15px;line-height:1.45}
+.btab.ext td:first-child{font-size:13.5px}
+.btab.ext tr.mine td{background:color-mix(in srgb,var(--xc) 7%,transparent)}
+.shp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.shp .tt{font-size:14px;padding:5px 12px;border-radius:99px;border:1px solid var(--xc);background:var(--bg);cursor:help}
+.shp .tt.bad{border-color:var(--do)}
+.pwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:clamp(18px,3vw,40px);margin-top:20px;align-items:start}
+.pg{margin:0 0 14px}
+.pg>b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.pg .ops{display:flex;flex-wrap:wrap;gap:6px}
+.pg button{min-height:40px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.pg button[aria-pressed=true]{border-color:var(--xc);background:color-mix(in srgb,var(--xc) 16%,var(--bg));font-weight:600}
+.pg input[type=range]{width:100%;max-width:340px;accent-color:var(--xc);height:32px}
+.bill{position:sticky;top:64px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.bill h3{font-size:17px;margin-bottom:8px}
+.blist{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;margin:0;padding:0;list-style:none}
+.blist li{display:contents}
+.blist span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.blist .neg{color:var(--st)}.blist .pos{color:var(--do)}
+.btot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:10px;padding-top:8px}
+.btot b{font-family:Cinzel,Georgia,serif;font-size:clamp(30px,4vw,40px);line-height:1}
+.bmeter{position:relative;height:14px;border-radius:7px;margin:12px 0 4px;background:linear-gradient(90deg,var(--st) 0 20%,var(--ex) 20% 40%,var(--xc) 40% 60%,var(--do) 60%);opacity:.9}
+.bmeter i{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink);transition:left .4s cubic-bezier(.3,1.4,.5,1)}
+.bscale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.bverd{font-weight:700;margin:10px 0 4px}
+.btab2{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.owed{margin-top:10px;padding:8px 12px;border-radius:10px;border:1.5px dashed var(--do);font-size:14.5px}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.wc{background:var(--card);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.wc svg{display:block;width:100%;height:76px;margin-bottom:6px}
+.wc .ax2{stroke:var(--line);stroke-width:1.5}
+.wc .cs2{fill:var(--c)}
+.wc .ow{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:4 3}
+.wc h3{font-size:18px;color:var(--c)}
+.wc p{margin:2px 0;font-size:15px}
+.wc .k2{font-size:12.5px;font-weight:700;color:var(--mute);margin-top:6px}
+.wc .cap{font-size:12.5px;color:var(--mute)}
+.ogrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.ocol>h3{font-size:17px;padding-bottom:8px;border-bottom:3px solid var(--c);margin-bottom:10px}
+.ocol>p.sub{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.oc{background:var(--bg);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.oc b{display:block;font-size:16px}
+.oc p{margin:4px 0 0;font-size:14.5px}
+.oc .pr2{color:var(--mute);font-size:13.5px}
+@media(max-width:900px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pwrap{grid-template-columns:minmax(0,1fr)}.bill{position:static}}
+@media(max-width:620px){.wgrid,.ogrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bonds" id="bonds">
+  <div class="wrap">
+    <h2>The three extensions, priced</h2>
+    <p class="lede">Implement, familiar and demesne each give the bill a new place to land. Pale's in-world textbooks on all three spend most of their pages on what they cost to keep, and how they go wrong.</p>
+    <div class="scroll">
+    <table class="btab ext">
+      <thead><tr><th></th><th style="--c:var(--ex)">Implement</th><th style="--c:var(--xc)">Familiar</th><th style="--c:var(--st)">Demesne</th></tr></thead>
+      <tbody>
+        <tr><td>Rooted at</td><td>The crown: your approach to the world</td><td>The throat: who you stand with</td><td>The root: who you are</td></tr>
+        <tr><td>How it is paid</td><td>One ritual, for life. Your Self tops up spent components and mends damage.</td><td>Both sides put in a share of Self and open themselves up. Draw a third of its power and you each settle at a sixth over the following days.</td><td>You claim a space, and must defend the claim against every challenger. The hardest of the three to take.</td></tr>
+        <tr><td>Upkeep</td><td>Hidden and recurring: consumables come out of Self. Hiding it or locking it away lowers your Self.</td><td>Attention. Time given to ordinary life starves the bond, and the reverse.</td><td>Can grow or settle. One keeper's youth potion needs rarer ingredients each dose; a routine of held places gets cheaper once it is set.</td></tr>
+        <tr><td>Exchange rate</td><td>Weight, durability, value, versatility and how consumable it is decide what it does cheaply.</td><td>Its nature sets the rate: a battle familiar makes combat cheap and illusion dear.</td><td>Each expansion gives less: about 20%, then 15%, then 10%, until it stops being worth it.</td></tr>
+        <tr><td>If you lose it</td><td>Up to a third of your Self. Destroyed outright, it is like losing a limb. Lost or stolen, it finds its way home.</td><td>In an unbalanced bond its defeat lands on you in full. The bond is hard to break; killing both ends is easier.</td><td>A breach wounds the place itself: blinded, poisoned, a door that stops opening.</td></tr>
+        <tr><td>How it goes wrong</td><td>You grow to match it: the tome makes a reader, the knife a fighter. An unknown history brings unknown debts.</td><td>Whatever crosses the link crosses both ways. Some Others trick a practitioner into the bond to take the reins.</td><td>What you bring in is slowly absorbed. Its protection also helps whoever targets it. A refuge can turn into a jail.</td></tr>
+        <tr class="mine"><td>At the table (my suggestion)</td><td>Attunement with teeth: losing the item costs a stat, not just the item.</td><td>A companion that shares a pool of Stress or hit points, with its own exchange rates.</td><td>Home ground: you may break your own rules there, and the place pays for it.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 style="margin-top:26px">Who holds the reins of a familiar bond</h3>
+    <div class="shp">
+      <span class="tt" tabindex="0" data-tt="Master" data-td="The practitioner holds the purse strings. The weaker party has little recourse.">Master</span>
+      <span class="tt" tabindex="0" data-tt="Proportionate" data-td="Costs more to run (distance limits, safeguards, big rituals) but protects the weaker side.">Proportionate</span>
+      <span class="tt bad" tabindex="0" data-tt="Subverted" data-td="The familiar ends up running the relationship.">Subverted</span>
+      <span class="tt bad" tabindex="0" data-tt="Collapsed" data-td="A higher Other's power floods through and leaves the practitioner a shell.">Collapsed</span>
+    </div>
+    <p class="note">The text also names Loose, Parallel and Casual bonds. Rule of thumb from the same text: check what you are bonding first, and adapt an existing arrangement rather than building one from nothing. Sources: Famulus, Implementum and Demesnes texts (Pale extra material 6.1, 6.3, 6.5). The later chapters of the last two I only read in summary.</p>
+  </div>
+</section>
+
+<section class="band alt" id="price">
+  <div class="wrap">
+    <h2>The price tag</h2>
+    <p class="lede">Who pays sets the currency. These levers set the amount. Each one comes from Pale's spell and binding notes; the numbers are mine, a prototype for running it at a table.</p>
+    <div class="pwrap">
+      <div id="pctl"></div>
+      <aside class="bill" aria-live="polite">
+        <h3>The bill</h3>
+        <ul class="blist" id="blines"></ul>
+        <div class="btot"><span>Total</span><b id="btotal">0</b></div>
+        <div class="bmeter"><i id="bneedle"></i></div>
+        <div class="bscale"><span>trivial</span><span>felt</span><span>heavy</span><span>ruinous</span></div>
+        <p class="bverd" id="bverd"></p>
+        <p class="btab2" id="btable"></p>
+        <div id="bowed"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="when">
+  <div class="wrap">
+    <h2>When the bill comes</h2>
+    <p class="lede">The regions say how a practice fails. Timing says when you feel it. The same total can be one sharp payment, a slow drain, or a quiet loan that comes back ten times over.</p>
+    <div class="wgrid">
+      <article class="wc" style="--c:var(--ex)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><rect class="cs2" x="8" y="10" width="24" height="60" rx="3"/></svg><h3>Up front</h3><p>Awakening is a trade: one thing given, one thing taken. The Hungry Choir took and did not give, and the ritual noticed.</p><span class="k2">Principle</span><p>Entry is a visible barter. Cheating at the door is its own failure.</p><span class="k2">At the table</span><p>Costly components; Daggerheart's Recall cost.</p></article>
+      <article class="wc" style="--c:var(--st)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><rect class="cs2" x="8" y="58" width="22" height="12" rx="2"/><rect class="cs2" x="40" y="54" width="22" height="16" rx="2"/><rect class="cs2" x="72" y="48" width="22" height="22" rx="2"/><rect class="cs2" x="104" y="40" width="22" height="30" rx="2"/><rect class="cs2" x="136" y="28" width="22" height="42" rx="2"/><rect class="cs2" x="168" y="12" width="22" height="58" rx="2"/></svg><h3>Upkeep that grows</h3><p>Each dose of a demesne's youth potion needs purer, rarer ingredients, and leaves its keeper less human.</p><span class="k2">Principle</span><p>Some upkeep escalates unless a routine settles it.</p><span class="k2">At the table</span><p>A rising cost per session, reset by a ritual or a rest.</p></article>
+      <article class="wc" style="--c:var(--xc)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><rect class="cs2" x="8" y="62" width="22" height="8" rx="2"/><path class="ow" d="M30 66 C80 66 110 40 150 14"/><rect class="cs2" x="150" y="6" width="34" height="64" rx="3"/></svg><h3>Deferred</h3><p>A faerie's quoted price is the lure. The true price shows up later, at ten times or more.</p><span class="k2">Principle</span><p>A displayed price and a hidden one, with a multiplier and a delay.</p><span class="k2">At the table</span><p>Daggerheart's Fear: the GM banks it and spends it later.</p></article>
+      <article class="wc" style="--c:var(--se)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><rect class="cs2" x="8" y="40" width="150" height="30" rx="3" opacity=".7"/><rect class="cs2" x="158" y="4" width="6" height="66" rx="2"/></svg><h3>Locked term</h3><p>Some contracts, once begun, must be lived out to the end. There is no early exit.</p><span class="k2">Principle</span><p>Duration is itself the cost.</p><span class="k2">At the table</span><p>A curse or vow with a fixed end date and no dispel.</p></article>
+      <article class="wc" style="--c:var(--do)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><path class="cs2" d="M8 70 L8 64 C90 62 140 52 168 30 C180 20 186 10 192 4 L192 70 Z"/></svg><h3>The cliff</h3><p>A reserve can be burned in one last emergency, but refilling from near empty takes more than twice as long as refilling from half.</p><span class="k2">Principle</span><p>Running out is a cliff, not a slope. Partial draws are cheap.</p><span class="k2">At the table</span><p>Recovery slows sharply once a pool drops below a quarter.</p><span class="cap">Chart: how deep you drain, against time to refill.</span></article>
+      <article class="wc" style="--c:var(--ex)"><svg viewBox="0 0 200 76" preserveAspectRatio="none" aria-hidden="true"><line class="ax2" x1="0" y1="70" x2="200" y2="70"/><rect class="cs2" x="8" y="14" width="24" height="56" rx="3"/><rect class="ow" x="60" y="56" width="22" height="14"/><rect class="ow" x="100" y="42" width="22" height="28"/><rect class="ow" x="140" y="22" width="22" height="48"/></svg><h3>Skipped growth</h3><p>Running a Path gives the payoff of a journey without the growth the journey would have made. Its prizes often run on broken logic.</p><span class="k2">Principle</span><p>A shortcut leaves the growth as an unpaid debt.</p><span class="k2">At the table</span><p>A boon now, a flaw or Experience owed later.</p></article>
+    </div>
+    <p class="note">Pale also has a visible meter for drift: the Barometer, an item bound to you that darkens and frays as you go wrong. Any system can borrow it. Sources: Notes on Others, Bedtime Reading, Magic Item Identification, Faerie Courts &amp; Goblins, Path Practicalities (1.2, 4.5, 9.z, 5.2, 9.3). The last three are image pages read through reader transcripts.</p>
+  </div>
+</section>
+
+<section class="band alt" id="others">
+  <div class="wrap">
+    <h2>Who else pays</h2>
+    <p class="lede">Hollow and Rapacious split the bill into yours and a victim's. Pale moves it further than that: along bonds, down family lines, up chains of sponsorship, and onto people who never heard of the deal.</p>
+    <div class="ogrid">
+      <div class="ocol" style="--c:var(--st)"><h3>Agreed to it</h3><p class="sub">They knew a bill could come.</p>
+        <div class="oc"><b>The bonded partner</b><p>A familiar's defeat lands on its practitioner, and the reverse.</p><p class="pr2">Shared pools mean shared losses.</p></div>
+        <div class="oc"><b>The sponsor</b><p>Information needs sign-off from masters, household heads and patrons. You answer for the people you bring in.</p><p class="pr2">Obligations run up the chain of introduction.</p></div>
+      </div>
+      <div class="ocol" style="--c:var(--xc)"><h3>Inherited it</h3><p class="sub">The deal binds a role, not just a body.</p>
+        <div class="oc"><b>The heir</b><p>"Just in Case" reads as a will: debts, promises and secrets handed to named people, still live.</p><p class="pr2">Decide what passes at death, and to whom.</p></div>
+        <div class="oc"><b>The substitute</b><p>An Other can step into a person's life and practice, and take on its deals and contracts.</p><p class="pr2">Whoever holds the name holds the debts.</p></div>
+      </div>
+      <div class="ocol" style="--c:var(--do)"><h3>Never agreed</h3><p class="sub">The most dangerous place for a bill to land.</p>
+        <div class="oc"><b>The proxy</b><p>An unharmed wild animal, taken gently, stands in if you are Lost. An agitated one makes nearby Others worse.</p><p class="pr2">The proxy's calm sets the price.</p></div>
+        <div class="oc"><b>The bystanders</b><p>A long-running ritual erased its victims from memory: their families forgot they ever existed.</p><p class="pr2">Some costs can't be recovered by anyone.</p></div>
+        <div class="oc"><b>The community</b><p>Killing a being that kept the balance is blamed on greed, and those who stayed and cooperated are called as good as complicit.</p><p class="pr2">Harm to a shared keeper spreads to all.</p></div>
+      </div>
+    </div>
+    <p class="note">My reading, building on the fairness rule in Rapacious practices: the further a bill travels from the person who chose it, the more backlash it stores. Sources: Spell Notes #2, Information Packet, Bedtime Reading, Just in Case, Famulus text (2.3, 4.1, 4.5, 11.2, 6.1).</p>
+  </div>
+</section>
+
 <section class="band" id="karma">
   <div class="wrap">
     <h2>The ledger</h2>
@@ -748,7 +886,107 @@ html{scroll-behavior:smooth}
 })();
 </script>
 
-<section class="band alt" id="fails">
+<style>
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px;align-items:start}
+.lr{margin-bottom:14px}
+.lr b{display:block;font-size:15.5px}
+.lr small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.lbar{position:relative;display:flex;height:14px;border-radius:7px;background:var(--bg);margin-top:6px;overflow:visible}
+.lbar i{display:block;height:100%;border-radius:7px}
+.lbar i+i{border-radius:0 7px 7px 0;margin-left:2px}
+.hook{position:absolute;top:-6px;width:3px;height:26px;background:var(--do);border-radius:2px}
+.hook::after{content:"";position:absolute;top:-4px;left:-4px;width:11px;height:11px;border-radius:50%;border:2px solid var(--do);background:var(--bg)}
+.crules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.crules li{background:var(--bg);border-radius:12px;padding:12px 16px;font-size:15.5px;border-left:4px solid var(--c)}
+.crules b{display:block}
+.cwrap{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:20px}
+.cfig svg{display:block;width:100%;max-width:400px;margin:0 auto;height:auto}
+.cfig .dit{fill:none;stroke:var(--line);stroke-width:14}
+.cfig .fil{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dasharray .5s,stroke .4s}
+.cfig .bnd{fill:var(--do);transform-box:fill-box;transform-origin:center;animation:sov 2.6s ease-in-out infinite}
+.cfig .who{fill:var(--ink)}
+.cfig .crack{stroke:var(--do);stroke-width:3;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.cfig.broke .crack{opacity:1}
+.cctl .pg{margin-bottom:12px}
+.cst{font-family:Cinzel,Georgia,serif;font-size:24px;margin:8px 0 2px}
+.cst.ok{color:var(--st)}.cst.warn{color:var(--xc)}.cst.bad{color:var(--do)}
+.cnum{color:var(--mute);font-size:14.5px;font-variant-numeric:tabular-nums}
+.kwrap2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:clamp(18px,3vw,44px);align-items:center;margin-top:20px}
+.kfig svg{display:block;width:100%;height:auto}
+.kfig .gnd{fill:color-mix(in srgb,var(--ink) 16%,var(--bg))}
+.kfig .pool{transition:d .5s}
+.kfig .arr{fill:none;stroke-linecap:round;transition:stroke-width .4s}
+.kfig .ah{transition:transform .4s}
+.kst{font-family:Cinzel,Georgia,serif;font-size:24px;margin:6px 0 4px}
+.seat{margin-top:22px;background:var(--bg);border-radius:14px;padding:16px 20px}
+.seat p{margin:4px 0 0}
+@media(max-width:820px){.lgrid,.cwrap,.kwrap2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="claim">
+  <div class="wrap">
+    <h2>Claim: who holds the rights</h2>
+    <p class="lede">Alongside the karma ledger runs a second set of books: who owns what, who may enter where, and who saw it happen. In Pale, ownership comes in degrees, and a word given at a doorway can be the whole price.</p>
+    <div class="lgrid">
+      <div>
+        <h3 style="margin-bottom:12px">Lifelines</h3>
+        <div class="lr"><b>A shop-bought knife</b><small>Owned a week. Barely yours.</small><div class="lbar"><i style="width:12%;background:var(--ex)"></i></div></div>
+        <div class="lr"><b>Grandmother's ring</b><small>Three generations of firm hands. It remembers them.</small><div class="lbar"><i style="width:84%;background:var(--ex)"></i></div></div>
+        <div class="lr"><b>Your implement</b><small>Bound by ritual. Lost or stolen, it comes home.</small><div class="lbar"><i style="width:100%;background:var(--xc)"></i></div></div>
+        <div class="lr"><b>A stolen coin</b><small>Contested: the thief's grip against the owner's.</small><div class="lbar"><i style="width:38%;background:var(--do)"></i><i style="width:56%;background:var(--se)"></i></div></div>
+        <div class="lr"><b>A faerie gift</b><small>Yours, with the giver's hook still in it.</small><div class="lbar"><i style="width:62%;background:var(--ex)"></i><span class="hook" style="left:62%"></span></div></div>
+        <p class="note">Magic Item Identification measures an item's lifeline: how long and how firmly it was owned, and how important its past owners were. The examples are mine.</p>
+      </div>
+      <ul class="crules">
+        <li style="--c:var(--ex)"><b>Ownership comes in degrees.</b>A claim can be measured, contested and inherited. Possession is a quantity, not a yes or no.</li>
+        <li style="--c:var(--xc)"><b>A gift is a hook.</b>Getting something means owing something. A gift from an Other carries its giver's intent, kind or cruel, and a small claim over you until you give back.</li>
+        <li style="--c:var(--do)"><b>History comes with it.</b>An item made from magical materials can curse its bearer, and one used for blood teaches familiarity with blood. Ask where it came from before you accept it.</li>
+        <li style="--c:var(--st)"><b>Your word opens the door.</b>Some predators can only take you once you invite them, finish their story, or complete a ritual of permission. One kind may take a very young child only if a parent asks for it, in anger.</li>
+        <li style="--c:var(--se)"><b>Witnesses set the price of harm.</b>Dangerous Others in knots are only punished if word gets out. And a title nobody can verify is only a claim.</li>
+      </ul>
+    </div>
+    <p class="note">Sources: Magic Item Identification, Implementum text, Bedtime Reading, Faerie Courts &amp; Goblins, Knots &amp; Depressions (9.z, 6.3, 4.5, 5.2, 12.7). The gift rule comes from a reader's transcript in the comments, not the post itself.</p>
+  </div>
+</section>
+
+<section class="band" id="contain">
+  <div class="wrap">
+    <h2>Containment</h2>
+    <p class="lede">Domination gets revenge, and containment is how. A circle's lines work like ditches: they soak up what pushes against them until they are full, and then the circle breaks. Overflow breaks it, not force. Push on the prototype.</p>
+    <div class="cwrap">
+      <div class="cfig" id="cfig"><svg viewBox="0 0 320 320" role="img" aria-label="Concentric binding circles around a bound Other. Each ring fills like a ditch as pressure rises, and cracks show when the circle breaks."><g id="crings"></g><circle class="bnd" cx="160" cy="160" r="16"/><g id="cwho"></g><g id="cracks"><line class="crack" x1="40" y1="70" x2="62" y2="92"/><line class="crack" x1="270" y1="250" x2="250" y2="226"/><line class="crack" x1="268" y1="66" x2="246" y2="90"/></g></svg></div>
+      <div class="cctl">
+        <div class="pg"><b>Pressure from the bound thing</b><input type="range" id="cload" min="0" max="40" value="14" aria-label="Pressure"></div>
+        <div class="pg"><b>Rings</b><div class="ops" id="crn"><button aria-pressed="false" data-n="1">One</button><button aria-pressed="true" data-n="2">Two</button><button aria-pressed="false" data-n="3">Three</button></div></div>
+        <div class="pg"><b>Conditions</b><div class="ops" id="ctg"><button aria-pressed="true" data-k="in">Binder stays inside</button><button aria-pressed="false" data-k="war">Conflict nearby</button><button aria-pressed="false" data-k="mix">Mixed forces</button></div></div>
+        <p class="cst" id="cst"></p>
+        <p class="cnum" id="cnum"></p>
+        <p id="cwhy" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; a chalk circle holds only while its maker stays inside; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine. Sources: Notes on Practices, Binding &amp; Countermeasures (1.4, 6.9); 6.9 I only saw in summary, so treat it loosely.</p>
+  </div>
+</section>
+
+<section class="band alt" id="places">
+  <div class="wrap">
+    <h2>Places that keep books</h2>
+    <p class="lede">Between the diffuse crowd and the council sits a creditor the wheel leaves out: the place. A knot is a place where things flow in and out. The balance of that flow decides what it becomes, and the residents who stay make it more so.</p>
+    <div class="kwrap2">
+      <div class="kfig"><svg viewBox="0 0 520 260" id="ksv" role="img" aria-label="A basin in the ground with an inflow arrow on the left and an outflow arrow on the right. The level in the basin rises or falls with the balance of the flow, and its colour shows what is pooling there."><defs><marker id="kahi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ex)"/></marker><marker id="kaho" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--xc)"/></marker></defs><path class="gnd" d="M0 120 L120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 L520 120 L520 260 L0 260 Z"/><clipPath id="kclip"><path d="M120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 Z"/></clipPath><rect id="kpool" clip-path="url(#kclip)" x="0" y="236" width="520" height="40" style="transition:y .5s"/><path class="arr" id="kin" style="stroke:var(--ex)" d="M20 70 C70 70 110 80 150 128" marker-end="url(#kahi)"/><path class="arr" id="kout" style="stroke:var(--xc)" d="M370 128 C410 80 450 70 500 70" marker-end="url(#kaho)"/></svg></div>
+      <div class="cctl">
+        <div class="pg"><b>What flows in</b><input type="range" id="kin2" min="0" max="10" value="6" aria-label="Inflow"></div>
+        <div class="pg"><b>What flows out</b><input type="range" id="kout2" min="0" max="10" value="5" aria-label="Outflow"></div>
+        <div class="pg"><b>What kind of thing</b><input type="range" id="kmix" min="0" max="10" value="3" aria-label="Kind to predatory"><div class="bscale"><span>kindly</span><span>predatory</span></div></div>
+        <p class="kst" id="kst"></p>
+        <p id="kwhy" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="seat"><b>Seats are pre-funded accounts.</b><p>Excess power sinks into a depression and fills it, making something like a demesne. A judge's seat is a depression dug in advance, and karma cooperates with whoever sits in it. An office is a store of power that pays its holder.</p></div>
+    <p class="note">Knot states and the seat idea come from Knots &amp; Depressions (12.7), read through a reader's transcript. The reader's source puts about three in four knots on the way to the noose. Thresholds in the prototype are mine.</p>
+  </div>
+</section>
+
+<section class="band" id="fails">
   <div class="wrap">
     <h2>How each region fails</h2>
     <p class="lede">Every region of the map has its own way of going wrong, and most failures have a face: the Other that the practitioner, or their victim, becomes. Hover a name for what it means.</p>
@@ -789,6 +1027,40 @@ html{scroll-behavior:smooth}
 .js .dnd:not(.in) .dc{opacity:0;transform:translateY(16px)}
 @media(max-width:700px){.ivs{grid-template-columns:repeat(2,minmax(0,1fr))}.iv2:nth-child(4){border-left:0}}
 </style>
+<style>
+.ttab{width:100%;border-collapse:collapse;margin-top:20px;background:var(--bg);border-radius:14px;overflow:hidden;font-size:15px}
+.ttab th,.ttab td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ttab th{font-size:14px;color:var(--mute)}
+.ttab td:first-child{font-weight:700}
+.ttab tr:last-child td{border-bottom:0}
+.ttab .tg{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:4px}
+@media(max-width:600px){.ttab{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--mute)}.stack td:first-child::before{content:none}}
+</style>
+<section class="band alt" id="translate">
+  <div class="wrap">
+    <h2>At the table</h2>
+    <p class="lede">The point of the framework is that it travels. Here is each principle next to the nearest rule in D&amp;D 5e and Daggerheart, so you can see what a system already prices and what you would have to add.</p>
+    <div class="scroll">
+    <table class="ttab stack">
+      <thead><tr><th>Principle</th><th>Pact and Pale</th><th>D&amp;D 5e</th><th>Daggerheart</th></tr></thead>
+      <tbody>
+        <tr><td>The Self pays by default</td><td>Self drains, refills with rest</td><td>Hit Dice, exhaustion; casting Wish for anything off-list weakens you</td><td>Mark Stress</td></tr>
+        <tr><td>The Soul never refills</td><td>Heartless, soul traders</td><td>The off-list Wish risk of never casting it again</td><td>Scars: a Hope slot crossed out for good</td></tr>
+        <tr><td>Paid up front</td><td>Awakening's trade</td><td>Material components the spell consumes</td><td>A domain card's Recall cost</td></tr>
+        <tr><td>Being there costs</td><td>Standing inside the circle</td><td>Concentration</td><td>No direct rule <span class="tg">add</span></td></tr>
+        <tr><td>The deferred bill</td><td>Faerie price, ten times later</td><td>A patron's favour, called in by the DM <span class="tg">add</span></td><td>Fear, banked by the GM and spent later</td></tr>
+        <tr><td>Claim on things</td><td>Lifelines, implements that return</td><td>Attunement slots</td><td>No direct rule <span class="tg">add</span></td></tr>
+        <tr><td>Shared bonds</td><td>Familiar, both ways</td><td>Find Familiar; Pact of the Chain</td><td>The Beastbound ranger's companion</td></tr>
+        <tr><td>Domination gets revenge</td><td>Bindings, Clotted, the Glazed</td><td>Planar Binding; the revenge after it ends is yours to add <span class="tg">add</span></td><td>An adversary's Fear moves, aimed at the binder <span class="tg">add</span></td></tr>
+        <tr><td>Oaths and the ledger</td><td>Karma, Forsworn, Gainsaid</td><td>Paladin oaths and the Oathbreaker</td><td>Hope as favour; nothing for breaking your word <span class="tg">add</span></td></tr>
+        <tr><td>Places keep books</td><td>Knots, depressions, demesnes</td><td>Hallow; Ravenloft's domains</td><td>Environments with their own Fear features</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Rules are named from the core books from memory, without page numbers: check them before relying on the wording. A tag marks a gap you would house-rule.</p>
+  </div>
+</section>
+
 <section class="band dnd" id="dnd">
   <div class="wrap">
     <h2>D&amp;D already does this</h2>
@@ -818,7 +1090,7 @@ html{scroll-behavior:smooth}
 </section>
 <section class="band" style="padding-block:40px">
   <div class="wrap">
-    <p class="close">Taking creates victims. Spending creates limits. Bargaining creates relationships. Stewardship creates obligations. The Inevitable creates rules.</p>
+    <p class="close">Taking creates victims. Spending creates limits. Bargaining creates relationships. Stewardship creates obligations. Delay creates interest. The Inevitable creates rules.</p>
   </div>
 </section>
 <style>.close{font-family:Cinzel,Georgia,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.35;margin:0;max-width:52ch;text-wrap:balance}</style>
@@ -1062,5 +1334,91 @@ var tg=act<0?1:(d===act?2:.92);hs[d]+=(tg-hs[d])*Math.min(1,dt*6);
 g.setAttribute('transform','translate('+x.toFixed(2)+','+y.toFixed(2)+') scale('+((.34-.05*k)*hs[d]).toFixed(3)+')')});requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
+<script>
+{
+  /* price tag prototype: point values are a prototype, not from Pale */
+  const PG=[
+    {k:'form',l:'How the working runs',o:[['Drawn and left to run',1,'An elementary diagram runs until its power is spent.'],['You stand inside it',3,'A heraldic diagram: power at the centre, you as part of the setup. Strong, costly, not portable.'],['A pitch to a greater power',0,'An argumentative diagram: cheap now, owed later.','owed']]},
+    {k:'word',l:'How you word the ask',o:[['Hedged',-2,'Ask that it might, not that it must.'],['Plain',0,''],['Demanding',3,'A firm ask is a firmer debt.']]},
+    {k:'sig',l:'Do the spirits know you',o:[['A known signature',-2,'Spirits learn family colours and sigils.'],['A stranger',0,'']]},
+    {k:'con',l:'Consent of the other side',o:[['Given',-3,'Binding is easiest with consent.'],['Sanctioned by judges',1,'Clearance stands in for consent, at a price.'],['Taken by force',4,'Domination: it will remember.','grudge']]},
+    {k:'tgt',l:'State of the target',o:[['Weakened',-2,'Hurt or distracted is cheaper to work on.'],['Whole',0,''],['Two-natured',3,'Press one side and the other pushes back.']]},
+    {k:'grain',l:'Against your bond or tool',o:[['Its own kind of power',-2,'A battle familiar makes combat cheap.'],['Neutral',0,''],['Against its grain',3,'The same familiar makes illusion dear.']]}
+  ];
+  const PAY=[['Your Self','Burns out, if you keep paying.','your Self'],['A proxy','A calm animal stands in. An agitated one draws worse things.','a proxy'],['Someone unwilling','Rapacious. The universe leaves them a way out.','someone unwilling'],['A patron','Exchange. It comes due.','a patron']];
+  const pick={form:0,word:1,sig:1,con:0,tgt:1,grain:1},st={hag:0,pay:0};
+  const pctl=document.getElementById('pctl');
+  const e2=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  pctl.innerHTML=PG.map(g=>`<div class="pg"><b>${g.l}</b><div class="ops" data-g="${g.k}">${g.o.map((o,i)=>`<button aria-pressed="${pick[g.k]===i}" data-i="${i}">${e2(o[0])}</button>`).join('')}</div></div>`).join('')+
+    `<div class="pg"><b>Rounds of haggling: <span id="hagv">0</span></b><input type="range" id="hag" min="0" max="5" value="0" aria-label="Rounds of haggling"></div>`+
+    `<div class="pg"><b>Who settles it</b><div class="ops" data-g="pay">${PAY.map((p,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${e2(p[0])}</button>`).join('')}</div></div>`;
+  const bills=()=>{
+    const L=[['Base working',6]];let owed=[];
+    PG.forEach(g=>{const o=g.o[pick[g.k]];if(o[1])L.push([o[0],o[1]]);if(o[3])owed.push(o[3])});
+    if(st.hag>1)L.push(['Haggling ('+st.hag+' rounds)',st.hag-1]);
+    const t=Math.max(1,L.reduce((a,l)=>a+l[1],0));
+    document.getElementById('blines').innerHTML=L.map(l=>`<li><span>${e2(l[0])}</span><span class="${l[1]<0?'neg':l[1]>0&&l[0]!=='Base working'?'pos':''}">${l[1]>0?'+':''}${l[1]}</span></li>`).join('');
+    document.getElementById('btotal').textContent=t;
+    document.getElementById('bneedle').style.left=`calc(${Math.min(100,t/25*100)}% - 2px)`;
+    const v=t<5?'Trivial. Barely noticed.':t<10?'Felt. A tired evening.':t<15?'Heavy. Something gives.':'Ruinous. Expect it to cost you something that does not come back.';
+    const p=PAY[st.pay];
+    document.getElementById('bverd').textContent=v+' Settled by '+p[2]+'.';
+    const n=Math.ceil(t/5);
+    document.getElementById('btable').textContent=`${p[1]} At the table: mark ${n} Stress in Daggerheart, or spend ${n} Hit ${n===1?'Die':'Dice'} in D&D.`;
+    const ow=[];if(owed.includes('owed'))ow.push('Owed later: the greater power will name its price.');if(owed.includes('grudge'))ow.push('A grudge: the bound thing is patient.');if(st.pay===3)ow.push('The patron writes it into the contract.');
+    document.getElementById('bowed').innerHTML=ow.map(x=>`<p class="owed">${e2(x)}</p>`).join('');
+  };
+  pctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentNode.dataset.g;const i=+b.dataset.i;if(g==='pay')st.pay=i;else pick[g]=i;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);bills()});
+  const hag=document.getElementById('hag');hag.addEventListener('input',()=>{st.hag=+hag.value;document.getElementById('hagv').textContent=st.hag;bills()});
+  bills();
+
+  /* containment prototype: capacities are a prototype */
+  const cs={n:2,in:true,war:false,mix:false},RR=[46,84,122],CAP=10;
+  const crings=document.getElementById('crings'),cfig=document.getElementById('cfig'),cload=document.getElementById('cload');
+  const cdraw=()=>{
+    const cap=CAP*(cs.in?1:.6)*(cs.mix?.75:1),load=+cload.value*(cs.war?1.4:1);
+    let left=load,h='';
+    for(let i=0;i<cs.n;i++){const r=RR[i],C=2*Math.PI*r,f=Math.max(0,Math.min(1,left/cap));left-=cap;
+      const col=load>cap*cs.n?'var(--do)':f>.75?'var(--xc)':'var(--st)';
+      h+=`<circle class="dit" cx="160" cy="160" r="${r}"/><circle class="fil" cx="160" cy="160" r="${r}" transform="rotate(-90 160 160)" style="stroke:${col};stroke-dasharray:${(C*f).toFixed(1)} ${C.toFixed(1)}"/>`}
+    crings.innerHTML=h;
+    const total=cap*cs.n,ratio=load/total;
+    document.getElementById('cwho').innerHTML=cs.in?`<circle class="who" cx="160" cy="${160-RR[0]+20}" r="6"/>`:`<circle class="who" cx="300" cy="300" r="6"/>`;
+    cfig.classList.toggle('broke',ratio>1);
+    const s=document.getElementById('cst');
+    s.textContent=ratio>1?'Broken':ratio>.75?'Straining':'Holding';
+    s.className='cst '+(ratio>1?'bad':ratio>.75?'warn':'ok');
+    document.getElementById('cnum').textContent=`Pressure ${load.toFixed(0)} against capacity ${total.toFixed(0)}`;
+    const why=[];if(ratio>1)why.push('The ditches overflowed. The bound thing is out, and it remembers who drew the lines.');
+    if(!cs.in)why.push('With the binder gone, every line holds less.');if(cs.war)why.push('Conflict nearby feeds the pressure.');if(cs.mix)why.push('Mixed forces eat the ground between lines.');if(cs.n===3)why.push('Three rings hold more, but the load gathers in the inner ones first.');
+    document.getElementById('cwhy').textContent=why.join(' ');
+  };
+  cload.addEventListener('input',cdraw);
+  document.getElementById('crn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cs.n=+b.dataset.n;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);cdraw()});
+  document.getElementById('ctg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cs[b.dataset.k]=!cs[b.dataset.k];b.setAttribute('aria-pressed',cs[b.dataset.k]);cdraw()});
+  cdraw();
+
+  /* knot prototype: thresholds are a prototype */
+  const ki=document.getElementById('kin2'),ko=document.getElementById('kout2'),km=document.getElementById('kmix');
+  const kdraw=()=>{
+    const a=+ki.value,b=+ko.value,m=+km.value,net=a-b;
+    const lvl=Math.max(.04,Math.min(1,.45+net*.08)),y=236-lvl*116;
+    const col=m>=6?'var(--do)':m>=4?'var(--xc)':'var(--st)';
+    const pool=document.getElementById('kpool');
+    pool.setAttribute('y',y);pool.setAttribute('height',260-y);
+    pool.style.fill=col;pool.style.fillOpacity=.55;
+    document.getElementById('kin').style.strokeWidth=2+a*1.6;document.getElementById('kout').style.strokeWidth=2+b*1.6;
+    let s,t;
+    if(a>=8&&b>=8){s='Inverted';t='So much passes through that the place flips and takes the pressure into itself.'}
+    else if(m>=6&&net>0){s='Knotted noose';t='The kindly things leave and the predatory ones flood in. Those who stay make it worse. Most knots go this way.'}
+    else if(net>=3){s='Primed';t='High inflow, too little venting. Something has to give.'}
+    else if(net<=-3){s='Hollow';t='More leaves than arrives. The place is being drained.'}
+    else{s='Balanced';t='Flow in and flow out roughly match. Hard-to-find gates and distractions keep it that way.'}
+    document.getElementById('kst').textContent=s;document.getElementById('kwhy').textContent=t;
+  };
+  [ki,ko,km].forEach(x=>x.addEventListener('input',kdraw));kdraw();
+}
+</script>
+
 </body>
 </html>
