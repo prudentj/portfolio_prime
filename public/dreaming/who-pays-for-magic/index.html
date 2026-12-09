@@ -26,8 +26,21 @@ p{margin:.5em 0;max-width:68ch}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--card)}
 .lede{color:var(--mute)}
+.hint{color:var(--mute);font-size:15.5px;max-width:66ch;margin-top:14px}
 .scroll{overflow-x:auto}
 .note{color:var(--mute);font-size:15.5px;margin-top:14px;max-width:72ch}
+.terms{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0;max-width:76ch;border-top:1px solid var(--line)}
+.terms li{display:grid;grid-template-columns:minmax(132px,auto) minmax(0,1fr);gap:4px 22px;padding:15px 0;border-bottom:1px solid var(--line)}
+.terms b{font-family:Cinzel,Georgia,serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--xc);line-height:1.5}
+.terms p{margin:0;max-width:none}.terms p+p{margin-top:.5em}
+@media(max-width:640px){.terms li{grid-template-columns:minmax(0,1fr);gap:6px}}
+.play{list-style:none;counter-reset:p;padding:0;margin:20px 0 0;display:grid;gap:14px;max-width:74ch}
+.play li{counter-increment:p;position:relative;padding-left:52px;min-height:36px}
+.play li::before{content:counter(p);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--xc);color:var(--xc);font:700 17px/34px "Source Sans 3",system-ui,sans-serif;text-align:center}
+.play li b{display:block}
+.wq{margin:18px 0 0;padding:2px 0 2px 20px;border-left:2px solid var(--xc);max-width:66ch;font-family:Cinzel,Georgia,serif;font-size:17px;line-height:1.5;color:var(--ink)}
+.wq p{margin:0 0 .5em;max-width:none}.wq p:last-child{margin-bottom:0}
+.wq cite{display:block;margin-top:10px;font:400 14px/1.4 "Source Sans 3",system-ui,sans-serif;font-style:normal;color:var(--mute)}
 svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--xc);outline-offset:2px}
@@ -221,7 +234,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--xc);outline-off
 .js .selfx:not(.in) .bic{transform:scale(0)}
 .js .cre:not(.in) .dv i{width:0!important}
 .dv i{transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.js .dg:not(.in) article,.js .mx:not(.in) .mxd,.js .panels:not(.in) .panel{opacity:0;transform:translateY(22px)}
+.js .dg:not(.in) article,.js .mx:not(.in) .mxd,.js .js .panels:not(.in) .panel{opacity:0;transform:translateY(22px)}
 .dg article,.mxd,.panel{transition:opacity .55s,transform .55s}
 .js .tx:not(.in) .cl .tt{transform:scale(0)}
 .tx .cl .tt{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
@@ -250,7 +263,7 @@ html{scroll-behavior:smooth}
 <div id="tip" role="tooltip"></div>
 <nav class="toc" id="toc" aria-label="Contents">
   <button class="tocb" id="tocb" aria-expanded="false" aria-controls="tocl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Contents</span></button>
-  <ol class="tocl" id="tocl" hidden><li><a href="#top" data-t="top">Start here</a></li><li><a href="#v2" data-t="v2">The whole thing, in one chart</a></li><li class="tsep">You, at the centre</li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li class="tsep">The other side</li><li><a href="#story" data-t="story">The map, with examples</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li class="tsep">The bill</li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li class="tsep">The books</li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#places" data-t="places">Places that keep books</a></li><li class="tsep">At your table</li><li><a href="#system" data-t="system">The system in one line</a></li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li><li class="tsep">The end</li><li><a href="#tab" data-t="tab">Settle up</a></li><li><a href="#sources" data-t="sources">Sources</a></li></ol>
+  <ol class="tocl" id="tocl" hidden><li><a href="#top" data-t="top">Start here</a></li><li><a href="#v2" data-t="v2">The whole thing, in one chart</a></li><li class="tsep">The spine</li><li><a href="#system" data-t="system">The system in one line</a></li><li class="tsep">You, at the centre</li><li><a href="#wake" data-t="wake">Awakening: the price of admission</a></li><li><a href="#spent" data-t="spent">What gets spent</a></li><li><a href="#bonds" data-t="bonds">The three extensions</a></li><li class="tsep">The other side</li><li><a href="#story" data-t="story">The map, with examples</a></li><li><a href="#beyond" data-t="beyond">The wheel beyond Wildbow</a></li><li><a href="#kept" data-t="kept">Where the power is kept</a></li><li><a href="#ladder" data-t="ladder">The coordination ladder</a></li><li><a href="#loop" data-t="loop">The steward's loop</a></li><li><a href="#fails" data-t="fails">How each region fails</a></li><li><a href="#contain" data-t="contain">Containment</a></li><li class="tsep">The bill</li><li><a href="#price" data-t="price">The price tag</a></li><li><a href="#when" data-t="when">When the bill comes</a></li><li><a href="#others" data-t="others">Who else pays</a></li><li class="tsep">What gets written down</li><li><a href="#karma" data-t="karma">The ledger</a></li><li><a href="#play" data-t="play">Playing the ledger</a></li><li><a href="#claim" data-t="claim">Claim</a></li><li><a href="#places" data-t="places">Places that keep score</a></li><li><a href="#realms" data-t="realms">How power bends a place</a></li><li><a href="#enforce" data-t="enforce">Who enforces the bill</a></li><li class="tsep">At your table</li><li><a href="#translate" data-t="translate">At the table</a></li><li><a href="#dnd" data-t="dnd">D&amp;D already does this</a></li><li><a href="#grid" data-t="grid">Reading Wildbow's grid</a></li><li class="tsep">The end</li><li><a href="#tab" data-t="tab">Settle up</a></li><li><a href="#sources" data-t="sources">Sources</a></li></ol>
 </nav>
 
 <header class="band hero top" id="top">
@@ -260,17 +273,7 @@ html{scroll-behavior:smooth}
     <p class="eyebrow">A field guide, kept by a practitioner who has read the fine print</p>
     <h1 id="h1">Who pays for magic?</h1>
     <p class="lede">Every spell has a bill. This guide asks one question of any magic system, in Pact, in Pale, at your table: <em>who settles it?</em> Scroll, and the answer draws itself.</p>
-    <div class="thr" id="words">
-      <div class="thr-g">
-        <h2 class="thh">New to Pact and Pale?</h2>
-        <p>The terms come from Wildbow's web serials Pact and Pale, and his tabletop game Pact Dice. You don't need to have read them. Hover or tap a word; look for the dotted underline further down.</p>
-        <div class="gls" id="gls"></div>
-      </div>
-      <div class="thr-s">
-        <div class="thr-c thr-b"><span class="thr-i" aria-hidden="true"><svg viewBox="0 0 46 68"><path d="M14 10 L32 10 L32 18 C40 22 42 30 42 40 C42 54 34 62 23 62 C12 62 4 54 4 40 C4 30 6 22 14 18 Z" fill="none" stroke="#cfc7de" stroke-width="2.4"/><rect x="11" y="5" width="24" height="6" rx="2" fill="#cfc7de"/><path d="M8 46 C14 42 30 50 38 44 L38 52 C34 60 12 60 8 52 Z" fill="#8fd6d2"/></svg></span><div><b>This bottle is bound to you now.</b><p>It sits in the bottom corner. Every choice you make in the toys below that would cost something in practice clouds the glass. Tap it to read the tab. You can wipe it, which is more than most practitioners get.</p></div></div>
-        <div class="thr-c"><span class="thr-i" aria-hidden="true">d20</span><div><b>Here for D&amp;D or Daggerheart?</b><p>Every idea has a table version. Look for the <i>At the table</i> lines, or go straight to <a href="#dnd">D&amp;D already does this</a>.</p></div></div>
-      </div>
-    </div>
+    <p class="hint">Anything with a dotted underline carries its own definition — hover it, or tap it on a phone. The bottle in the bottom corner clouds as the choices you make here get more expensive.</p>
   </div>
 </header>
 
@@ -281,6 +284,8 @@ html{scroll-behavior:smooth}
 #v2{background:var(--hbg);color:var(--hink);padding-bottom:0}
 #v2 .lede{color:#b9b1c9;max-width:64ch}
 .v2rule{height:0;border-top:1px solid #4a4060;margin:0 max(5vw,16px)}
+.q2{cursor:pointer;transition:fill-opacity .25s}
+.q2:hover,.q2:focus{fill-opacity:.34!important;outline:none}
 .v2tag{display:inline-block;font-size:13px;font-weight:700;color:#16121f;background:#ae90ff;border-radius:99px;padding:2px 10px;margin-bottom:10px}
 .v2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:clamp(16px,3vw,56px)}
 .v2s{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
@@ -399,20 +404,19 @@ html{scroll-behavior:smooth}
       </svg>
     </div>
     <div class="v2steps">
-      <div class="v2p" data-s="bill"><div class="card"><h3>Start with one working.</h3><p>One point: a spell, and what it costs. The chart answers three questions about that cost: who pays, how much, and when.</p></div></div>
-      <div class="v2p" data-s="core"><div class="card"><span class="k c">The centre</span><h3>If nobody else is named, you pay.</h3><p>A practitioner is three layers deep, and spending starts at the outside and works in. The further in a payment cuts, the less of it comes back.</p><a class="deep" href="#spent">Go deeper: what gets spent</a></div></div>
-      <div class="v2p" data-s="ext"><div class="card"><span class="k c">The centre, extended</span><h3>Three ways to make yourself bigger.</h3><p>An <b>implement</b> is a tool bound to you, a <b>familiar</b> a being bonded to you, a <b>demesne</b> a private place made from your inner self. Each gives power, and each is a new place the bill can land: lose your implement and up to a third of your Self goes with it.</p><a class="deep" href="#bonds">Go deeper: the three extensions</a></div></div>
-      <div class="v2p" data-s="axes"><div class="card"><span class="k c">The wheel</span><h3>Usually, someone is on the other side.</h3><p>Two questions. <b>Who?</b> At the top, a diffuse crowd of small spirits. At the bottom, one coordinated will: a patron, a court, a god. Councils sit between: many wills that must agree, which is where there is the most room to haggle. <b>How?</b> On the left you compel them. On the right you reach an accord.</p><a class="deep" href="#ladder">Go deeper: the coordination ladder</a></div></div>
-      <div class="v2p" data-s="quad"><div class="card"><span class="k c">The wheel</span><h3>Two answers, four regions.</h3><ul><li><b style="color:#3fc6c9">Extraction</b>: compel the crowd. Wizards, defilers.</li><li><b style="color:#62d08f">Stewardship</b>: accord with the crowd. Druids, paladins.</li><li><b style="color:#ae90ff">Exchange</b>: accord with a will. Warlocks, clerics.</li><li><b style="color:#ff6f86">Domination</b>: compel a will. Binders, blood mages.</li></ul><a class="deep" href="#story">Go deeper: the map, with examples</a></div></div>
-      <div class="v2p" data-s="fail"><div class="card"><span class="k c">The wheel</span><h3>Each region fails its own way.</h3><p>Read the line under each name: that is how its bill arrives. The centre has one too. Paying for yourself, you burn out.</p><a class="deep" href="#fails">Go deeper: how each region fails</a></div></div>
-      <div class="v2p" data-s="time"><div class="card"><span class="k c">The outer band</span><h3>When the bill comes.</h3><p>Each region has a timing it tends toward. A mine runs dry all at once. A vow costs a little more each year. A bargain is cheap now and ten times dearer later. A bound thing keeps its grudge until the circle breaks.</p><p style="color:#b9b1c9;font-size:14.5px">The pairing of region and timing is my reading. Any timing can turn up anywhere.</p><a class="deep" href="#when">Go deeper: when the bill comes</a></div></div>
-      <div class="v2p" data-s="who"><div class="card"><span class="k c">The spokes</span><h3>The bill travels.</h3><p>Along bonds, down family lines and onto strangers. The chart puts each payer on the side that matches how they got the bill:</p><ul><li><b style="color:#62d08f">Agreed</b>, on the accord side: a bonded partner, a sponsor.</li><li><b style="color:#ae90ff">Inherited</b>, at the bottom: an heir, a substitute who takes over a life.</li><li><b style="color:#ff6f86">Never agreed</b>, on the compel side: a proxy, bystanders, the community.</li></ul><a class="deep" href="#others">Go deeper: who else pays</a></div></div>
-      <div class="v2p" data-s="bind"><div class="card"><span class="k c" style="color:#ff6f86">Domination</span><h3>Revenge, held in a circle.</h3><p>A binding circle works like a ditch: it soaks up the pushing until it is full, then breaks. Consent makes binding cheap. Force makes it a debt with interest, and the bound thing is patient.</p><a class="deep" href="#contain">Go deeper: containment</a></div></div>
-      <div class="v2p" data-s="inev"><div class="card"><span class="k c">Below the wheel</span><h3>Some forces are laws, not wills.</h3><p>Death, fate and the Seal take no bargains and no orders. You can only serve them, and be paid for it, or evade them, and be hunted.</p><a class="deep" href="#karma">Go deeper: the ledger</a></div></div>
-      <div class="v2p" data-s="land"><div class="card"><span class="k c">Under everything</span><h3>Places keep books too.</h3><p>A <b>knot</b> becomes what flows through it: kind things in, kind place; predators in, a trap. A judge's seat is power stored in advance, and it serves whoever sits there.</p><a class="deep" href="#places">Go deeper: places that keep books</a></div></div>
+      <div class="v2p" data-s="bill"><div class="card"><h3>Start with one working.</h3><p>One point: a spell, and what it costs. The chart answers three questions about that cost: who pays, how much, and when.</p><details class="v2xp"><summary>What the three questions are</summary><p>Who pays, how much, and when — in that order. Everything further down this page is one of those three. The first is the one people skip, and skipping it does not make a working free: an unnamed payer is not nobody, it is <b>you</b>, by default.</p></details></div></div>
+      <div class="v2p" data-s="core"><div class="card"><span class="k c">The centre</span><h3>If nobody else is named, you pay.</h3><p>A practitioner is three layers deep, and spending starts at the outside and works in. The further in a payment cuts, the less of it comes back.</p><a class="deep" href="#spent">Go deeper: what gets spent</a><details class="v2xp"><summary>The three layers, outside in</summary><p><b>Spirit</b> is the abstract idea of you: self-image, how others see you, your dreams. It refills slowly, and comes back a little weaker. <b>Self</b> is you as you are right now, spread across seven points of the body; it refills, and it is the default payer. <b>Soul</b> is the blueprint underneath, and it never refills.</p><p>Drain all of the Self and the person dies. Spend the Soul and everything afterwards distorts you — a drawing of a drawing of a drawing.</p></details></div></div>
+      <div class="v2p" data-s="ext"><div class="card"><span class="k c">The centre, extended</span><h3>Three ways to make yourself bigger.</h3><p>An <b>implement</b> is a tool bound to you, a <b>familiar</b> a being bonded to you, a <b>demesne</b> a private place made from your inner self. Each gives power, and each is a new place the bill can land: lose your implement and up to a third of your Self goes with it.</p><a class="deep" href="#bonds">Go deeper: the three extensions</a><details class="v2xp"><summary>Each one is rooted somewhere, and each is paid for twice</summary><p>An implement roots at the crown: your approach to the world. A familiar at the throat: who you stand with. A demesne at the root: who you are.</p><p>And every one of them costs twice — once to take it, then quietly and forever to keep it. Consumables come out of Self. Attention given to ordinary life starves a bond. A claim has to be defended against every challenger who turns up.</p></details></div></div>
+      <div class="v2p" data-s="axes"><div class="card"><span class="k c">The wheel</span><h3>Usually, someone is on the other side.</h3><p>Two questions. <b>Who?</b> At the top, a diffuse crowd of small spirits. At the bottom, one coordinated will: a patron, a court, a god. Councils sit between: many wills that must agree, which is where there is the most room to haggle. <b>How?</b> Reality has a grain, like wood. On the left you cut <b>against the grain</b> and compel. On the right you work <b>with the grain</b> and reach an accord.</p><a class="deep" href="#ladder">Go deeper: the coordination ladder</a><details class="v2xp"><summary>Why the grain matters more than the direction</summary><p>Against the grain is not simply harder, it is <i>differently</i> priced. Compelling leaves something that would rather have kept its power, and that something remembers. Working with the grain costs you consistency instead: the universe will carry you, for exactly as long as you remain predictable.</p><p>Room to haggle peaks in the middle. A crowd cannot negotiate and a sovereign does not need to; a council of rival wills has to be talked round, which is the one place politics beats power.</p></details></div></div>
+      <div class="v2p" data-s="quad"><div class="card"><span class="k c">The wheel</span><h3>Two answers, four regions.</h3><ul><li><b style="color:#3fc6c9">Extraction</b>: compel the crowd. Wizards, defilers.</li><li><b style="color:#62d08f">Stewardship</b>: accord with the crowd. Druids, paladins.</li><li><b style="color:#ae90ff">Exchange</b>: accord with a will. Warlocks, clerics.</li><li><b style="color:#ff6f86">Domination</b>: compel a will. Binders, blood mages.</li></ul><a class="deep" href="#story">Go deeper: the map, with examples</a><details class="v2xp"><summary>All four regions, with the classes that live in them</summary><p>Read them as two questions answered, not four flavours. Source above, stance across, and your corner is just the pair. Reality has a grain: <b>against</b> it you compel, <b>with</b> it you reach an accord.</p><p><b style="color:#3fc6c9">Extraction</b> — against the grain, at a crowd. The <b>wizard</b> is the clean case: the Weave does not consent or object, it is forced with formula, components and study. Defilers and glintstone sorcerers mine the same way. Nobody complains until it runs out.</p><p><b style="color:#62d08f">Stewardship</b> — with the grain, at a crowd. The <b>druid</b> belongs to nature and keeps its taboos; the <b>paladin</b> eases reality’s work and is carried by it; the <b>ranger</b> sits here too. Power circulates rather than flowing one way, and the price is consistency.</p><p><b style="color:#ae90ff">Exchange</b> — with the grain, at a single will. The <b>warlock</b> is the explicit version: a named patron, terms, a debt travelling back. The <b>cleric</b> is the same shape with worship as the upkeep instead of a contract. It arrives cheap and it comes due.</p><p><b style="color:#ff6f86">Domination</b> — against the grain, at a single will. Blood mages spending a life that is not theirs, binders restraining Others and extracting service. <b>D&amp;D has no class for this</b>, which is itself the finding: it distributes domination as <i>spells</i> — Planar Binding, Dominate, animate dead — available to casters whose class identity is something else. The uncomfortable region is the one nobody is asked to put on their character sheet.</p><p><b style="color:#cfc7de">And the ones that do not fit.</b> The <b>sorcerer</b> is not on the wheel at all: innate power, a reservoir in the blood, spent from the self — that is the centre of the chart, not a region of it. Same for the <b>monk</b> and ki, and for D&amp;D’s own blood magic, which spends <i>your</i> hit points rather than someone else’s life. The <b>bard</b> is the genuinely odd one: the power is rhetorical, and the bill lands on an audience who agreed to nothing — the same blind spot as the bogeyman paid in being remembered. <a class="deep" href="#story">Go deeper: the map, with examples</a></p></details></div></div>
+      <div class="v2p" data-s="fail"><div class="card"><span class="k c">The wheel</span><h3>Each region fails its own way.</h3><p>Read the line under each name: that is how its bill arrives. The centre has one too. Paying for yourself, you burn out.</p><a class="deep" href="#fails">Go deeper: how each region fails</a><details class="v2xp"><summary>Four failures, including the one held in a circle</summary><p>The mine is empty and the city was built on it. The vow meets a case it never imagined. The creditor asks for something you love. And the bound thing has been patient.</p><p><b>Domination’s bill is held in a circle.</b> The lines work like ditches rather than walls: they soak up what pushes against them until they are full, and then the circle breaks. Overflow breaks it, not force. Consent makes binding cheap; force makes it a debt with interest. <a class="deep" href="#contain">Go deeper: containment</a></p></details></div></div>
+      <div class="v2p" data-s="time"><div class="card"><span class="k c">The outer band</span><h3>When the bill comes.</h3><p>Each region has a timing it tends toward. A mine runs dry all at once. A vow costs a little more each year. A bargain is cheap now and ten times dearer later. A bound thing keeps its grudge until the circle breaks.</p><p style="color:#b9b1c9;font-size:14.5px">The pairing of region and timing is my reading. Any timing can turn up anywhere.</p><a class="deep" href="#when">Go deeper: when the bill comes</a><details class="v2xp"><summary>Six shapes a debt can take</summary><p>All of it at the door. A little more each time. Cheap now and ten times dearer later. A term that must be lived out. A reserve whose last quarter costs more than its first three. And the shortcut that leaves the growth owing.</p><p>The pairing of region and timing is my reading, not a rule — any timing can turn up anywhere.</p></details></div></div>
+      <div class="v2p" data-s="who"><div class="card"><span class="k c">The spokes</span><h3>The bill travels.</h3><p>Along bonds, down family lines and onto strangers. The chart puts each payer on the side that matches how they got the bill:</p><ul><li><b style="color:#62d08f">Agreed</b>, on the accord side: a bonded partner, a sponsor.</li><li><b style="color:#ae90ff">Inherited</b>, at the bottom: an heir, a substitute who takes over a life.</li><li><b style="color:#ff6f86">Never agreed</b>, on the compel side: a proxy, bystanders, the community.</li></ul><a class="deep" href="#others">Go deeper: who else pays</a><details class="v2xp"><summary>How far a bill can travel</summary><p>Along bonds, down family lines, up chains of sponsorship, and onto people who never heard of the deal. A familiar’s defeat lands on its practitioner. An heir inherits live debts. A proxy stands in. Bystanders are simply nearby.</p><p>The rule of thumb, which is mine: <b>the further a bill travels from the person who chose it, the more backlash it stores.</b></p></details></div></div>
+      <div class="v2p" data-s="inev"><div class="card"><span class="k c">Below the wheel</span><h3>Some forces are laws, not wills.</h3><p>Death and fate take no bargains and no orders. You can only serve them, and be paid for it, or evade them, and be hunted. The Seal is the useful exception: the law does not negotiate, but it keeps angels, and an angel will haggle.</p><a class="deep" href="#karma">Go deeper: the ledger</a><details class="v2xp"><summary>Serve, or evade</summary><p>No bargains and no orders, so the only moves left are to serve and be paid, or to evade and be hunted. Psychopomps and Law practitioners serve.</p><p>Mind the gap between a law and its staff, though. The Seal does not negotiate; the angels bound to it will, and they pay in favours.</p></details></div></div>
+      <div class="v2p" data-s="land"><div class="card"><span class="k c">Under everything</span><h3>Places keep their own score.</h3><p>A <b>knot</b> becomes what flows through it: kind things in, kind place; predators in, a trap. A judge's seat is power stored in advance, and it serves whoever sits there.</p><a class="deep" href="#places">Go deeper: places that keep books</a><details class="v2xp"><summary>Places keep their own score</summary><p>A knot is somewhere things flow in and out, and the balance of the flow decides what it becomes. Kind things in, kind place. Predators in, a trap. The residents who stay make it more so.</p><p>Zed puts about three in four of the knots a practitioner meets on the road to the noose: the good bails out, the bad floods in, and the humans leave.</p></details></div></div>
       <div class="v2p" data-s="build"><div class="card v2ctl"><span class="k c">Your turn</span><h3>Build a practice.</h3>
         <div class="v2out" aria-live="polite"><span class="stamp" id="v2stamp" aria-hidden="true"></span><p class="big" id="v2big"></p><div class="rcpt" id="v2rc"></div><p id="v2fail" hidden></p><p class="warn" id="v2warn"></p><p class="tbl" id="v2tbl"></p></div>
-        <div class="pg"><b>Who is on the other side</b><div class="ops" id="v2src"><button data-v="dif">A crowd of spirits</button><button data-v="sov">A will</button><button data-v="none">Nobody</button><button data-v="inev">A law</button></div></div>
+        <div class="pg"><b>Who is on the other side</b><div class="ops" id="v2src"><button data-v="dif">A crowd of spirits</button><button data-v="sov">A will</button><button data-v="none">Nobody</button><button data-v="inev">A law</button><details class="v2xp"><summary>How to read your own bill</summary><p>Set the four dials and the chart will tell you which corner you are in, what currency the bill is written in, and how it is most likely to arrive.</p><p>If it reads back something you did not intend, that is the useful result — it means the practice you described costs something other than what you thought you were buying.</p></details></div></div>
         <div class="pg"><b>How you get it to pay</b><div class="ops" id="v2st"><button data-v="c">Compel</button><button data-v="a">Accord</button></div></div>
         <div class="pg"><b>Who actually pays</b><div class="ops" id="v2pay"></div></div>
         <div class="pg"><b>When</b><div class="ops" id="v2when"><button data-v="up">Up front</button><button data-v="keep">Upkeep</button><button data-v="def">Later</button><button data-v="lock">A fixed term</button><button data-v="cliff">Until empty</button></div></div>
@@ -426,9 +430,10 @@ html{scroll-behavior:smooth}
   const f=n=>n.toFixed(1);
   const sector=(r1,r2,a1,a2)=>{const[a,b]=pt(r2,a1),[c,d]=pt(r2,a2),[e,g]=pt(r1,a2),[h,i]=pt(r1,a1);return `M${f(a)} ${f(b)} A${r2} ${r2} 0 0 1 ${f(c)} ${f(d)} L${f(e)} ${f(g)} A${r1} ${r1} 0 0 0 ${f(h)} ${f(i)} Z`};
   const arc=(r,a1,a2,cw)=>{const[a,b]=pt(r,a1),[c,d]=pt(r,a2);return `M${f(a)} ${f(b)} A${r} ${r} 0 0 ${cw?1:0} ${f(c)} ${f(d)}`};
-  const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry · the cliff'},{k:'st',n:'Stewardship',f:'demands consistency',c:'#62d08f',a:[270,360],t:'upkeep that grows'},{k:'xc',n:'Exchange',f:'comes due',c:'#ae90ff',a:[0,90],t:'deferred · comes due later'},{k:'do',n:'Domination',f:'gets revenge',c:'#ff6f86',a:[90,180],t:'a grudge, held for later'}];
-  document.getElementById('v2Q').innerHTML=Q.map(q=>`<path class="q2" data-q="${q.k}" d="${sector(72,232,q.a[0],q.a[1])}" fill="${q.c}" fill-opacity=".16" stroke="#5e5378" stroke-width="1.2"/>`).join('')+
-    Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="nm" x="${f(x)}" y="${f(y)}" text-anchor="middle" fill="${q.c}">${q.n}</text>`}).join('');
+  const QD={ex:["Against the grain, at a crowd","Wizards force the Weave with formula and components. Defilers drain the land. Nobody objects, because nothing on the other side is coordinated enough to object — until it runs dry, all at once."],st:["With the grain, at a crowd","Druids keep nature’s taboos; paladins ease reality’s work and are carried by it. Power circulates rather than flowing one way. The bill is consistency, charged forever."],xc:["With the grain, at one will","Warlocks borrow from a named patron; clerics keep a bargain through worship. The power arrives now and the debt travels back the other way. Cheap today, dear later."],do:["Against the grain, at one will","Binders restrain Others and extract service; blood mages spend a life that is not theirs. You are dragging power out of something that would rather keep it, and it is patient."]};
+const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry · the cliff'},{k:'st',n:'Stewardship',f:'demands consistency',c:'#62d08f',a:[270,360],t:'upkeep that grows'},{k:'xc',n:'Exchange',f:'comes due',c:'#ae90ff',a:[0,90],t:'deferred · comes due later'},{k:'do',n:'Domination',f:'gets revenge',c:'#ff6f86',a:[90,180],t:'a grudge, held for later'}];
+  document.getElementById('v2Q').innerHTML=Q.map(q=>`<path class="q2" data-q="${q.k}" tabindex="0" role="button" aria-label="${q.n}: ${q.f}" data-tt="${q.n}" data-ts="${QD[q.k][0]}" data-td="${QD[q.k][1]}" d="${sector(72,232,q.a[0],q.a[1])}" fill="${q.c}" fill-opacity=".16" stroke="#5e5378" stroke-width="1.2"/>`).join('')+
+    Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="nm" x="${f(x)}" y="${f(y)}" text-anchor="middle" fill="${q.c}" style="pointer-events:none">${q.n}</text>`}).join('');
   document.getElementById('v2F').innerHTML=Q.map(q=>{const[x,y]=pt(150,(q.a[0]+q.a[1])/2);return `<text class="sb" x="${f(x)}" y="${f(y+22)}" text-anchor="middle" style="fill:${q.c}">${q.f}</text>`}).join('');
   const TM={ex:'cliff',st:'keep',xc:'def',do:'lock'};
   document.getElementById('v2T').innerHTML=Q.map((q,i)=>{const top=q.a[0]>=180;const id='v2tp'+i;
@@ -453,8 +458,8 @@ html{scroll-behavior:smooth}
     svg.querySelectorAll('.wn').forEach(p=>p.style.opacity=!w||w===p.dataset.w?1:.18);
   };
   const base=['v2Q','v2A','v2C'];
-  const S={bill:{g:['v2Y'],c:'bill'},core:{g:['v2C','v2CL'],c:'core'},ext:{g:['v2C','v2E'],c:'ext'},axes:{g:['v2A','v2C'],c:'wheel'},quad:{g:base,c:'wheel'},fail:{g:[...base,'v2F'],c:'wheel'},
-    time:{g:[...base,'v2F','v2T'],c:'time'},who:{g:[...base,'v2T','v2W'],c:'who'},bind:{g:[...base,'v2B'],c:'bind',q:'do'},inev:{g:[...base,'v2T','v2W','v2I','v2Z'],c:'full'},land:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full'},build:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full',b:1}};
+  const S={bill:{g:['v2Y'],c:'bill'},core:{g:['v2C','v2CL'],c:'core'},ext:{g:['v2C','v2E'],c:'ext'},axes:{g:['v2A','v2C'],c:'wheel'},quad:{g:base,c:'wheel'},fail:{g:[...base,'v2F','v2B'],c:'wheel'},
+    time:{g:[...base,'v2F','v2T'],c:'time'},who:{g:[...base,'v2T','v2W'],c:'who'},inev:{g:[...base,'v2T','v2W','v2I','v2Z'],c:'full'},land:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full'},build:{g:[...base,'v2T','v2W','v2I','v2L','v2Z'],c:'full',b:1}};
   const steps=[...document.querySelectorAll('.v2p')];
   let cur='';
   const go=k=>{if(k===cur)return;cur=k;const s=S[k];show(s.g);cam(s.c);if(s.b)build();else hl(s.q||null,null,null);steps.forEach(el=>el.classList.toggle('on',el.dataset.s===k))};
@@ -543,17 +548,228 @@ details.fn[open]>section{animation:fnin .45s ease-out}
 @media(max-width:620px){details.fn>summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:10px}.fng{display:none}.fnt{font-size:18px}}
 @media(prefers-reduced-motion:reduce){details.fn[open]>section{animation:none}}
 </style>
+<section class="band" id="grain">
+  <div class="wrap">
+    <h2>The grain of reality</h2>
+    <p class="lede">The wheel’s left and right are not simply harder and easier. Reality has a direction, like wood, and the cost of a working depends on which way you cut. Three ways to meet it.</p>
+    <div class="panels">
+      <div class="panel" style="--c:#ff6f86">
+        <svg viewBox="0 0 300 200" data-k="against" role="img" aria-label="Straight parallel lines of grain with an arrow driven diagonally across them, and friction marks where it crosses."></svg>
+        <p class="tag">Compel</p>
+        <h3>Against the grain</h3>
+        <p class="cost">Force the crowd, or force a will. It works, and it leaves marks where it crossed: something that would rather have kept its power, and now remembers you. Extraction runs out. Domination gets revenge.</p>
+      </div>
+      <div class="panel" style="--c:#62d08f">
+        <svg viewBox="0 0 300 200" data-k="with" role="img" aria-label="Lines of grain converging smoothly toward a single arrow running along them."></svg>
+        <p class="tag">Accord</p>
+        <h3>With the grain</h3>
+        <p class="cost">Ask, and work the way the world is already going. Cheap to move, and the price is paid in consistency instead — you are carried for exactly as long as you stay predictable.</p>
+      </div>
+      <div class="panel" style="--c:#ae90ff">
+        <svg viewBox="0 0 300 200" data-k="own" role="img" aria-label="A circle drawn over the grain, inside which the lines are redrawn in a brighter colour."></svg>
+        <p class="tag">Your own circle</p>
+        <h3>Redraw the grain</h3>
+        <p class="cost">A diagram, a demesne, a binding: inside the boundary the grain is whatever you drew. That is why home ground is cheap and why a refuge can turn into a jail — the place keeps the rules you gave it, including after you stop wanting them.</p>
+      </div>
+    </div>
+    <p class="note">The grain is the horizontal axis of the chart above, said in one word. The third panel is my reading: the page treats diagrams, demesnes and circles as separate machinery, and they all do the same thing — set a local grain and make you responsible for it.</p>
+  </div>
+</section>
 <section class="fnd" id="notes">
   <div class="wrap">
     <svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><use href="#sig"/></svg>
     <span class="fnk">Field notes</span>
     <h2>Go deeper</h2>
-    <p class="lede">The chart, taken apart, in the order the chart builds: seventeen notes, each with its own diagram or toy. Open whichever you are curious about.</p>
+    <p class="lede">The spine first, then the chart taken apart in the order it builds: twenty-three notes, each with its own diagram, table or toy. Open whichever you are curious about.</p>
     <button class="fnall" id="fnall" aria-pressed="false">Open them all</button>
   </div>
 </section>
+<p class="fgl">The spine</p>
+<details class="fn" id="fn-system"><summary><span class="fnn">01</span><span class="fnx"><span class="fnt">The system in one line</span><span class="fnh">The whole framework as one chain of four choices. Follow an example across.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band" id="system">
+  <div class="wrap">
+    <h2>The system in one line</h2>
+    <p class="lede">Before the detail, the shape of the whole thing. A practice is four choices, and the choices decide how it fails. Pick an example and follow it across, then go looking for the parts you want.</p>
+    <div class="sysx" id="sysx"></div>
+    <div class="sys" id="sys">
+      <div class="sy"><span class="n">Choice 1</span><h3>Source</h3><p class="qq">Who is on the other side?</p><div class="cs" data-k="1"></div><p class="at">The wheel's vertical axis, and the coordination ladder</p></div>
+      <div class="sy"><span class="n">Choice 2</span><h3>Stance</h3><p class="qq">How do you get it to pay?</p><div class="cs" data-k="2"></div><p class="at">The wheel's horizontal axis, and the steward's loop</p></div>
+      <div class="sy"><span class="n">Choice 3</span><h3>Currency</h3><p class="qq">What is the bill written in?</p><div class="cs" data-k="3"></div><p class="at">The ledgers, and what gets spent</p></div>
+      <div class="sy"><span class="n">Choice 4</span><h3>Form</h3><p class="qq">What is the working made of?</p><div class="cs" data-k="4"></div><p class="fm" id="sysfm" style="margin-top:8px"></p><p class="at">Reading Wildbow's grid</p></div>
+      <div class="sy last"><span class="n">Result</span><h3>Consequence</h3><p class="qq">How does it fail?</p><div class="cs" data-k="5"></div><p class="at">How each region fails</p></div>
+    </div>
+    <p class="sysout" id="sysout" aria-live="polite"></p>
+  </div>
+</section>
+</details>
 <p class="fgl">You, at the centre</p>
-<details class="fn" id="fn-spent"><summary><span class="fnn">01</span><span class="fnx"><span class="fnt">What gets spent</span><span class="fnh">Spirit, Self, Soul: how deep a payment cuts.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-wake"><summary><span class="fnn">02</span><span class="fnx"><span class="fnt">Awakening: the price of admission</span><span class="fnh">The barter at the door, and what the Sight costs once you have it.</span></span><span class="fng fng-terms">terms</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band alt" id="wake">
+  <div class="wrap">
+    <h2>Awakening: the price of admission</h2>
+    <p class="lede">Before any of the four regions apply to you, there is a door, and the door charges. Awakening is the one transaction on this page that every practitioner makes and nobody negotiates. So do it first, and read the small print afterwards — which is the order everybody does it in.</p>
+<style>
+.v2xp{margin-top:12px;border-top:1px solid #4a4060;padding-top:10px}
+.v2xp summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:flex-start;font:600 14.5px/1.4 "Source Sans 3",system-ui,sans-serif;color:#ae90ff}
+.v2xp summary::-webkit-details-marker{display:none}
+.v2xp summary::before{content:"+";flex:0 0 18px;width:18px;height:18px;border:1px solid #ae90ff;border-radius:50%;font:700 13px/16px "Source Sans 3",system-ui,sans-serif;text-align:center;margin-top:1px}
+.v2xp[open] summary::before{content:"\2013"}
+.v2xp summary:hover{color:#d9ccff}
+.v2xp summary:focus-visible{outline:2px solid #ae90ff;outline-offset:3px;border-radius:4px}
+.v2xp p{font-size:14.5px;color:#cfc7de;margin:.6em 0 0}
+.v2xp p:first-of-type{margin-top:.7em}
+.v2xp .deep{margin-top:6px}
+.terr{display:block;width:100%;min-width:760px;height:auto}
+.rtab .bu{color:var(--st)}
+.rtab .bd{color:var(--do)}
+.rtab .cv{color:var(--xc)}
+.rtab td b{letter-spacing:.01em}
+.terr .tsky{fill:none}
+.terr .tgnd{fill:var(--card)}
+.terr .tline{fill:none;stroke:var(--ink);stroke-width:2.4}
+.terr .tfill{fill:var(--xc);opacity:.4}
+.terr .tmass{fill:var(--ink)}
+.terr .tarr{stroke:var(--do);stroke-width:2.4;stroke-linecap:round}
+.terr .tarr2{fill:none;stroke:var(--xc);stroke-width:2;stroke-dasharray:4 4}
+.terr .tseat path{fill:none;stroke:var(--st);stroke-width:2.6;stroke-linejoin:round}
+.terr .tt1{font-family:Cinzel,Georgia,serif;font-size:14px;font-weight:700;letter-spacing:.06em;fill:var(--ink)}
+.terr .tt2{font-size:12.5px;fill:var(--mute);font-style:italic}
+.tway{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(18px,3vw,40px);margin-top:26px}
+.tway h3{color:var(--ink)}
+body.sight .terr .tfill{opacity:.65}
+.vess{display:block;width:100%;min-width:700px;height:auto}
+.vess .vbox{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.vess .vst{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.vess .vfill{fill:var(--ex);opacity:.6}
+.vess .vpup{fill:var(--ink)}
+.vess .vfl{fill:var(--ink)}
+.vess .vdash{fill:none;stroke:var(--xc);stroke-width:2;stroke-dasharray:4 5}
+.vess .vln{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.vess .vseal{fill:var(--do)}
+.vess .veye .vst{stroke:var(--xc)}
+.vess .vt{font-family:Cinzel,Georgia,serif;font-size:15px;font-weight:700;letter-spacing:.06em;fill:var(--ink)}
+.vess .vs{font-size:13px;fill:var(--mute);font-style:italic}
+body.sight .vess .veye .vpup{fill:#ae90ff}
+#wake .wk{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(250px,.88fr);gap:clamp(16px,3vw,52px);margin-top:28px}
+#wake .wks{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+#wake .wks svg{display:block;width:100%;max-height:88vh;height:auto}
+#wake .wkp{min-height:64vh;display:flex;align-items:center}
+#wake .wkp:first-child{min-height:38vh}
+#wake .wkp[data-w="name"]{min-height:84vh}
+#wake .wkp[data-w="back"]{min-height:124vh}
+#wake .wkp .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .3s,box-shadow .3s}
+#wake .wkp.on .card{border-color:var(--xc);box-shadow:0 0 0 1px var(--xc),0 10px 30px rgba(0,0,0,.3)}
+#wake .wkp .card h3{margin-bottom:6px}
+#wake .wkp .card p{font-size:16px}
+#wake .wkp .card .say{font-family:Cinzel,Georgia,serif;color:var(--xc);font-size:15px;margin-top:10px}
+/* ritual diagram, seen from above. centre 320,338 */
+#wkv .wkr{fill:none;stroke:#cfc7de;stroke-width:1.6;stroke-dasharray:3 6;opacity:.7}
+#wkv .wksl{fill:none;stroke:#cfc7de;stroke-width:1.1;stroke-dasharray:2.5 4;opacity:.5}
+#wkv .wkbowl{fill:#241d30;stroke:#d9b26a;stroke-width:1.5}
+#wkv .wkfill{fill:var(--st);opacity:.8;transition:opacity .6s}
+#wkv .wksm{stroke:#cfc7de;stroke-width:1.2;opacity:0;transition:opacity .7s}
+#wkv .wkgl{fill:#efeaf7;stroke:#efeaf7}
+#wkv .wkc rect{fill:#4a4060}
+#wkv .wkfl{fill:#ffd79a;opacity:0;transition:opacity .5s;transition-delay:calc(var(--i)*.06s)}
+#wkv .wkfw{stroke:var(--xc);stroke-width:1.4;stroke-dasharray:5 6;opacity:.8}
+#wkv .wkft{font-size:13px;fill:var(--xc);letter-spacing:.05em}
+#wkv .wkrl text{font-size:13px;fill:#b9b1c9;font-style:italic;letter-spacing:.05em}
+#wkv .wkrl{transition:opacity .6s}
+#wkv .wkn1,#wkv .wkn2{font-family:Cinzel,Georgia,serif;font-size:16px;font-weight:700}
+#wkv .wkn1{fill:#efeaf7}
+#wkv .wkn2{fill:#ff6f86;font-size:14px;font-style:italic}
+#wkv .wkn{opacity:0;transition:opacity .5s}
+#wkv .wkme circle,#wkv .wkme rect{fill:#efeaf7}
+#wkv .wkml{font-family:Cinzel,Georgia,serif;font-size:12px;font-weight:700;fill:#cfc7de;letter-spacing:.07em}
+#wkv .wkmt{fill:#3fc6c9;font-family:"Source Sans 3",system-ui,sans-serif;font-weight:400;font-size:11.5px;font-style:italic;letter-spacing:0}
+#wkv .wkbook rect{fill:none;stroke:#efeaf7;stroke-width:1.4}
+#wkv .wkbook path{fill:none;stroke:#efeaf7;stroke-width:1}
+#wkv .wkmir{stroke:#3fc6c9;stroke-width:2.4;opacity:.7;transition:opacity .6s}
+#wkv .wkempty{fill:none;stroke:var(--xc);stroke-width:2;stroke-dasharray:4 5;opacity:0;transition:opacity .4s}
+#wkv .wkrot{transform-box:view-box;transform-origin:320px 338px;transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+#wkv .wkrays{opacity:0;transition:opacity .5s}
+#wkv .wkray{opacity:0;transition:opacity .5s;transition-delay:calc(var(--i)*.13s)}
+#wkv .wkrays line{stroke:var(--xc);stroke-width:1.4;stroke-dasharray:2 4}
+#wkv .wkrays text{font-size:14px;fill:#cfc7de;font-style:italic}
+#wkv .wkline{stroke:#fff;stroke-width:3;opacity:0;transform:translateY(130px);transition:opacity .5s,transform 1.4s cubic-bezier(.3,0,.2,1)}
+#wkv .wkweb{opacity:0;transition:opacity .8s}
+#wkv .wkw{opacity:0;transition:opacity .6s;transition-delay:calc(var(--i)*.09s)}
+#wkv .wkweb line{stroke:#8a7fa6;stroke-width:1.3}
+#wkv .wkweb circle{fill:none;stroke:#ae90ff;stroke-width:1.6}
+#wkv .wkbak{opacity:0;transition:opacity .8s}
+#wkv .wkbr{fill:none;stroke:#cfc7de;stroke-width:1.6;stroke-dasharray:3 6;opacity:.8}
+#wkv .wkbak .wkf{opacity:0;transition:opacity .7s;transition-delay:calc(var(--i)*.07s)}
+#wkv .wkcap{font-family:Cinzel,Georgia,serif;font-size:17px;font-weight:700;fill:var(--xc);opacity:0;transition:opacity .7s;transition-delay:.45s}
+/* staged states: with JS off the markup keeps class w-set and the base rules above render the laid-out circle */
+.js #wkv .wkcs,.js #wkv .wkme,.js #wkv .wkfront,.js #wkv .wkkeys{opacity:0}
+.js #wkv .wkcs,.js #wkv .wkme,.js #wkv .wkfront,.js #wkv .wkkeys,.js #wkv .wkrings,.js #wkv .wkin,.js #wkv .wkfs,.js #wkv .wkts,.js #wkv .wkrl{transition:opacity .7s}
+.js #wkv.w-set .wkrl{opacity:1}
+.js #wkv.w-tok .wkempty{opacity:1}
+.js #wkv:not(.w-set) .wkkeys{opacity:1}
+.js #wkv.w-tok .wkrl{opacity:.45}
+.js #wkv:not(.w-set):not(.w-tok) .wkrl{opacity:0}
+.js #wkv:not(.w-set):not(.w-tok) .wkcs,.js #wkv:not(.w-set):not(.w-tok) .wkme,.js #wkv:not(.w-set):not(.w-tok) .wkfront{opacity:1}
+.js #wkv.w-light .wkcs,.js #wkv.w-light .wkme,.js #wkv.w-light .wkfront{opacity:1}
+.js #wkv:not(.w-set):not(.w-tok) .wkfl{opacity:1}
+.js #wkv:not(.w-set):not(.w-tok) .wksm{opacity:.55}
+.js #wkv.w-read .wkrot{transform:rotate(-51.429deg)}
+.js #wkv.w-name .wkrot{transform:rotate(-257.143deg)}
+.js #wkv.w-dec .wkrot{transform:rotate(-308.571deg)}
+.js #wkv.w-pledge .wkrot,.js #wkv.w-web .wkrot,.js #wkv.w-back .wkrot{transform:rotate(-360deg)}
+.js #wkv.w-read .wkfs{opacity:.3}
+.js #wkv.w-name .wkfs,.js #wkv.w-dec .wkfs{opacity:.18}
+.js #wkv.w-name .wkin,.js #wkv.w-dec .wkin{opacity:.4}
+.js #wkv.w-name .wkn{opacity:1;transition-delay:calc(.9s + var(--i)*.12s)}
+.js #wkv.w-dec .wkrays,.js #wkv.w-dec .wkray{opacity:1}
+.js #wkv.w-pledge .wkrings,.js #wkv.w-pledge .wkin,.js #wkv.w-pledge .wkts,.js #wkv.w-pledge .wkcs{opacity:.1}
+.js #wkv.w-pledge .wkmir{opacity:.1}
+.js #wkv.w-pledge .wkfront{opacity:.25}
+.js #wkv.w-pledge .wkline,.js #wkv.w-web .wkline{opacity:1;transform:translateY(0)}
+.js #wkv.w-web .wkrings,.js #wkv.w-web .wkin,.js #wkv.w-web .wkfs,.js #wkv.w-web .wkts,.js #wkv.w-web .wkcs,.js #wkv.w-web .wkme,.js #wkv.w-web .wkfront{opacity:0}
+.js #wkv.w-web .wkweb,.js #wkv.w-web .wkw,.js #wkv.w-back .wkw{opacity:1}
+.js #wkv.w-back .wkweb{opacity:.22}
+.js #wkv.w-back .wkrings,.js #wkv.w-back .wkin,.js #wkv.w-back .wkfs,.js #wkv.w-back .wkts,.js #wkv.w-back .wkfront,.js #wkv.w-back .wkline{opacity:0}
+.js #wkv.w-back .wkcs{opacity:.35}
+.js #wkv.w-back .wkbak,.js #wkv.w-back .wkbak .wkf,.js #wkv.w-back .wkcap{opacity:1}
+body.sight #wkv .wkweb circle{stroke:#d9ccff;filter:drop-shadow(0 0 6px rgba(174,144,255,.9))}
+@media(max-width:860px){#wake .wk{grid-template-columns:minmax(0,1fr);gap:0}#wake .wks{height:auto;position:sticky;top:0;z-index:3;background:var(--card);padding:8px 0}#wake .wkp{min-height:58vh;align-items:flex-start}#wake .wkp[data-w="name"]{min-height:72vh}#wake .wkp[data-w="back"]{min-height:106vh}
+#wkv .wkn1{font-size:23px}#wkv .wkn2{font-size:20px}#wkv .wkrays text{font-size:20px}#wkv .wkrl text{font-size:19px}#wkv .wkft{font-size:19px}#wkv .wkml{font-size:18px}#wkv .wkmt{font-size:17px}#wkv .wkcap{font-size:24px}}
+@media (prefers-reduced-motion:reduce){#wkv .wkrot,#wkv .wkline{transition:none}#wkv .wkn,#wkv .wkray,#wkv .wkw,#wkv .wkbak .wkf,#wkv .wkfl,#wkv .wkcap{transition-delay:0s}}
+</style>
+    <h3 style="margin-top:34px">Scroll to awaken</h3>
+    <p class="note" style="margin-top:6px">The ritual as the text actually stages it, step by step. Nine beats, from chalk on the floorboards to the empty bowls.</p>
+    <div class="wk">
+      <div class="wks"><svg id="wkv" class="w-set" viewBox="0 0 640 700" role="img" aria-label="Ritual diagram seen from above. Three segmented chalk rings carry little chalk circles: five bowls of basics on the inner ring, seven tokens on the middle ring, six bowls of food on the outer ring. Twelve candles stand outside the chalk, and a marked wedge at the bottom is the position in front of the reader, where each offering arrives. Two figures sit back to back at the centre with a mirror between them and the book on the floor. As you scroll, a chosen token fills the one empty circle, the candles light, the whole diagram turns one step per line of the reading, each token is named twice, rays of declaration spread outward, the rings unwind into a single white line that passes beneath the figures, more lines arrive from every direction with circles hanging off them, and at the end the chalk has become straight lines crossing the floor with the bowls scattered far apart and empty."><g class="wkcs"><g class="wkc" style="--i:0" transform="translate(244.4,620.1)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:1" transform="translate(113.5,544.5)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:2" transform="translate(37.9,413.6)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:3" transform="translate(37.9,262.4)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:4" transform="translate(113.5,131.5)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:5" transform="translate(244.4,55.9)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:6" transform="translate(395.6,55.9)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:7" transform="translate(526.5,131.5)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:8" transform="translate(602.1,262.4)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:9" transform="translate(602.1,413.6)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:10" transform="translate(526.5,544.5)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g><g class="wkc" style="--i:11" transform="translate(395.6,620.1)"><rect x="-2.6" y="-1" width="5.2" height="13" rx="1.4"/><path class="wkfl" d="M0 -8 C3 -4.6 2.6 -1 0 -1 C-2.6 -1 -3 -4.6 0 -8 Z"/></g></g><g class="wkfront"><line class="wkfw" x1="285.8" y1="432" x2="227.7" y2="591.7"/><line class="wkfw" x1="354.2" y1="432" x2="412.3" y2="591.7"/><path class="wkfw" fill="none" d="M227,593.6 A272 272 0 0 0 413,593.6"/><text class="wkft" x="320" y="616" text-anchor="middle">in front of you</text></g><g class="wkrl"><text x="320" y="106" text-anchor="middle">food &#183; six bowls</text><text x="320" y="198" text-anchor="middle">tokens &#183; seven</text><text x="320" y="262" text-anchor="middle">basics &#183; five</text></g><g class="wkrot"><g class="wkrings"><g class="wkg1"><path class="wkr" d="M304,431.6 A95 95 0 0 1 246.9,398.7"/><path class="wkr" d="M230.9,371 A95 95 0 0 1 230.9,305"/><path class="wkr" d="M246.9,277.3 A95 95 0 0 1 393.1,277.3"/><path class="wkr" d="M409.1,305 A95 95 0 0 1 409.1,371"/><path class="wkr" d="M393.1,398.7 A95 95 0 0 1 336,431.6"/></g><g class="wkg2"><path class="wkr" d="M297.4,511.5 A175 175 0 0 1 198.4,463.9"/><path class="wkr" d="M170.2,428.5 A175 175 0 0 1 145.8,321.5"/><path class="wkr" d="M155.9,277.3 A175 175 0 0 1 224.3,191.5"/><path class="wkr" d="M265.1,171.8 A175 175 0 0 1 374.9,171.8"/><path class="wkr" d="M415.7,191.5 A175 175 0 0 1 484.1,277.3"/><path class="wkr" d="M494.2,321.5 A175 175 0 0 1 469.8,428.5"/><path class="wkr" d="M441.6,463.9 A175 175 0 0 1 342.6,511.5"/></g><g class="wkg3"><path class="wkr" d="M174.5,547.4 A255 255 0 0 1 65.9,359.3"/><path class="wkr" d="M65.9,316.7 A255 255 0 0 1 174.5,128.6"/><path class="wkr" d="M211.4,107.3 A255 255 0 0 1 428.6,107.3"/><path class="wkr" d="M465.5,128.6 A255 255 0 0 1 574.1,316.7"/><path class="wkr" d="M574.1,359.3 A255 255 0 0 1 465.5,547.4"/><path class="wkr" d="M428.6,568.7 A255 255 0 0 1 211.4,568.7"/></g><g class="wksls"><circle class="wksl" cx="320" cy="433" r="14"/><circle class="wksl" cx="237.7" cy="385.5" r="14"/><circle class="wksl" cx="237.7" cy="290.5" r="14"/><circle class="wksl" cx="402.3" cy="290.5" r="14"/><circle class="wksl" cx="402.3" cy="385.5" r="14"/><circle class="wksl" cx="320" cy="513" r="19"/><circle class="wksl" cx="183.2" cy="447.1" r="19"/><circle class="wksl" cx="149.4" cy="299.1" r="19"/><circle class="wksl" cx="244.1" cy="180.3" r="19"/><circle class="wksl" cx="395.9" cy="180.3" r="19"/><circle class="wksl" cx="490.6" cy="299.1" r="19"/><circle class="wksl" cx="456.8" cy="447.1" r="19"/><circle class="wksl" cx="192.5" cy="558.8" r="16"/><circle class="wksl" cx="65" cy="338" r="16"/><circle class="wksl" cx="192.5" cy="117.2" r="16"/><circle class="wksl" cx="447.5" cy="117.2" r="16"/><circle class="wksl" cx="575" cy="338" r="16"/><circle class="wksl" cx="447.5" cy="558.8" r="16"/></g></g><g class="wkin"><g class="wkf wkinc" style="--i:0" transform="translate(320,433)"><path class="wkbowl" d="M-10 -3.4 A10 8.4 0 0 0 10 -3.4 Z"/><path class="wkfill" d="M-8.4 -2.4 A8.4 6.4 0 0 0 8.4 -2.4 Z"/><path class="wksm" d="M0 -9 C-5 -17 5 -23 0 -32 C-4 -39 2 -43 1 -48" fill="none"/></g><g class="wkf" style="--i:1" transform="translate(237.7,385.5)"><path class="wkbowl" d="M-10 -3.4 A10 8.4 0 0 0 10 -3.4 Z"/><path class="wkfill" d="M-8.4 -2.4 A8.4 6.4 0 0 0 8.4 -2.4 Z"/></g><g class="wkf" style="--i:2" transform="translate(237.7,290.5)"><path class="wkbowl" d="M-10 -3.4 A10 8.4 0 0 0 10 -3.4 Z"/><path class="wkfill" d="M-8.4 -2.4 A8.4 6.4 0 0 0 8.4 -2.4 Z"/></g><g class="wkf" style="--i:3" transform="translate(402.3,290.5)"><path class="wkbowl" d="M-10 -3.4 A10 8.4 0 0 0 10 -3.4 Z"/><path class="wkfill" d="M-8.4 -2.4 A8.4 6.4 0 0 0 8.4 -2.4 Z"/></g><g class="wkf" style="--i:4" transform="translate(402.3,385.5)"><path class="wkbowl" d="M-10 -3.4 A10 8.4 0 0 0 10 -3.4 Z"/><path class="wkfill" d="M-8.4 -2.4 A8.4 6.4 0 0 0 8.4 -2.4 Z"/></g></g><g class="wkfs"><g class="wkf" style="--i:0" transform="translate(192.5,558.8)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g><g class="wkf" style="--i:1" transform="translate(65,338)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g><g class="wkf" style="--i:2" transform="translate(192.5,117.2)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g><g class="wkf" style="--i:3" transform="translate(447.5,117.2)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g><g class="wkf" style="--i:4" transform="translate(575,338)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g><g class="wkf" style="--i:5" transform="translate(447.5,558.8)"><path class="wkbowl" d="M-12 -4 A12 10 0 0 0 12 -4 Z"/><path class="wkfill" d="M-10.2 -2.8 A10.2 7.6 0 0 0 10.2 -2.8 Z"/></g></g><g class="wkts"><g class="wkt" style="--i:0" transform="translate(320,513)"><g class="wkgl"><path d="M0 -13 L3.2 -3 L0 11 L-3.2 -3 Z"/><path d="M-6 -3 L6 -3" stroke-width="2.2"/></g></g><g class="wkt" style="--i:1" transform="translate(183.2,447.1)"><g class="wkgl"><path d="M-7 -11 L7 -11 L-7 11 L7 11 Z"/><path d="M-8 -12 L8 -12 M-8 12 L8 12" stroke-width="2.2"/></g></g><g class="wkt" style="--i:2" transform="translate(149.4,299.1)"><g class="wkgl"><circle r="9" fill="none" stroke-width="2"/><path d="M-9 0 L9 0 M0 -9 L0 9 M-6.4 -6.4 L6.4 6.4 M6.4 -6.4 L-6.4 6.4" stroke-width="1.1"/></g></g><g class="wkt" style="--i:3" transform="translate(244.1,180.3)"><g class="wkgl"><path d="M0 -10 C6 -10 9 -6 9 -1 C9 3 7 5 7 8 L-7 8 C-7 5 -9 3 -9 -1 C-9 -6 -6 -10 0 -10 Z"/><circle cx="-3.4" cy="-1" r="2.1" style="fill:#16121f"/><circle cx="3.4" cy="-1" r="2.1" style="fill:#16121f"/></g></g><g class="wkt" style="--i:4" transform="translate(395.9,180.3)"><g class="wkgl"><circle r="9"/><circle r="5" fill="none" stroke-width="1.2" style="stroke:#16121f"/></g></g><g class="wkt" style="--i:5" transform="translate(490.6,299.1)"><g class="wkgl"><path d="M0 10 C-3 4 -3 0 0 -2" fill="none" stroke-width="1.6"/><circle cy="-5" r="6"/><path d="M-6 -5 A6 6 0 0 1 6 -5" fill="none" stroke-width="1.2" style="stroke:#16121f"/></g></g><circle class="wkempty" cx="456.8" cy="447.1" r="19"/><g class="wkt wkkeys" style="--i:6" transform="translate(456.8,447.1)"><g class="wkgl"><circle cy="-6" r="5" fill="none" stroke-width="2.4"/><path d="M0 -1 L0 11 M0 5 L4.6 5 M0 8.4 L3.4 8.4" stroke-width="2.4" fill="none"/></g></g></g></g><g class="wkns"><g class="wkn" style="--i:0"><text class="wkn1" x="109.4" y="286.9" text-anchor="end">War</text></g><g class="wkn" style="--i:1"><text class="wkn1" x="226.3" y="140.4" text-anchor="end">Time</text></g><g class="wkn" style="--i:2"><text class="wkn1" x="413.7" y="140.4" text-anchor="start">Dream</text><text class="wkn2" x="413.7" y="160.4" text-anchor="start">Fate</text></g><g class="wkn" style="--i:3"><text class="wkn1" x="530.6" y="286.9" text-anchor="start">Doom</text><text class="wkn2" x="530.6" y="306.9" text-anchor="start">Death</text></g><g class="wkn" style="--i:4"><text class="wkn1" x="488.9" y="469.7" text-anchor="start">Fortune</text><text class="wkn2" x="488.9" y="489.7" text-anchor="start">Ruin</text></g><g class="wkn" style="--i:5"><text class="wkn1" x="320" y="551" text-anchor="middle">Family</text><text class="wkn2" x="320" y="571" text-anchor="middle">Myself</text></g></g><line class="wkline" x1="14" y1="338" x2="626" y2="338"/><g class="wkme"><line class="wkmir" x1="278" y1="338" x2="362" y2="338"/><text class="wkml wkmt" x="370" y="342">mirror</text><g class="wkpf"><rect x="297" y="313" width="46" height="9" rx="4.5"/><circle cx="320" cy="302" r="11"/></g><text class="wkml" x="320" y="283" text-anchor="middle">Rose</text><g class="wkpf"><rect x="297" y="354" width="46" height="9" rx="4.5"/><circle cx="320" cy="374" r="11"/></g><text class="wkml" x="320" y="396" text-anchor="middle">you</text><g class="wkbook"><rect x="302" y="402" width="36" height="14" rx="2"/><path d="M314 402 L314 416 M326 402 L326 416"/></g></g><g class="wkrays"><g class="wkray" style="--i:0"><line x1="304.4" y1="329" x2="148.5" y2="239"/><text x="136.4" y="232" text-anchor="end">past</text></g><g class="wkray" style="--i:1"><line x1="311" y1="322.4" x2="221" y2="166.5"/><text x="214" y="154.4" text-anchor="end">present</text></g><g class="wkray" style="--i:2"><line x1="320" y1="320" x2="320" y2="140"/><text x="320" y="126" text-anchor="middle">future</text></g><g class="wkray" style="--i:3"><line x1="329" y1="322.4" x2="419" y2="166.5"/><text x="426" y="154.4" text-anchor="start">more abstract</text></g><g class="wkray" style="--i:4"><line x1="335.6" y1="329" x2="491.5" y2="239"/><text x="503.6" y="232" text-anchor="start">me and Rose</text></g></g><g class="wkweb"><g class="wkw" style="--i:0"><line x1="320" y1="338" x2="20" y2="70"/><circle cx="230" cy="257.6" r="10"/></g><g class="wkw" style="--i:1"><line x1="320" y1="338" x2="618" y2="120"/><circle cx="421.3" cy="263.9" r="8"/></g><g class="wkw" style="--i:2"><line x1="320" y1="338" x2="60" y2="640"/><circle cx="242" cy="428.6" r="9"/></g><g class="wkw" style="--i:3"><line x1="320" y1="338" x2="608" y2="596"/><circle cx="423.7" cy="430.9" r="11"/></g><g class="wkw" style="--i:4"><line x1="320" y1="338" x2="320" y2="8"/><circle cx="320" cy="252.2" r="12"/></g><g class="wkw" style="--i:5"><line x1="320" y1="338" x2="150" y2="692"/><circle cx="263.9" cy="454.8" r="7"/></g><g class="wkw" style="--i:6"><line x1="320" y1="338" x2="500" y2="696"/><circle cx="374" cy="445.4" r="9"/></g><g class="wkw" style="--i:7"><line x1="320" y1="338" x2="6" y2="420"/><circle cx="194.4" cy="370.8" r="8"/></g><g class="wkw" style="--i:8"><line x1="320" y1="338" x2="636" y2="392"/><circle cx="408.5" cy="353.1" r="10"/></g><g class="wkw" style="--i:9"><line x1="320" y1="338" x2="432" y2="10"/><circle cx="369.3" cy="193.7" r="7"/></g></g><g class="wkbak"><line class="wkbr" x1="-20" y1="150" x2="660" y2="268"/><line class="wkbr" x1="10" y1="626" x2="628" y2="86"/><line class="wkbr" x1="336" y1="-20" x2="268" y2="712"/><line class="wkbr" x1="-20" y1="468" x2="660" y2="572"/><line class="wkbr" x1="-10" y1="40" x2="640" y2="648"/><g class="wkf" style="--i:0" transform="translate(68.4,165.3)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:1" transform="translate(333.6,211.4)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:2" transform="translate(585.2,255)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:3" transform="translate(78,566.6)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:4" transform="translate(288.1,383)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:5" transform="translate(541.5,161.6)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf wkinc" style="--i:6" transform="translate(323.1,119.1)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/><path class="wksm" d="M0 -9 C-5 -17 5 -23 0 -32 C-4 -39 2 -43 1 -48" fill="none"/></g><g class="wkf" style="--i:7" transform="translate(293.2,441.2)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:8" transform="translate(170.4,497.1)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:9" transform="translate(496.8,547)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g><g class="wkf" style="--i:10" transform="translate(308.5,337.9)"><circle class="wksl" r="15"/><path class="wkbowl" d="M-11 -3.6 A11 9.2 0 0 0 11 -3.6 Z"/></g></g><text class="wkcap" x="320" y="678" text-anchor="middle">every bowl that held food &#8212; empty</text></svg></div>
+      <div class="wksteps">
+      <div class="wkp" data-w="set"><div class="card"><span class="k c">The circles, drawn</span><h3>Three rings in chalk, with little circles on them.</h3><p>A ring with five small circles on it, a second ring around that with more, a third bounding both — each small circle carrying one symbol, with the ring line wiped out of its middle. The innermost and outermost circles each get a little gold-rimmed bowl. Inner: crystal, myrrh, oil, spice, raw iron. Middle: the tokens — a dagger, an hourglass, a dreamcatcher, a silver skull, a coin, a rose. Outer: food, one offering per bowl — molasses, milk, ash, honey, meat, alcohol. You are laying out a meal for neighbours you have never met.</p></div></div>
+      <div class="wkp" data-w="tok"><div class="card"><span class="k c">The empty circle</span><h3>One circle on the middle ring is left for you.</h3><p>Six tokens are prescribed. The seventh is yours to choose, and nothing tells you what it should be. Blake went through his pockets and found his keys, with a friend’s keys still on the ring: doors, ownership, protecting things, and a debt he had insisted on repaying. The ritual does not check your taste. It checks that the thing means something.</p></div></div>
+      <div class="wkp" data-w="light"><div class="card"><span class="k c">Candles, and your back to the room</span><h3>Clothes off, backs turned, the book across your knees.</h3><p>Two of them, stripped, sitting in the centre of the circles with their backs to each other and the mirror between — so that the only thing either can see is the diagram in front of them, <i>which was sort of the point</i>. Candles fixed to the floor with their own melted wax. The myrrh lit. Metal ore heated until you can see the heat in it.</p></div></div>
+      <div class="wkp" data-w="read"><div class="card"><span class="k c">Reading in unison</span><h3>The whole diagram starts to turn.</h3><p>Each line comes three ways on the page: a language you cannot place, a phonetic spelling, and the English underneath. You stumble, find a rhythm, start to chant — and then the floor moves. The bowls slide, the chalk turns beneath them, and the next offering is set down in front of you. One line, one step. The little fundamental things go first.</p></div></div>
+      <div class="wkp" data-w="name"><div class="card"><span class="k c">Naming what is brought to you</span><h3>You say what each thing is, as it arrives.</h3><p>No instruction, no prompt — the book has simply stopped supplying words. The token reaches the front and you name the idea it carries. The first two matched. From the third on, Blake and Rose, back to back and reading the same page at the same moment, did not agree, and both answers held. What the ritual records is not the correct name. It is <b>your</b> name for it.</p><p class="say">Dream, said one. Fate, said the other. Doom. Death. Fortune. Ruin. Family. Myself.</p></div></div>
+      <div class="wkp" data-w="dec"><div class="card"><span class="k c">The personal token</span><h3>Then the thing you chose comes round.</h3><p>Here the script runs out entirely. Blake spoke to <i>everyone and everything that’s listening</i>, and gave his reasons: for family as they were, for cousins he disliked but would not let die, for descendants who would otherwise inherit the debt, for the friends who had held him up — <i>past, present, future, and… more abstract</i> — and then, after a pause, for himself and Rose. A declaration of why, delivered to a room that is listening and taking minutes.</p></div></div>
+      <div class="wkp" data-w="pledge"><div class="card"><span class="k c">The pledge</span><h3>The ring unwinds into a single line.</h3><p>The dishes come round again, each one passing the front — less ritual now than breaking bread, leaving gift baskets for neighbours to let them know you are in town. Then only the line. <i>My word is bound and binding. I ask you respect it as such. My actions are my own, but have an equal amount of weight. So I pledge.</i> It stops encircling you and comes at you instead, like the divider on a highway with your bike veering off course: under your knee, your legs, and then under you.</p><p class="say">So I pledge.</p></div></div>
+      <div class="wkp" data-w="web"><div class="card"><span class="k c">A system all around you</span><h3>Darkness, one straight white line, and you.</h3><p>Then more lines, from the other circles and from every other direction, one arriving from high above hard enough to stagger you. Circles hang off each line like planets orbiting things you cannot make out. You are standing on nothing, your body present only because your sense of self requires it — and the whole structure is something you are now part of.</p></div></div>
+      <div class="wkp" data-w="back"><div class="card"><span class="k c">Back in the body, and the bill</span><h3>Every bowl that held food is empty.</h3><p>You open your eyes in a room that looks almost normal. The chalk is no longer arranged around you: the lines have straightened and spread, crossing the floor and intersecting each other, the bowls still evenly spaced along them but five to ten times as far apart — scattered to the walls, upright, some still drifting. The myrrh still smokes. <b>Everything that held food is empty.</b> Something came, ate, and took the pledge with it. The Sight is on, and from here your word is a contract.</p></div></div>
+      </div>
+    </div>
+    <p class="note">Every beat above is from the awakening in Pact 1.07 — the three rings and their contents, the one empty circle, the chosen token, the candles and heated ore, the three-column text, the diagram advancing one offering per line, the naming, the declaration, the pledge in its own words, the line passing under him, the lines arriving afterwards, and the emptied bowls. Two things I have had to decide for the text: it counts the rings’ small circles as five, six and seven from the inside out, but the contents it then lists are five basics, seven tokens (six prescribed plus the personal one) and six foods — I have drawn the contents, because the empty seventh circle and the seven namings depend on them. Angles, spacing and the position marked <i>in front of you</i> are my reconstruction; the text gives an order of arrival, not a layout.</p>
+    <div class="seat" style="margin-top:22px"><b>And it can take and give nothing.</b><p>Rose performed the same ritual in the same room at the same moment, and afterwards: <i>nothing ate my offerings like they did yours. Nothing moved, as far as I can tell.</i> Her diagram never scattered. She read her own position precisely — <i>pledging something in exchange for nothing. Losing the ability to lie, and getting nothing in exchange.</i></p><p>Which is the clause above about not cheating at the door, pointed the other way. The barter is real in both directions, and the door does not promise that something will be on the far side of it to trade with you.</p></div>
+    <h3 style="margin-top:40px">The terms you accepted on the way through</h3>
+    <p class="note" style="margin-top:6px">Everything the ritual above committed you to, read as what it is: a schedule of clauses.</p>
+    <ul class="terms">
+      <li><b>The barter</b><div><p>One thing given, one thing taken, visibly, at the threshold. The exchange is the entry: you do not pay a fee and then receive access, you trade a part of yourself for the trade itself.</p></div></li>
+      <li><b>No cheating at the door</b><div><p>The Hungry Choir took and did not give, and the ritual noticed. An entry barter that is not honoured does not fail quietly; it becomes the thing that is owed, and it collects on its own schedule for as long as it takes.</p></div></li>
+      <li><b>Truth, foremost</b><div><p>The oldest practitioners made agreements to guarantee safety and keep a kind of peace, and the first of those is truth. From here your word is load-bearing. You may still lie — see <a class="deep" href="#karma">the ledger</a> for the price list.</p></div></li>
+      <li><b>A change of kind</b><div><p><i>Be warned, these steps open the door to becoming Other, in a respect.</i> Not a qualification you earn. A category you move into, slightly, and permanently.</p></div></li>
+      <li><b>The fee is fixed, so caution is expensive</b><div><p>This is the clause nobody expects. Because the entry price does not scale with how much you use what you bought, under-using it is the wasteful choice. Blake Thorburn, refusing a plan to take the smallest possible familiar, the most inoffensive implement and the meanest scrap of land: <i>I don’t want to pay a price like the one we pay for “awakening”, if we’re not going to use what we paid for.</i></p><p>A sunk cost that makes timidity the error, rather than the safe option, is a rare and excellent piece of design.</p></div></li>
+      <li><b>What you receive, and what it costs to use</b><div><p>The Sight, which is not free either. Two named ways of seeing, each billed differently: the Gate of Horn shares your sight with others and makes <i>wounds more likely to find your vitals</i>, while hostile things in a shared dream go straight for what is buried. The Gate of Ivory gives false dreams and delusions, and puts you further from your Self; too-frequent use makes you loopy.</p><p>One bills your body. The other bills the thing the rest of this page is about. There is a Sight on this page too, up in the corner — it costs you nothing, which is the only way you can tell it is not real.</p></div></li>
+    </ul>
+    <p class="at" style="margin-top:20px"><b>At the table.</b> Charge for character creation. One trait given up, one gained, chosen at the table and written where everyone can see it. Then make the fee large enough that a cautious build feels like waste — that single move does more for a cautious player than any amount of encouragement.</p>
+    <p class="note">The warning and the agreement on truth are grandmother Thorburn’s letter, Pact 1.3; the refusal to under-use a paid entry is Pact 1.4. The two Gates are a reader’s transcript of Path Practicalities, Pale 9.3. Reading Awakening as a contract with clauses is mine — canon gives a letter, a ritual and a lot of fine print, not a numbered schedule.</p>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-spent"><summary><span class="fnn">03</span><span class="fnx"><span class="fnt">What gets spent</span><span class="fnh">Spirit, Self, Soul: how deep a payment cuts.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="spent">
   <div class="wrap">
     <h2>What gets spent</h2>
@@ -564,7 +780,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       <div class="sl" style="--d:22%"><div class="who" data-l="Hollow">Hyde, Wolfskin, Deferred</div><div><b class="t">Self</b><p>You as you are now: spirit, substance, power and the connections that define you. Up close it is a whole ecology of smaller spirits. Spent for quick, efficient power. Drain all of it and the person dies.</p><span class="rf">Refills</span> <span class="rf" style="background:var(--ink);color:var(--bg)">The default payer</span></div><div class="who" data-l="Rapacious">Glazier, Organ Thief, Ritual Killer</div></div>
       <div class="sl" style="--d:38%"><div class="who" data-l="Hollow">Heartless, Cloistered</div><div><b class="t">Soul</b><p>The blueprint and foundation. We start as derivatives of our parents, and connections shape us from there. Lose it and everything begins to distort you: a drawing of a drawing of a drawing, easy to manipulate, and unlikely to find the way back from the edge of death.</p><span class="rf">Never refills</span></div><div class="who" data-l="Rapacious">Taker of Names, soul traders</div></div>
     </div>
-    <p class="note">Layer definitions combine Pact Dice with Verona's in-world notes in Pale (extra material for chapter 8.2). The practice names on each side are my placement, read from the Hollow and Rapacious grids.</p>
+    <p class="note">Layer definitions combine Pact Dice with Verona's in-world notes in Pale (extra material for chapter 8.2), which Wildbow transcribed himself in that post's comments — firmer ground than the reader transcripts used elsewhere on this page. The practice names on each side are my placement, read from the Hollow and Rapacious grids.</p>
 <div class="selfx">
       
       <div>
@@ -581,7 +797,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-bonds"><summary><span class="fnn">02</span><span class="fnx"><span class="fnt">The three extensions, priced</span><span class="fnh">Implement, familiar, demesne: what each costs to hold, and to lose.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-bonds"><summary><span class="fnn">04</span><span class="fnx"><span class="fnt">The three extensions, priced</span><span class="fnh">Implement, familiar, demesne: what each costs to hold, and to lose.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band bonds" id="bonds">
   <div class="wrap">
     <h2>The three extensions, priced</h2>
@@ -591,7 +807,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       <thead><tr><th></th><th style="--c:var(--ex)">Implement</th><th style="--c:var(--xc)">Familiar</th><th style="--c:var(--st)">Demesne</th></tr></thead>
       <tbody>
         <tr><td>Rooted at</td><td>The crown: your approach to the world</td><td>The throat: who you stand with</td><td>The root: who you are</td></tr>
-        <tr><td>How it is paid</td><td>One ritual, for life. Your Self tops up spent components and mends damage.</td><td>Both sides put in a share of Self and open themselves up. Draw a third of its power and you each settle at a sixth over the following days.</td><td>You claim a space, and must defend the claim against every challenger. The hardest of the three to take.</td></tr>
+        <tr><td>How it is paid</td><td>One ritual, for life. Your Self tops up spent components and mends damage.</td><td>Both sides put in a share of Self and open themselves up. Draw a third of its power and you each settle at a sixth over the following days. You gain its service; it gains <i>a chance to be mortal, even if it is a small mortalhood</i>.</td><td>You claim a space, and must defend the claim against every challenger. The hardest of the three to take.</td></tr>
         <tr><td>Upkeep</td><td>Hidden and recurring: consumables come out of Self. Hiding it or locking it away lowers your Self.</td><td>Attention. Time given to ordinary life starves the bond, and the reverse.</td><td>Can grow or settle. One keeper's youth potion needs rarer ingredients each dose; a routine of held places gets cheaper once it is set.</td></tr>
         <tr><td>Exchange rate</td><td>Weight, durability, value, versatility and how consumable it is decide what it does cheaply.</td><td>Its nature sets the rate: a battle familiar makes combat cheap and illusion dear.</td><td>Each expansion gives less: about 20%, then 15%, then 10%, until it stops being worth it.</td></tr>
         <tr><td>If you lose it</td><td>Up to a third of your Self. Destroyed outright, it is like losing a limb. Lost or stolen, it finds its way home.</td><td>In an unbalanced bond its defeat lands on you in full. The bond is hard to break; killing both ends is easier.</td><td>A breach wounds the place itself: blinded, poisoned, a door that stops opening.</td></tr>
@@ -612,7 +828,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
 </section>
 </details>
 <p class="fgl">The other side</p>
-<details class="fn" id="fn-story"><summary><span class="fnn">03</span><span class="fnx"><span class="fnt">The map, with examples</span><span class="fnh">Real practices plotted on the wheel, the seven points of the Self, and a map to explore.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-story"><summary><span class="fnn">05</span><span class="fnx"><span class="fnt">The map, with examples</span><span class="fnh">Real practices plotted on the wheel, the seven points of the Self, and a map to explore.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band hero" id="story">
   <div class="wrap">
     <h2>The map, with examples</h2>
@@ -701,7 +917,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
               <polyline class="xl" points="441,262 424,262 413,297"/><text class="xN" x="420" y="256" fill="#efeaf7">SELF</text><text class="xS" x="420" y="262.5">you, right now</text>
               <polyline class="xl" points="300,402 322,402 374,315"/><text class="xN" x="292" y="414" fill="#ff6f86">SOUL</text><text class="xS" x="292" y="420.5">the blueprint</text>
             </g>
-            <g class="xdep"><g class="xd" data-i="0"><text class="dN" x="333" y="281.3">CROWN</text><text class="dS" x="333" y="284.5">spiritual</text><polyline class="dL" points="346.2,280.2 368,280.2 376.0,284.2"/></g><g class="xd" data-i="1"><text class="dN" x="333" y="292.3">BROW</text><text class="dS" x="333" y="295.5">awareness</text><polyline class="dL" points="344.0,291.2 368,291.2 376.0,291.2"/></g><g class="xd" data-i="2"><text class="dN" x="333" y="301.1">THROAT</text><text class="dS" x="333" y="304.3">connections</text><polyline class="dL" points="348.5,300.0 368,300.0 376.0,300.0"/></g><g class="xd" data-i="3"><text class="dN" x="333" y="310.3">HEART</text><text class="dS" x="333" y="313.5">health</text><polyline class="dL" points="346.2,309.2 368,309.2 376.0,309.2"/></g><g class="xd" data-i="4"><text class="dN" x="333" y="320.3">SOLAR PLEXUS</text><text class="dS" x="333" y="323.5">absorption</text><polyline class="dL" points="362.0,319.2 368,319.2 376.0,319.2"/></g><g class="xd" data-i="5"><text class="dN" x="333" y="331.9">SACRUM</text><text class="dS" x="333" y="335.1">wantings</text><polyline class="dL" points="348.5,330.8 368,330.8 376.0,330.8"/></g><g class="xd" data-i="6"><text class="dN" x="333" y="343.1">WOOHOO</text><text class="dS" x="333" y="346.3">legacy</text><polyline class="dL" points="348.5,342.0 368,342.0 376.0,342.0"/></g></g>
+            <g class="xdep"><g class="xd" data-i="0"><text class="dN" x="333" y="281.3">CROWN</text><text class="dS" x="333" y="284.5">spiritual</text><polyline class="dL" points="346.2,280.2 368,280.2 376.0,284.2"/></g><g class="xd" data-i="1"><text class="dN" x="333" y="292.3">BROW</text><text class="dS" x="333" y="295.5">awareness</text><polyline class="dL" points="344.0,291.2 368,291.2 376.0,291.2"/></g><g class="xd" data-i="2"><text class="dN" x="333" y="301.1">THROAT</text><text class="dS" x="333" y="304.3">connections</text><polyline class="dL" points="348.5,300.0 368,300.0 376.0,300.0"/></g><g class="xd" data-i="3"><text class="dN" x="333" y="310.3">HEART</text><text class="dS" x="333" y="313.5">health</text><polyline class="dL" points="346.2,309.2 368,309.2 376.0,309.2"/></g><g class="xd" data-i="4"><text class="dN" x="333" y="320.3">SOLAR PLEXUS</text><text class="dS" x="333" y="323.5">absorption</text><polyline class="dL" points="362.0,319.2 368,319.2 376.0,319.2"/></g><g class="xd" data-i="5"><text class="dN" x="333" y="331.9">SACRUM</text><text class="dS" x="333" y="335.1">wantings</text><polyline class="dL" points="348.5,330.8 368,330.8 376.0,330.8"/></g><g class="xd" data-i="6"><text class="dN" x="333" y="343.1">ROOT</text><text class="dS" x="333" y="346.3">legacy</text><polyline class="dL" points="348.5,342.0 368,342.0 376.0,342.0"/></g></g>
           </g>
           <g id="dots"></g>
           <g id="dlabels"></g>
@@ -743,7 +959,48 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-ladder"><summary><span class="fnn">04</span><span class="fnx"><span class="fnt">The coordination ladder</span><span class="fnh">Crowd, council, sovereign, law: what changes as the other side gets organised.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-beyond"><summary><span class="fnn">06</span><span class="fnx"><span class="fnt">The wheel beyond Wildbow</span><span class="fnh">Six systems that never heard of Pact, plotted anyway.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band alt" id="beyond">
+  <div class="wrap">
+    <h2>The wheel beyond Wildbow</h2>
+    <p class="lede">If the four regions are real, they should catch magic that never heard of Pact. Six systems from elsewhere in fiction, each sitting where its bill says it belongs — and two that break the wheel, one of them from Wildbow’s own setting.</p>
+    <p class="lk2"><span style="--c:var(--ex)"><i></i>Source</span><span style="--c:var(--xc)"><i></i>Stance</span><span style="--c:var(--do)"><i></i>Currency</span><span style="--c:var(--st)"><i></i>Pattern</span><span style="--c:var(--ink)"><i></i>Consequence</span><span>Dashed card: it does not fit, which is the point</span></p>
+    <div class="dgrid">
+      <article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Extraction</span><span class="eq" aria-hidden="true">≈</span><b>Allomancy</b></p><p class="ln">Metals swallowed and burned. Nothing consents and nothing objects; you simply run dry, and the cliff is literal.</p><span class="ed">Mistborn</span></article>
+      <article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Stewardship</span><span class="eq" aria-hidden="true">≈</span><b>The Equilibrium</b></p><p class="ln">Make rain here and you have made drought somewhere else. The world is kept, not used, and a true name binds the speaker as much as the named.</p><span class="ed">Earthsea</span></article>
+      <article class="dc" style="--c:var(--xc)"><span class="dl3">Stance</span><p class="pr"><span class="pk">Exchange</span><span class="eq" aria-hidden="true">≈</span><b>Mantles and coins</b></p><p class="ln">A Winter mantle, or a Fallen folded into a silver coin. The power arrives at once and the claim travels back the other way, for good.</p><span class="ed">Dresden Files</span></article>
+      <article class="dc" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Paid up front</span><span class="eq" aria-hidden="true">≈</span><b>Equivalent exchange</b></p><p class="ln">The thesis of this page, stated outright by its own setting: the Gate prices a human life first at a limb, and then at a body.</p><span class="ed">Fullmetal Alchemist</span></article>
+      <article class="dc" style="--c:var(--ink)"><span class="dl3">Consequence</span><p class="pr"><span class="pk">The Self pays</span><span class="eq" aria-hidden="true">≈</span><b>Will and imagination</b></p><p class="ln">No patron named, so the caster funds it out of pocket. Burnout here looks like exhaustion first and worse later: the classic centre of the chart.</p><span class="ed">Dresden Files</span></article>
+      <article class="dc an" style="--c:var(--st)"><span class="dl3">Pattern</span><p class="pr"><span class="pk">No bill at all</span><span class="eq" aria-hidden="true">≈</span><b>Headology</b></p><p class="ln">A witch mostly does not spend anything. The power is other people’s belief, and the cost is carried by whoever believed. The wheel has no corner for a bill you hand to the audience.</p><span class="ed">Discworld</span></article>
+      <article class="dc an" style="--c:var(--do)"><span class="dl3">Currency</span><p class="pr"><span class="pk">Paid by the witness</span><span class="eq" aria-hidden="true">≈</span><b>Being remembered</b></p><p class="ln">And Wildbow got there first. A bogeyman is paid in the mark it leaves: <i>if you can leave a lasting mark, that’s worth a fair bit</i> — a glimpse, a bad night recalled for decades, the occasional murder to remind the universe it was present. The bill goes to the audience here too, and this one is in canon.</p><span class="ed">Pact 10.2</span></article>
+    </div>
+    <p class="note">Placements are mine, and the non-Wildbow systems are named from the books from memory. Dresden appears twice on purpose: its stance and its currency sit in different places, which is what the wheel is for. It is also the one system here policed by a court rather than by arithmetic, so see <a class="deep" href="#enforce">who enforces the bill</a>. The bogeyman card is serial text, Pact 10.2, and it is the more honest of the two dashed cards: the wheel’s blind spot was never a foreign problem.</p>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-kept"><summary><span class="fnn">07</span><span class="fnx"><span class="fnt">Where the power is kept</span><span class="fnh">Reservoir, medium, counterparty, law: the axis the wheel does not have.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band" id="kept">
+  <div class="wrap">
+    <h2>Where the power is kept</h2>
+    <p class="lede">The wheel’s vertical axis asks how <i>coordinated</i> the other side is. Useful, and it misses something that other magic systems make obvious: power can be kept in a jar, in the air, in a person, or in nothing at all — and those four fail completely differently.</p>
+    <div class="scroll"><svg class="vess" viewBox="0 0 760 210" role="img" aria-label="Four containers side by side: a flask part-filled, a sea of waves with an eye open in it, two figures facing each other across a dividing line, and an engraved tablet."><g class="vp" style="--i:0" transform="translate(20,0)"><rect class="vbox" x="0" y="0" width="160" height="150" rx="12"/><path class="vst" d="M56 28 L56 44 C40 52 36 68 36 86 L36 112 C36 122 44 128 56 128 L104 128 C116 128 124 122 124 112 L124 86 C124 68 120 52 104 44 L104 28 Z"/><path class="vfill" d="M37 96 L123 96 L123 112 C123 122 116 127 104 127 L56 127 C44 127 37 122 37 112 Z"/><path class="vst" d="M52 24 L108 24" stroke-width="3"/><text class="vt" x="80" y="176" text-anchor="middle">RESERVOIR</text><text class="vs" x="80" y="194" text-anchor="middle">a store you draw down</text></g><g class="vp" style="--i:1" transform="translate(205,0)"><rect class="vbox" x="0" y="0" width="160" height="150" rx="12"/><path class="vst" d="M22 64 C44 50 62 78 84 64 C104 51 122 70 138 62" /><path class="vst" d="M22 84 C44 70 62 98 84 84 C104 71 122 90 138 82"/><path class="vst" d="M22 104 C44 90 62 118 84 104 C104 91 122 110 138 102"/><g class="veye"><path class="vst" d="M58 42 C68 30 92 30 102 42 C92 54 68 54 58 42 Z"/><circle class="vpup" cx="80" cy="42" r="4.6"/></g><text class="vt" x="80" y="176" text-anchor="middle">MEDIUM</text><text class="vs" x="80" y="194" text-anchor="middle">a field you reach into</text></g><g class="vp" style="--i:2" transform="translate(390,0)"><rect class="vbox" x="0" y="0" width="160" height="150" rx="12"/><circle class="vpup" cx="52" cy="58" r="13"/><path class="vfl" d="M52 74 C62 84 64 104 62 118 L42 118 C40 104 42 84 52 74 Z"/><circle class="vpup" cx="110" cy="58" r="13"/><path class="vfl" d="M110 74 C120 84 122 104 120 118 L100 118 C98 104 100 84 110 74 Z"/><path class="vdash" d="M81 26 L81 128"/><text class="vt" x="80" y="176" text-anchor="middle">COUNTERPARTY</text><text class="vs" x="80" y="194" text-anchor="middle">a will on the other side</text></g><g class="vp" style="--i:3" transform="translate(575,0)"><rect class="vbox" x="0" y="0" width="160" height="150" rx="12"/><path class="vst" d="M44 26 L116 26 L116 124 L44 124 Z"/><path class="vln" d="M58 52 L102 52 M58 68 L102 68 M58 84 L88 84"/><path class="vseal" d="M80 100 l7 14 l-14 0 Z"/><text class="vt" x="80" y="176" text-anchor="middle">LAW</text><text class="vs" x="80" y="194" text-anchor="middle">neither will nor substance</text></g></svg></div>
+    <ul class="crules" style="margin-top:24px">
+      <li style="--c:var(--ex)"><b>A reservoir runs out.</b>Metals swallowed and burned. Stormlight held in a gem, which is a battery you can carry and which leaks while you carry it. A wizard’s own reserves. Nothing consents and nothing objects; the failure is arithmetic, and it is the cliff — the last quarter costs far more than the first.</li>
+      <li style="--c:var(--xc)"><b>A medium notices you.</b>Not a store and not a counterparty: an ambient field you reach into, which turns out to be inhabited. Warhammer’s Warp is an ocean that is also an ecology of predators and four coordinated appetites — a psyker is not borrowing, they are swimming, and the Perils are the water biting. Pact does this too, and you can see it: under <b>Blake’s Sight</b> the spirits that infuse everything show up as dust motes and a storm front rolling in at ground level.</li>
+      <li style="--c:var(--st)"><b>A counterparty negotiates.</b>A will that agrees or is compelled: patrons, gods, spren, mantles, Others. This is the form the wheel models well, because it is the only one with a side to be on.</li>
+      <li style="--c:var(--se)"><b>A law does neither.</b>No will to bargain with, no substance to run dry. Serve it and be paid, or evade it and be hunted. The Inevitable rung, and the one place where asking <i>who pays</i> gets no answer at all.</li>
+    </ul>
+    <div class="seat">
+      <b>The Wheel of Time case, which is the sharpest of the lot.</b>
+      <p>One substance, and the stance toward it is not chosen — it is assigned. The male half must be seized and wrestled into submission; the female half must be surrendered to and invited. That is exactly this page’s compel-and-accord axis, except that which side you are on is decided by who you are rather than by what you decide. A system where your stance is a fact about you is a much crueller design than one where it is a strategy.</p>
+      <p>And the male half is <i>polluted</i>, which prices it twice: you pay to use it, and you pay for having used it, in madness. Overdraw either half and you burn out permanently — a Soul-tier loss in this page’s terms, the kind that never refills.</p>
+    </div>
+    <p class="at" style="margin-top:18px"><b>At the table.</b> Pick the form before you write a single spell, because it decides what players will actually do. A reservoir makes them count. A medium makes them listen. A counterparty makes them talk. A law makes them run.</p>
+    <p class="note">The four forms are mine. Wheel of Time, Warhammer, Mistborn, Stormlight, Dresden and D&amp;D are all named from the books and rulebooks from memory, without citations — the same standing as the rest of the non-Wildbow material on this page, and the same warning: check the wording before you rely on it. Blake’s Sight is Pact 1.07 and 2.01, where spirits read as motes at arm’s length and as ground-level weather over a city.</p>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-ladder"><summary><span class="fnn">08</span><span class="fnx"><span class="fnt">The coordination ladder</span><span class="fnh">Crowd, council, sovereign, law: what changes as the other side gets organised.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="ladder">
   <div class="wrap">
     <h2>The coordination ladder</h2>
@@ -752,15 +1009,16 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       <span class="lhd">Rung</span><span class="lhd">How you deal</span><span class="lhd">Ledger</span><span class="lhd" style="--c:var(--st)"><i></i>Room to negotiate</span><span class="lhd" style="--c:var(--xc)"><i></i>Ledger precision</span><span class="lhd" style="--c:var(--ex)"><i></i>Flexibility</span><span class="lhd" style="--c:var(--do)"><i></i>Cost of a mistake</span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 30%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="8" cy="10" r="2.6"/><circle cx="20" cy="6" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="47" cy="7" r="2.6"/><circle cx="57" cy="15" r="2.6"/><circle cx="12" cy="24" r="2.6"/><circle cx="26" cy="21" r="2.6"/><circle cx="40" cy="26" r="2.6"/><circle cx="52" cy="30" r="2.6"/><circle cx="6" cy="36" r="2.6"/><circle cx="19" cy="37" r="2.6"/><circle cx="32" cy="34" r="2.6"/><circle cx="45" cy="39" r="2.6"/><circle cx="58" cy="38" r="2.6"/></svg><div><b>Diffuse</b><small>a crowd of small spirits</small></div></div><span class="rw dl2">Pattern</span><div class="rw lg"><div><b>Karma</b><small>felt as luck</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Diffuse" data-td="A crowd cannot bargain, though pattern can move it"><i style="width:32%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Diffuse" data-td="Karma: a vague tally, felt as luck"><i style="width:14%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Diffuse" data-td="Spirits are everywhere and easy to adjust"><i style="width:94%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Diffuse" data-td="Bad luck, arriving slowly"><i style="width:20%"></i></span></span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 55%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="16" cy="14" r="6"/><circle cx="32" cy="10" r="6"/><circle cx="48" cy="15" r="6"/><circle cx="23" cy="31" r="6"/><circle cx="41" cy="31" r="6"/></svg><div><b>Council</b><small>rival Others</small></div></div><span class="rw dl2">Politics: standing, or faction</span><div class="rw lg"><div><b>Reputation</b><small>who owes whom</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Council" data-td="The most room: rival interests can be played and won over"><i style="width:95%"></i><em class="pk">PEAK</em></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Council" data-td="Reputation: who owes whom, remembered loosely"><i style="width:44%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Council" data-td="A court offers many kinds of favour"><i style="width:70%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Council" data-td="Enemies who talk"><i style="width:52%"></i></span></span><div class="rw rg" style="--c:color-mix(in srgb,var(--xc) 80%,var(--bg))"><svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="32" cy="22" r="13"/><circle cx="32" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg><div><b>Sovereign</b><small>one will</small></div></div><span class="rw dl2">Contract or bind</span><div class="rw lg"><div><b>Contract</b><small>terms and a due date</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Sovereign" data-td="One will sets the terms. Accept or refuse"><i style="width:58%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Sovereign" data-td="Contract: exact terms and a due date"><i style="width:80%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Sovereign" data-td="A sovereign grants only what it chooses"><i style="width:44%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Sovereign" data-td="A creditor who collects"><i style="width:82%"></i></span></span><span class="wl">BELOW THE WHEEL</span><div class="rw rg" style="--c:var(--ink)"><svg viewBox="0 0 64 44" aria-hidden="true"><rect x="4" y="18" width="56" height="8" rx="4"/><rect x="4" y="9" width="3" height="26" rx="1.5"/><rect x="57" y="9" width="3" height="26" rx="1.5"/></svg><div><b>Inevitable</b><small>a law, not a will</small></div></div><span class="rw dl2">Serve or evade</span><div class="rw lg"><div><b>Law</b><small>oaths, the Forsworn</small></div></div><span class="rw mc" data-l="Room to negotiate" style="--c:var(--st)"><span class="mt tt" tabindex="0" data-tt="Room to negotiate" data-ts="Inevitable" data-td="None. You serve or you evade"><i style="width:3%"></i></span></span><span class="rw mc" data-l="Ledger precision" style="--c:var(--xc)"><span class="mt tt" tabindex="0" data-tt="Ledger precision" data-ts="Inevitable" data-td="Law: no slack at all"><i style="width:98%"></i></span></span><span class="rw mc" data-l="Flexibility" style="--c:var(--ex)"><span class="mt tt" tabindex="0" data-tt="Flexibility" data-ts="Inevitable" data-td="Heavy, unwieldy and hard to work around"><i style="width:10%"></i></span></span><span class="rw mc" data-l="Cost of a mistake" style="--c:var(--do)"><span class="mt tt" tabindex="0" data-tt="Cost of a mistake" data-ts="Inevitable" data-td="Forsworn: every protection gone"><i style="width:97%"></i></span></span>
     </div>
     <p class="note">Bar lengths are qualitative, my reading of Pact Dice rather than numbers from it. Hover a bar for the reasoning.</p>
-    <div class="edgec"><p><b>Below the wheel.</b> Inevitable forces take no bargains and no orders, so the only choices left are to serve or to evade. Psychopomps and Law practitioners serve, and are paid for it.</p></div>
+    <div class="edgec"><p><b>Below the wheel.</b> Inevitable forces take no bargains and no orders, so the only choices left are to serve or to evade. Psychopomps and Law practitioners serve, and are paid for it. Mind the gap between a law and its staff, though: Blake Thorburn cannot bargain with the Seal, and does bargain with an angel bound to it, and is paid in favours.</p></div>
   </div>
 </section>
 </details>
-<details class="fn" id="fn-loop"><summary><span class="fnn">05</span><span class="fnx"><span class="fnt">The steward’s loop</span><span class="fnh">Why the universe rewards consistency, not goodness.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-loop"><summary><span class="fnn">09</span><span class="fnx"><span class="fnt">The steward’s loop</span><span class="fnh">Why the universe rewards consistency, not goodness.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="loop">
   <div class="wrap">
     <h2>The steward's loop</h2>
-    <p class="lede">Keep faith and you get carried. The universe rewards consistency, not goodness, which is why Vengeance and Conquest paladins still work. Psychopomps in Pact Dice run the same loop.</p>
+    <div class="wq"><p>Karma has very little to do with good and evil. It has a great deal to do with right and wrong.</p><cite>Pact 2.4</cite></div>
+    <p class="lede">Eleven words, and they do the whole job. Keep faith and you get carried, which is why Vengeance and Conquest paladins still work: the universe is scoring consistency, not virtue. Psychopomps in Pact Dice run the same loop.</p>
     <div class="scroll loop">
     <svg viewBox="0 0 780 380" role="img" aria-label="A cycle: keeps the oath, low friction, the universe eases the path, power to act, back to keeping the oath. A dashed branch: swerves from the oath, support withdrawn, something darker fills the gap.">
       <defs>
@@ -796,10 +1054,22 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       <text class="ls" x="645" y="303" text-anchor="middle">the Oathbreaker</text>
     </svg>
     </div>
+    <div class="lgrid" style="margin-top:26px">
+      <div>
+        <h3 style="margin-bottom:10px">What the easing and the grinding look like</h3>
+        <p>The two states in the diagram are abstractions. Canon itemises the bad one, and the list is the most concrete account of karma-as-luck in either serial: <i>Funds, treasured belongings, friendships, love, they are all harder to find and easier to lose. Enemies, danger, chaos, and disruption find you more readily.</i> Then the mechanism underneath it: every Other, spirit and practitioner gets the sense, innate or otherwise, that they can and should work against your interests.</p>
+        <p>And the summary line, which is the one to remember: <b>things start to fall apart, and the pieces fall down in the least convenient arrangements for you.</b></p>
+      </div>
+      <ul class="crules">
+        <li style="--c:var(--st)"><b>The loop has a second exit, and it is sadder.</b>The diagram shows one way out: you swerve, and something darker fills the gap. There is another. You keep faith perfectly, and that becomes the cage.</li>
+        <li style="--c:var(--se)"><b>Consistency buys stability and forbids ambition.</b>A diabolist carrying seven lifetimes of debt describes the discipline from inside it: <i>I’ve managed it by being careful. Every action I take is deliberate.</i> Then the cost of that management, in four words: <i>But careful doesn’t encourage change.</i></li>
+      </ul>
+    </div>
+    <p class="note">All three quotations are serial text: the itemised list and the formulation above from Pact 2.4, grandmother Thorburn’s account of carefulness from the Arc 12 histories.</p>
   </div>
 </section>
 </details>
-<details class="fn" id="fn-fails"><summary><span class="fnn">06</span><span class="fnx"><span class="fnt">How each region fails</span><span class="fnh">Every region goes wrong its own way, and most failures have a face.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-fails"><summary><span class="fnn">10</span><span class="fnx"><span class="fnt">How each region fails</span><span class="fnh">Every region goes wrong its own way, and most failures have a face.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="fails">
   <div class="wrap">
     <h2>How each region fails</h2>
@@ -816,7 +1086,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-contain"><summary><span class="fnn">07</span><span class="fnx"><span class="fnt">Containment</span><span class="fnh">A circle is a ditch, not a wall. Fill one until it breaks.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-contain"><summary><span class="fnn">11</span><span class="fnx"><span class="fnt">Containment</span><span class="fnh">A circle is a ditch, not a wall. Fill one until it breaks.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="contain">
   <div class="wrap">
     <h2>Containment</h2>
@@ -832,12 +1102,14 @@ details.fn[open]>section{animation:fnin .45s ease-out}
         <p id="cwhy" style="margin:6px 0 0"></p>
       </div>
     </div>
-    <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; a chalk circle holds only while its maker stays inside; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine.</p>
+    <div class="wq"><p>Put aside all metal and reflective things before entering the tower room, and ensure the space remains dark … if his image is cast in a surface, he will exist in that surface, allowing him to step free of that surface and the confines of the circle. For these same reasons, do not ever look directly at him, even for a moment, lest he be reflected in your eyes.</p><cite>Grandmother Thorburn’s sealed instructions, Pact 1.6</cite></div>
+    <p class="note">So a circle has two failure modes, and the ditch only models one. It can fill until it breaks, or it can simply be stepped around: any reflecting surface is a door, including the wet of a human eye. Nothing overflows. The containment was always open.</p>
+    <p class="note">From the notes: more rings add capacity but concentrate the load; mixed forces can collapse the ground between lines; the medium is part of the price, so chalk holds only while its maker stands inside it while paint can outlast its maker by generations; bound things near fighting escape within about a day. Binding is cheapest with the Other's consent, and needs the judges' clearance without it. Capacities are mine.</p>
   </div>
 </section>
 </details>
 <p class="fgl">The bill</p>
-<details class="fn" id="fn-price"><summary><span class="fnn">08</span><span class="fnx"><span class="fnt">The price tag</span><span class="fnh">Six dials, one bill, and a goblin who haggles.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-price"><summary><span class="fnn">12</span><span class="fnx"><span class="fnt">The price tag</span><span class="fnh">Six dials, one bill, and a goblin who haggles.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="price">
   <div class="wrap">
     <h2>The price tag</h2>
@@ -858,7 +1130,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-when"><summary><span class="fnn">09</span><span class="fnx"><span class="fnt">When the bill comes</span><span class="fnh">Six shapes a debt can take. Includes a faerie contract; read it closely.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-when"><summary><span class="fnn">13</span><span class="fnx"><span class="fnt">When the bill comes</span><span class="fnh">Six shapes a debt can take. Includes a faerie contract; read it closely.</span></span><span class="fng fng-scroll">scroll</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="when">
   <div class="wrap">
     <h2>When the bill comes</h2>
@@ -936,13 +1208,13 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       <div class="bqp" data-m="def"><div class="card"><span class="k c" style="color:#ae90ff">Deferred</span><h3>Read the second ink.</h3><p>A faerie's quoted price is the lure. The true price shows up later, at ten times or more.</p><span class="t2">Principle</span><p class="tb">A displayed price and a hidden one, with a multiplier and a delay.</p><span class="t2">At the table</span><p class="tb">Daggerheart's Fear: the GM banks it and spends it later.</p></div></div>
       <div class="bqp" data-m="lock"><div class="card"><span class="k c" style="color:#cfc7de">Locked term</span><h3>No early exit.</h3><p>Some contracts, once begun, must be lived out to the end.</p><span class="t2">Principle</span><p class="tb">Duration is itself the cost.</p><span class="t2">At the table</span><p class="tb">A curse or vow with a fixed end date and no dispel.</p></div></div>
       <div class="bqp" data-m="cliff"><div class="card"><span class="k c" style="color:#ff6f86">The cliff</span><h3>Running out is not a slope.</h3><p>A reserve can be burned in one last emergency, but refilling from near empty takes more than twice as long as refilling from half.</p><span class="t2">Principle</span><p class="tb">Partial draws are cheap. The last quarter is expensive.</p><span class="t2">At the table</span><p class="tb">Recovery slows sharply once a pool drops below a quarter.</p></div></div>
-      <div class="bqp" data-m="skip"><div class="card"><span class="k c" style="color:#3fc6c9">Skipped growth</span><h3>The shortcut keeps a tab.</h3><p>Running a Path gives the payoff of a journey without the growth the journey would have made. Its prizes often run on broken logic.</p><span class="t2">Principle</span><p class="tb">A shortcut leaves the growth as an unpaid debt.</p><span class="t2">At the table</span><p class="tb">A boon now, a flaw or Experience owed later.</p><p class="tb" style="margin-top:12px">Pale keeps a visible meter for drift: the Barometer, an item bound to you that darkens and frays as you go wrong. There is one in the corner of this page. Try the prototypes and watch it.</p></div></div>
+      <div class="bqp" data-m="skip"><div class="card"><span class="k c" style="color:#3fc6c9">Skipped growth</span><h3>The shortcut keeps a tab.</h3><p>Running a Path gives the payoff of a journey without the growth the journey would have made. Its prizes often run on broken logic.</p><p class="tb" style="margin-top:10px">The mechanism is funnier than the rule. The universe keeps a payout table for narrative achievement — <i>that person did all of that? They need a whole lot of personal growth and adjustments and stuff!!!</i> — and a Path is a way of triggering the payout <i>without actually doing something boring like growing as people</i>.</p><span class="t2">Principle</span><p class="tb">A shortcut leaves the growth as an unpaid debt.</p><span class="t2">At the table</span><p class="tb">A boon now, a flaw or Experience owed later.</p><p class="tb" style="margin-top:12px">Pale keeps a visible meter for drift: the Barometer, an item bound to you that darkens and frays as you go wrong. There is one in the corner of this page. Try the prototypes and watch it.</p></div></div>
     </div>
   </div>
   <div class="wrap" style="padding-bottom:clamp(28px,4vw,64px)"><p class="note" style="color:#b9b1c9">The contract wording is mine.</p></div>
 </section>
 </details>
-<details class="fn" id="fn-others"><summary><span class="fnn">10</span><span class="fnx"><span class="fnt">Who else pays</span><span class="fnh">Partners, heirs, proxies, bystanders: how a bill travels.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-others"><summary><span class="fnn">14</span><span class="fnx"><span class="fnt">Who else pays</span><span class="fnh">Partners, heirs, proxies, bystanders: how a bill travels.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="others">
   <div class="wrap">
     <h2>Who else pays</h2>
@@ -963,22 +1235,24 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       </div>
     </div>
     <p class="note">My reading, building on the fairness rule in Rapacious practices: the further a bill travels from the person who chose it, the more backlash it stores.</p>
+    <div class="wq" style="margin-top:24px"><p>He perceives the passage of time differently than we do. He’ll be content to sit in the circle I drew out until the sun grows cold. For him, the conversation is ongoing, and you’ll need to see the notes on his page in Dark Names so you can continue from where I, and each member of our line, left off. Failure to do so may confuse or irritate him … Please maintain those notes consistently, for those who come after you.</p><cite>Grandmother Thorburn, on the demon in the tower room — Pact 1.6</cite></div>
+    <p class="note">This is the most exact statement of inheritance in either serial, and it is a filing instruction. The debt is not a sum; it is a single conversation held across generations, with minutes. An heir’s first duty is to read them, because the other party has not noticed the century go by and will be annoyed to be asked to repeat himself. Note the closing <i>please</i> — the horror is carried entirely by how reasonable the request is.</p>
   </div>
 </section>
 </details>
-<p class="fgl">The books</p>
-<details class="fn" id="fn-karma"><summary><span class="fnn">11</span><span class="fnx"><span class="fnt">The ledger</span><span class="fnh">A scale you can tip. Try breaking your word.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<p class="fgl">What gets written down</p>
+<details class="fn" id="fn-karma"><summary><span class="fnn">15</span><span class="fnx"><span class="fnt">The ledger</span><span class="fnh">A scale you can tip. Try breaking your word.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band" id="karma">
   <div class="wrap">
     <h2>The ledger</h2>
-    <p class="lede">How you act decides what you can do. Awakening trades your freedom to lie for the Sight: from then on your word is a contract, and the spirits keep the books. Toggle what kind of practitioner you have been.</p>
+    <p class="lede">Awakening trades your freedom to lie for the Sight. The trade is a price, though, not a prohibition: you can still lie, and canon says what it costs you. Toggle what kind of practitioner you have been.</p>
     <div class="kwrap">
       <div>
         <div class="kacts" id="kacts">
           <button data-w="2" data-tt="Kept your word" data-td="Oaths kept compound. The spirits read you as solid, and workings go smoother.">Kept your word</button>
           <button data-w="1" data-tt="Hospitality honored" data-td="Guest and host rules are old law. Honoring them earns standing with everything watching.">Hospitality honored</button>
           <button data-w="1" data-tt="Gift given freely" data-td="A gift with no strings puts the world in your debt, a little.">Gift given freely</button>
-          <button data-w="-1" data-tt="Convenient lie" data-td="Practitioners who shade the truth get read as crooked. Workings start failing on technicalities.">Convenient lie</button>
+          <button data-w="-1" data-tt="Convenient lie" data-td="You can lie. You forfeit some power for at least a week, and a mere ghost gains more influence over you, even through a circle or bound into an object. Lying by omission is cheaper. Honesty is cheapest.">Convenient lie</button>
           <button data-w="-2" data-tt="Boon taken, unpaid" data-td="Favors from Others accrue interest. Left unpaid, they collect themselves.">Boon taken, unpaid</button>
           <button class="kfsw" data-w="-4" data-fsw="1" data-tt="Sworn word broken" data-td="Break a sworn word and the Seal voids your protections, your power is forfeit, and every Other may collect.">Sworn word broken</button>
         </div>
@@ -993,14 +1267,52 @@ details.fn[open]>section{animation:fnin .45s ease-out}
         <g id="kpanr"><line class="kstr" x1="0" y1="0" x2="-26" y2="40" stroke-width="1.6"/><line class="kstr" x1="0" y1="0" x2="26" y2="40" stroke-width="1.6"/><path class="kpan" d="M-34 40 A34 20 0 0 0 34 40 Z" stroke-width="2.5"/><g class="kdots"></g><text class="kpl" y="78" text-anchor="middle">WHAT YOU ARE OWED</text></g>
       </svg>
     </div>
+    <div class="wq" style="margin-top:26px"><p>Be warned, these steps open the door to becoming Other, in a respect. The oldest of them made agreements in times well beyond us, to guarantee safety and maintain a kind of peace. Foremost among these agreements is truth. Should you lie, you may well forfeit your power for a time. Break a promise or an oath, and you will be forsworn, and you will be stripped of every protection afforded to even the common, ignorant people that decorate this Earth.</p><cite>Grandmother Thorburn, on reading the novice’s guide — Pact 1.3</cite></div>
+    <p class="note">Awakening’s trade, the price of a lie and the Forsworn condition, in one voice and in that order. Note the two tiers the toy above flattens: <b>a lie is a temporary forfeit of power; a broken oath is the loss of your standing as a person.</b> Different crimes, different courts.</p>
+    <div class="lgrid" style="margin-top:22px">
+      <ul class="crules">
+        <li style="--c:var(--do)"><b>The debt has real arithmetic.</b>A lifetime of hard work clears about one lifetime of karmic debt. Devote yourself wholly and singularly to the task and you might clear two. The Thorburn inheritance runs to <i>nearly seven lifetimes worth of unpaid karmic balance</i> — a sum stated precisely so you can work out that it cannot be paid.</li>
+        <li style="--c:var(--xc)"><b>It descends, and generations can lose ground.</b>Debt passes to children, who may add to it. <i>Perhaps two generations improve matters, working it off, and then the third undoes their hard work and adds more to the burden.</i></li>
+        <li style="--c:var(--se)"><b>Dying is a partial payment.</b>An heir who dies absorbs some of the backlash and passes the baton on: each one takes a share of the brunt until somebody finds their footing and carries on. Which makes a family a buffer stack, and makes the plan’s stated risk — wiping out the family altogether — a pricing decision.</li>
+      </ul>
+      <div class="seat" style="margin-top:0">
+        <b>The scale has a cliff at both ends.</b>
+        <p>The toy above tilts between what you owe and what you are owed, which implies one bad end and one good one. Canon disagrees. Asked whether a practitioner can run a <i>surplus</i>, the lawyers say you can, and that it is <i>equally problematic, in many ways</i>: such people find life conspires to do them well, all of it <i>leading up to a moment where an opportunistic Other manages to work around this good fortune and brings about their downfall.</i></p>
+        <p>A creditor in good standing is a target. Balance is not the midpoint between two outcomes; it is the only place on the beam that is not a drop.</p>
+      </div>
+    </div>
+    <p class="note">All of the above is serial text: Pact 1.3 for the letter, Pact 2.4 for the arithmetic, the descent, the baton and the surplus.</p>
   </div>
 </section>
 </details>
-<details class="fn" id="fn-claim"><summary><span class="fnn">12</span><span class="fnx"><span class="fnt">Claim: who holds the rights</span><span class="fnh">The second set of books: who owns what, and who saw it happen.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-play"><summary><span class="fnn">16</span><span class="fnx"><span class="fnt">Playing the ledger</span><span class="fnh">Karma is a market. Here is the trade, in five steps.</span></span><span class="fng fng-play">a play</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band" id="play">
+  <div class="wrap">
+    <h2>Playing the ledger</h2>
+    <div class="wq"><p>And if I contrived to get them to punish me for a crime I didn’t commit? Get an order of execution against myself?</p><cite>Blake Thorburn, about ninety seconds after being told the rules — Pact 2.4</cite></div>
+    <p class="lede">Everything else on this page treats the bill as something that happens to you. It is also an instrument you can trade in, and the rate is published. This is the one section where the practitioner is not the payer but the broker — and it runs at the scale of a town, not a spell.</p>
+    <ol class="play">
+      <li><b>Learn the exchange rate.</b>Wrongs between individuals clear at roughly face value. A wrong done to you by <i>the community</i> does not: in the lawyers’ words, if the community acts against you and it is unjust, there is imbalance, and <i>this weighs heavier than matters between individuals</i>. Injustice is priced by how many people are implicated in it.</li>
+      <li><b>Note that the universe pays out on imbalance, not on sympathy.</b>Nobody has to believe you. Nothing has to feel sorry for you. The books record that a crowd did a wrong thing to one person, and the books are what the spirits read.</li>
+      <li><b>Arrange to be wronged.</b>Not endure a wrong — <i>arrange</i> one. Get a council to move against you on a charge that will not hold. The more formal the proceeding and the more hands on it, the larger the entry.</li>
+      <li><b>Survive the collection.</b>This is the step that kills people. The payout arrives as backlash against everyone who took part, and you are standing in the middle of it, having just antagonised a body that holds the power to convene.</li>
+      <li><b>Ride it.</b>The lawyers put the ceiling plainly: clever individuals with some knowledge of how to use and manipulate karma could theoretically <i>survive and ride the backlash to a position at the top</i>.</li>
+    </ol>
+    <div class="seat">
+      <b>Why this is not a loophole.</b>
+      <p>The ledger has no concept of your intent, which is what makes the trade possible and what makes it dangerous. It will not notice that you engineered the injustice; it also will not grade you kindly for being clever. You are not cheating the system, you are using it as designed, at the one point where its indifference happens to favour you.</p>
+      <p>And the same indifference runs the other way, which is the heart of this page: the spirits do not ask who deserved the bill, only whose name is on it.</p>
+    </div>
+    <p class="at" style="margin-top:18px"><b>At the table.</b> This is a heist, and it is a good one. Give the players the rate and let them work it out. The pleasure is in step four, where the plan is sound, the trial is going well, and the backlash has to land on somebody standing nearby.</p>
+    <p class="note">All quotations are serial text, Pact 2.4. The five-step framing is mine; canon gives the rate, the ceiling and Blake’s immediate attempt to work it, not a procedure.</p>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-claim"><summary><span class="fnn">17</span><span class="fnx"><span class="fnt">Claim: who holds the rights</span><span class="fnh">The register of title: who owns what, and who saw it happen.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="claim">
   <div class="wrap">
     <h2>Claim: who holds the rights</h2>
-    <p class="lede">Alongside the karma ledger runs a second set of books: who owns what, who may enter where, and who saw it happen. In Pale, ownership comes in degrees, and a word given at a doorway can be the whole price.</p>
+    <p class="lede">Alongside the karma ledger runs a register of title: who owns what, who may enter where, and who saw it happen. In Pale, ownership comes in degrees, and a word given at a doorway can be the whole price.</p>
     <div class="lgrid">
       <div>
         <h3 style="margin-bottom:12px">Lifelines</h3>
@@ -1023,10 +1335,10 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-places"><summary><span class="fnn">13</span><span class="fnx"><span class="fnt">Places that keep books</span><span class="fnh">Knots and seats: places that become what flows through them.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-places"><summary><span class="fnn">18</span><span class="fnx"><span class="fnt">Places that keep score</span><span class="fnh">Knots and seats: places that become what flows through them.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="places">
   <div class="wrap">
-    <h2>Places that keep books</h2>
+    <h2>Places that keep score</h2>
     <p class="lede">Between the diffuse crowd and the council sits a creditor the wheel leaves out: the place. A knot is a place where things flow in and out. The balance of that flow decides what it becomes, and the residents who stay make it more so.</p>
     <div class="kwrap2">
       <div class="kfig"><svg viewBox="0 0 520 260" id="ksv" role="img" aria-label="A basin in the ground with an inflow arrow on the left and an outflow arrow on the right. The level in the basin rises or falls with the balance of the flow, and its colour shows what is pooling there."><defs><linearGradient id="kgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3150"/><stop offset="1" stop-color="#16121f"/></linearGradient><marker id="kahi" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ex)"/></marker><marker id="kaho" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--xc)"/></marker></defs><path class="gnd" d="M0 120 L120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 L520 120 L520 260 L0 260 Z"/><path d="M0 160 L150 160 M370 160 L520 160 M0 200 L170 200 M350 200 L520 200" stroke="#4a4060" stroke-width="1.5" stroke-dasharray="1 7"/><clipPath id="kclip"><path d="M120 120 C170 120 180 236 260 236 C340 236 350 120 400 120 Z"/></clipPath><rect id="kpool" clip-path="url(#kclip)" x="0" y="236" width="520" height="40" style="transition:y .5s"/><path class="arr" id="kin" style="stroke:var(--ex)" d="M20 70 C70 70 110 80 150 128" marker-end="url(#kahi)"/><path class="arr" id="kout" style="stroke:var(--xc)" d="M370 128 C410 80 450 70 500 70" marker-end="url(#kaho)"/></svg></div>
@@ -1039,29 +1351,106 @@ details.fn[open]>section{animation:fnin .45s ease-out}
       </div>
     </div>
     <div class="seat"><b>Seats are pre-funded accounts.</b><p>Excess power sinks into a depression and fills it, making something like a demesne. A judge's seat is a depression dug in advance, and karma cooperates with whoever sits in it. An office is a store of power that pays its holder.</p></div>
-    <p class="note">Knot states and the seat idea come from a reader's transcript. The reader's source puts about three in four knots on the way to the noose. Thresholds in the prototype are mine.</p>
+    <p class="note">The knot states, the 75% figure, the seat idea and the Forsworn inverse are all Zed and Jessica's notes in Pale 12.7, read through a reader's transcript of the handwritten pages. Thresholds in the prototype are mine.</p>
+    <h3 style="margin-top:28px">Four ways a knot goes bad</h3>
+    <p>The toy reads the flow. Zed’s field taxonomy names where it ends up, and the shape is one you have already met: it is the Hollow and Rapacious split, applied to a place instead of a person.</p>
+    <div class="scroll"><table class="btab"><tbody>
+      <tr><th>The Knotted Noose</th><td>Good bails out, bad floods in, life becomes unsustainable and the humans leave. Zed puts <b>about 75% of the knots a practitioner deals with</b> on this road. His recommendation is to get the innocents out and let it burn.</td></tr>
+      <tr><th>Inversion</th><td>The place is strong enough to resist the pressure, so the pressure goes in, across, down or up instead. Things flip around, and it becomes a collection point for the Aware, the half-Other and those who fall through the cracks.</td></tr>
+      <tr><th>Primed Knot</th><td>High influx, not enough venting. A pressure cooker: either something goes badly wrong, or it digs its own depression and expands. Often both.</td></tr>
+      <tr><th>Hollow Knot</th><td>High outflow, nothing coming in. The area is drained of spirit and karma, and so are the residents, who become shells or worse. <i>Those places where there’s no life, joy, or hope, just going through the motions.</i></td></tr>
+    </tbody></table></div>
+    <p class="note">Knots are also harder to reach the worse they get, by the same mechanism that keeps the Innocent innocent: bad luck accumulates around anyone trying to get in. And they filter by mindset. A child with a terminal illness may find it easy to reach the place where nobody dies — and if he comes to terms with his mortality he might find his way out, <i>or he might get offed, like how Peter Pan apparently killed the kids in Neverland who grew up</i>.</p>
+    <div class="seat">
+      <b>The same geometry, with the sign flipped.</b>
+      <p>Power has weight, and the ground dips under it; a depression is that dip, and a judge’s seat is one dug in advance. The inverse exists. The very powerless have trouble affecting the world or establishing any presence at all — <i>Forsworn and Cherrypops especially</i>.</p>
+      <p>So the ledger and the map are one machine after all. A seat is a hole the world has agreed to let you fill. Being Forsworn is the same hole, pointing the wrong way: you push, and the ground does not take the impression.</p>
+    </div>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-realms"><summary><span class="fnn">19</span><span class="fnx"><span class="fnt">How power bends a place</span><span class="fnh">Power has weight. The ground dips, the dip fills, and then the place starts choosing.</span></span><span class="fng fng-diagram">diagram</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band" id="realms">
+  <div class="wrap">
+    <h2>How power bends a place</h2>
+    <p class="lede">A knot and a judge’s seat look like different subjects. They are the same subject at two stages. Power is not weightless: where it gathers, the world sags under it, and once there is a sag, things run downhill into it. After that the hollow is no longer a side effect — it is a participant, and it starts deciding what may come in.</p>
+    <div class="scroll"><svg class="terr" viewBox="0 0 880 270" role="img" aria-label="A cross-section of ground in five stages: flat; sagging under a weight pressing from above; the sag filled with pooled power; a deeper basin with power collecting in it and more running down the slope; and finally a basin cut in advance with a seat standing in it, already full."><path class="tsky" d="M0,0 L880,0 L880,124 L0,124 Z"/><path class="tgnd" d="M0,124 L150,124 L202,124 C234,124 228,150 264,150 C300,150 294,124 326,124 L378,124 C410,124 404,178 440,178 C476,178 470,124 502,124 L554,124 C586,124 580,210 616,210 C652,210 646,124 678,124 L730,124 C762,124 756,210 792,210 C828,210 822,124 854,124 L880,124 L880,270 L0,270 Z"/><path class="tfill" d="M390,156 C406,156 404,178 440,178 C476,178 474,156 490,156 Z"/><path class="tfill" d="M566,166 C582,166 580,210 616,210 C652,210 650,166 666,166 Z"/><path class="tfill" d="M742,160 C758,160 756,210 792,210 C828,210 826,160 842,160 Z"/><g class="tw"><circle class="tmass" cx="264" cy="86" r="15"/><path class="tarr" d="M264,56 L264,70"/><path class="tarr" d="M242,62 L242,74"/><path class="tarr" d="M286,62 L286,74"/></g><circle class="tmass" cx="440" cy="168" r="11"/><circle class="tmass" cx="600" cy="198" r="8"/><circle class="tmass" cx="630" cy="202" r="10"/><path class="tarr2" d="M550,70 C576,80 586,100 596,184"/><g class="tseat"><path d="M776,204 L776,176 L808,176 L808,204"/><path d="M776,176 L776,156 L788,156"/></g><path class="tline" d="M0,124 L150,124 L202,124 C234,124 228,150 264,150 C300,150 294,124 326,124 L378,124 C410,124 404,178 440,178 C476,178 470,124 502,124 L554,124 C586,124 580,210 616,210 C652,210 646,124 678,124 L730,124 C762,124 756,210 792,210 C828,210 822,124 854,124 L880,124"/><text class="tt1" x="88" y="238" text-anchor="middle">FLAT</text><text class="tt2" x="88" y="256" text-anchor="middle">nothing is happening</text><text class="tt1" x="264" y="238" text-anchor="middle">WEIGHT</text><text class="tt2" x="264" y="256" text-anchor="middle">power presses down</text><text class="tt1" x="440" y="238" text-anchor="middle">POOL</text><text class="tt2" x="440" y="256" text-anchor="middle">the dip fills</text><text class="tt1" x="616" y="238" text-anchor="middle">BASIN</text><text class="tt2" x="616" y="256" text-anchor="middle">it behaves like a place</text><text class="tt1" x="792" y="238" text-anchor="middle">SEAT</text><text class="tt2" x="792" y="256" text-anchor="middle">a dip cut in advance</text></svg></div>
+    <div class="tway">
+      <div>
+        <h3>Power shapes the place</h3>
+        <ul class="crules" style="margin-top:12px">
+          <li style="--c:var(--ex)"><b>It has weight.</b>Canon’s own image, not mine: the ground dips under the weight of what you are carrying. Enough presence in one spot and the world is measurably lower there.</li>
+          <li style="--c:var(--ex)"><b>The dip fills.</b>Excess power sinks into a depression and pools, and a filled depression starts behaving like a demesne — a place made of what went into it.</li>
+          <li style="--c:var(--ex)"><b>You can dig one first.</b>This is what a judge’s seat <i>is</i>: a depression cut in advance, with an arrangement already in place so that karma and the spirits cooperate with whoever sits in it. An office is a store of power that pays its holder. You do not become powerful and then take the seat; you take the seat and the hollow does the rest.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The place shapes the power</h3>
+        <ul class="crules" style="margin-top:12px">
+          <li style="--c:var(--xc)"><b>It becomes what runs into it.</b>Kind things in, kind place. Predators in, a trap. And the residents who stay make it more so — the pool is not neutral about its contents.</li>
+          <li style="--c:var(--xc)"><b>It controls the door.</b>The worse a knot gets, the harder it is to reach, by the same mechanism that keeps the Innocent innocent: bad luck gathers around anyone trying to get in. Car accidents, lightning, strangers picking fights.</li>
+          <li style="--c:var(--xc)"><b>It selects by who you are.</b>Not just whether you may enter — <i>which</i> people the door opens for. A child with a terminal illness may find it easy to reach the place where nobody dies, and may not be able to leave once he has made peace with dying.</li>
+          <li style="--c:var(--xc)"><b>It can hold title to a person.</b>The deepest version. A place that made you keeps a claim on you: <i>wherever you came from, the place probably has a hold on you. It’ll take either of you back if it gets the chance.</i> Blake works out the rest himself — the behaviour that let him survive out of the Drains was behaviour the Drains wanted, so he had never left at all.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="seat" style="margin-top:24px">
+      <b>So it is a loop, and that is the whole idea.</b>
+      <p>Power pools, the pool becomes a place, the place decides what is allowed to run into it, and what runs in deepens the pool. Every stage of the diagram above is caused by the one before it and feeds the one before it. A realm is not scenery that happens to contain magic; it is magic that has been standing still long enough to acquire a shape and an opinion.</p>
+      <p>Which is why the wheel leaves a creditor out. <a class="deep" href="#places">Places that keep score</a> treats the place as a ledger; this is the mechanism that gives it one.</p>
+    </div>
+    <div class="seat" style="margin-top:16px">
+      <b>And the same geometry runs backwards.</b>
+      <p>If power dips the ground, powerlessness is the absence of a dip — and canon says so directly: the very powerless have trouble affecting the world or establishing any presence at all, <i>Forsworn and Cherrypops especially</i>. A seat is a hollow the world has agreed to let you fill. Being Forsworn is the same hollow inverted: you press, and nothing gives.</p>
+      <p>Which makes one career in Pale read as a single mechanical joke: a man with no ability to make a dent in the world ends up occupying the largest pre-cut dent there is.</p>
+    </div>
+    <h3 style="margin-top:36px">Kinds of realm, and which choice each one rewrites</h3>
+    <p>Realms are not interchangeable scenery with different weather. Each does something specific to what enters it — some <b>build up</b>, some <b>break down</b>, some <b>convert</b> — and each reaches into the four choices on the spine and overwrites one of them. That is what makes a place a creditor rather than a backdrop.</p>
+    <div class="scroll"><table class="btab rtab"><thead><tr><th>Realm</th><th>What it does to what enters</th><th>Which choice it rewrites</th></tr></thead><tbody>
+      <tr><th>Demesne</th><td><b class="bu">Builds up.</b> Made out of your own inner self, and it grows — though each expansion returns less than the last.</td><td><b>Stance.</b> Home ground: you may break your own rules there, and the place absorbs the cost. Also the place where a refuge can quietly become a jail.</td></tr>
+      <tr><th>Seat, or office</th><td><b class="bu">Builds up, in advance.</b> A dip cut before anyone sits in it, already full.</td><td><b>Currency.</b> The bill is pre-paid by the arrangement. Karma cooperates with the holder, so the holder spends less of themselves than their power suggests.</td></tr>
+      <tr><th>A kindly knot</th><td><b class="bu">Builds up.</b> Good things flow in, the residents who stay make it more so, and it compounds.</td><td><b>Source.</b> It changes who is available to deal with at all — the crowd on the other side of your working is a friendlier crowd.</td></tr>
+      <tr><th>Primed knot</th><td><b class="cv">Accumulates past capacity.</b> High influx, not enough venting. A pressure cooker.</td><td><b>Consequence.</b> Timing, specifically: it either goes badly wrong or digs its own depression and expands. Usually both, in that order.</td></tr>
+      <tr><th>Knotted noose</th><td><b class="bd">Breaks down.</b> The good bails out, the bad floods in, life stops being sustainable and the people leave. Roughly three in four knots end here.</td><td><b>Source.</b> Same pillar as the kindly knot, pointed the other way: what is left to deal with is only the things that thrive on this.</td></tr>
+      <tr><th>Hollow knot</th><td><b class="bd">Breaks down.</b> High outflow, nothing coming in. The place is drained of spirit and karma, and so are the inhabitants, who become shells.</td><td><b>Currency.</b> Residents pay Self simply by living there. The Hollow and Rapacious split, applied to geography instead of people.</td></tr>
+      <tr><th>Inversion</th><td><b class="cv">Converts.</b> The place is strong enough to resist the pressure, so the pressure goes in, across, down or up. Things flip around.</td><td><b>Form.</b> What a working even <i>is</i> changes here. It becomes a collection point for the Aware, the half-Other and those who fall through the cracks.</td></tr>
+      <tr><th>A Path, while it lasts</th><td><b class="cv">Trades, and wears out.</b> Run it often enough and it stops being Lost and comes back down to Earth — and the family running it stop being Finders.</td><td><b>Currency.</b> It pays in treasure and abilities, and bills you in the growth you skipped. The resource it spends is partly you.</td></tr>
+      <tr><th>The Drains, and the Abyss</th><td><b class="bd">Breaks down, and keeps the pieces.</b> Things that fall through are ground down, and what comes back out came back changed.</td><td><b>All four, plus title.</b> It rewrites who you are dealing with, how, in what, and what it makes of you — then keeps a claim on whatever it made.</td></tr>
+    </tbody></table></div>
+    <p class="note">One more thing a knot does, which belongs under <b>Form</b>: Zed’s notes argue that a knot generates its own constant local rules, the way an aerofoil generates lift — not rules imported from outside, but regularities the place manufactures by being shaped the way it is. Which is the loop again, one level up: a place deep enough to pool power starts legislating.</p>
+    <p class="note">The weight-and-dip image, depressions, the seat arrangement, the access protections, the mindset filter, the four knot states, the 75% figure, the rule-generating analogy and the Forsworn inverse are all Zed and Jessica’s notes in Pale 12.7, read through a reader’s transcript of the handwritten pages. The Path wearing out is the Pale 9.3 transcript; the Abyss keeping a claim on what it made is serial text, Pact 10.2. Reading the two directions as one feedback loop, and sorting realms by build-up, break-down and convert against the four choices, are both mine.</p>
+  </div>
+</section>
+</details>
+<details class="fn" id="fn-enforce"><summary><span class="fnn">20</span><span class="fnx"><span class="fnt">Who enforces the bill</span><span class="fnh">Physics or a police force: the axis the wheel leaves out.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<section class="band" id="enforce">
+  <div class="wrap">
+    <h2>Who enforces the bill</h2>
+    <p class="lede">The wheel says who is owed and how you deal with them. It does not say who makes you pay. Two stories can sit in the same quadrant and feel nothing alike: one where the bill is arithmetic, one where it is a court with officers and a sword. Wildbow’s answer turns out to be a third thing, and the third thing is the interesting one.</p>
+    <ul class="crules">
+      <li style="--c:var(--ex)"><b>Arithmetic collects by itself, and collects quietly.</b>Karma needs no officer. The spirits keep the books, the price arrives as bad luck, and nothing ever decided to punish you. It is also deliberately covert, and for exactly the reason the police force exists — to keep the Innocent from noticing. The lawyers are explicit: it would raise suspicion and disrupt the smooth operation of things <i>if every coin you flipped turned up with the unwanted side, if every corner held an enemy</i>. The masquerade is why your luck curdles subtly rather than all at once.</li>
+      <li style="--c:var(--do)"><b>A police force decides whether to collect.</b>The Dresden Files runs much of the same magic through the White Council’s Laws. Breaking one is not metabolically expensive; it is a capital charge, investigated and carried out by the Wardens. The cost is real but discretionary, and it depends on evidence, jurisdiction, who is watching and who likes you.</li>
+      <li style="--c:var(--xc)"><b>The judges are arithmetic with an officer seated inside it.</b>It is tempting to say karma is the physics and the judges are the police. Canon resists that. A judge’s seat is a depression dug in advance, so karma cooperates with whoever sits in it, and their reach is reported as largely unconscious and automatic: the Carmine was nowhere near the making of the Hungry Choir and could still have shaped how it came out, because it happened inside her territory. Four seats, over a stretch of western Ontario and eastern Manitoba. An officer who tilts outcomes while absent, and without deciding to, is not a police force and is not physics either.</li>
+      <li style="--c:var(--st)"><b>Most of the enforcement is just old custom that set.</b>The best answer to who makes you pay may be that nobody does, any more. On the obligation you take on by awakening someone: <i>It started as an ethic; you don’t initiate someone into this world without teaching them the proper way things are done. That ethic became a rule, and the rule became a part of the fabric of things.</i> In this setting norms calcify into physics. What began as a manner ends as a law of nature, still shaped like a manner — which is why so many of the prices on this page are enforced by etiquette.</li>
+      <li style="--c:var(--do)" class="xtra"><b>They fail in opposite directions.</b>Arithmetic cannot be escaped, but it can be counted, hedged and planned around. Policing can be evaded, bribed, outvoted or appealed, which makes it survivable and far less predictable. A practitioner who has only ever faced one is badly prepared for the other.</li>
+      <li style="--c:var(--se)"><b>At the table.</b>Decide this before the first session, because it sets what players actually fear. Arithmetic wants a visible meter: Stress, a pool, a Barometer. A police force wants a faction with a docket, a response time and uneven attention. Most tables that feel toothless have chosen policing and then forgotten to staff it.</li>
+    </ul>
+    <div class="ivs" aria-label="Where enforcement sits in several systems">
+      <div class="ivh">Where the enforcement sits<small>the same bill, a different collector</small></div>
+      <div class="iv2"><b>Pale’s karma</b><span>arithmetic, no officer</span><em>luck curdles</em></div>
+      <div class="iv2"><b>Pale’s judges</b><span>a seat karma obeys</span><em>tilted, while absent</em></div>
+      <div class="iv2"><b>The White Council</b><span>a court, with Wardens</span><em>the sword, if caught</em></div>
+      <div class="iv2"><b>A paladin’s oath</b><span>arithmetic, by the cause</span><em>the Oathbreaker</em></div>
+      <div class="iv2"><b>The Imperium</b><span>a court, with Black Ships</span><em>sanctioned, or taken</em></div>
+    </div>
+    <p class="note">The split between arithmetic and policing is mine, and the hybrid is where canon actually sits; the wheel as drawn has no axis for any of it. Karma’s covertness, the awakener’s obligation and the shelving of execution law are Pact 2.4; the judges’ automatic reach is a reader’s transcript of Pale 12.7. Dresden’s Laws and the Wardens are named from the novels from memory, without citations: check them before relying on the wording.</p>
+    <div class="wq"><p>Executions are a formalization of what we just talked about. You’ll find more on them in books relating to karmic debt and the manipulation thereof.</p><cite>Ms. Lewis, on where the death penalty is shelved — Pact 2.4</cite></div>
+    <p class="note">Which is the joke and the mechanism at once. The practitioner death penalty is not a separate legal system. It is karma with paperwork on top, filed under how to game karma.</p>
   </div>
 </section>
 </details>
 <p class="fgl">At your table</p>
-<details class="fn" id="fn-system"><summary><span class="fnn">14</span><span class="fnx"><span class="fnt">The system in one line</span><span class="fnh">The whole framework as one chain of four choices. Follow an example across.</span></span><span class="fng fng-toy">toy</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-<section class="band" id="system">
-  <div class="wrap">
-    <h2>The system in one line</h2>
-    <p class="lede">Everything on this page hangs off one chain. A practice is four choices, and the choices decide how it fails. Pick an example and follow it across.</p>
-    <div class="sysx" id="sysx"></div>
-    <div class="sys" id="sys">
-      <div class="sy"><span class="n">Choice 1</span><h3>Source</h3><p class="qq">Who is on the other side?</p><div class="cs" data-k="1"></div><p class="at">The wheel's vertical axis, and the coordination ladder</p></div>
-      <div class="sy"><span class="n">Choice 2</span><h3>Stance</h3><p class="qq">How do you get it to pay?</p><div class="cs" data-k="2"></div><p class="at">The wheel's horizontal axis, and the steward's loop</p></div>
-      <div class="sy"><span class="n">Choice 3</span><h3>Currency</h3><p class="qq">What is the bill written in?</p><div class="cs" data-k="3"></div><p class="at">The ledgers, and what gets spent</p></div>
-      <div class="sy"><span class="n">Choice 4</span><h3>Form</h3><p class="qq">What is the working made of?</p><div class="cs" data-k="4"></div><p class="fm" id="sysfm" style="margin-top:8px"></p><p class="at">Reading Wildbow's grid</p></div>
-      <div class="sy last"><span class="n">Result</span><h3>Consequence</h3><p class="qq">How does it fail?</p><div class="cs" data-k="5"></div><p class="at">How each region fails</p></div>
-    </div>
-    <p class="sysout" id="sysout" aria-live="polite"></p>
-  </div>
-</section>
-</details>
-<details class="fn" id="fn-translate"><summary><span class="fnn">15</span><span class="fnx"><span class="fnt">At the table</span><span class="fnh">Each principle beside its nearest rule in D&amp;D 5e and Daggerheart.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-translate"><summary><span class="fnn">21</span><span class="fnx"><span class="fnt">At the table</span><span class="fnh">Each principle beside its nearest rule in D&amp;D 5e and Daggerheart.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="translate">
   <div class="wrap">
     <h2>At the table</h2>
@@ -1079,7 +1468,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
         <tr><td>Shared bonds</td><td>Familiar, both ways</td><td>Find Familiar; Pact of the Chain</td><td>The Beastbound ranger's companion</td></tr>
         <tr><td>Domination gets revenge</td><td>Bindings, Clotted, the Glazed</td><td>Planar Binding; nothing for after it ends <span class="tg">add</span></td><td>An adversary's Fear moves, aimed at the binder <span class="tg">add</span></td></tr>
         <tr><td>Oaths and the ledger</td><td>Karma, Forsworn, Gainsaid</td><td>Paladin oaths and the Oathbreaker</td><td>Hope as favour; nothing for breaking your word <span class="tg">add</span></td></tr>
-        <tr><td>Places keep books</td><td>Knots, depressions, demesnes</td><td>Hallow; Ravenloft's domains</td><td>Environments with their own Fear features</td></tr>
+        <tr><td>Places keep score</td><td>Knots, depressions, demesnes</td><td>Hallow; Ravenloft's domains</td><td>Environments with their own Fear features</td></tr>
       </tbody>
     </table>
     </div>
@@ -1087,7 +1476,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-dnd"><summary><span class="fnn">16</span><span class="fnx"><span class="fnt">D&amp;D already does this</span><span class="fnh">Counterparts from D&amp;D’s own history.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-dnd"><summary><span class="fnn">22</span><span class="fnx"><span class="fnt">D&amp;D already does this</span><span class="fnh">Counterparts from D&amp;D’s own history.</span></span><span class="fng fng-notes">notes</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band dnd" id="dnd">
   <div class="wrap">
     <h2>D&amp;D already does this</h2>
@@ -1098,13 +1487,15 @@ details.fn[open]>section{animation:fnin .45s ease-out}
   </div>
 </section>
 </details>
-<details class="fn" id="fn-grid"><summary><span class="fnn">17</span><span class="fnx"><span class="fnt">Reading Wildbow’s grid</span><span class="fnh">Pact Dice’s practice grid, re-read through the four choices.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<details class="fn" id="fn-grid"><summary><span class="fnn">23</span><span class="fnx"><span class="fnt">Reading Wildbow’s grid</span><span class="fnh">Pact Dice’s practice grid, re-read through the four choices.</span></span><span class="fng fng-table">table</span><svg class="fnv" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7 L9 12 L14 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
 <section class="band alt" id="grid">
   <div class="wrap">
     <h2>Reading Wildbow's grid</h2>
     <p class="lede">Pact Dice sorts every practice by a column and a row. Tag each heading with the choice it really answers, and you can see why his grid overlaps with itself: Source shows up on both sides, and Stance and Currency each get one heading. He says himself that row versus column barely matters.</p>
     <div class="wgr"><span>Columns</span><div><span class="wg2"><b>Conflict</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Deals</b><em class="lk" style="--c:var(--xc)">Stance</em></span><span class="wg2"><b>Visceral</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Immaterial</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Divine</b><em class="lk" style="--c:var(--ex)">Source</em></span></div><span>Rows</span><div><span class="wg2"><b>Conjure</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Prices</b><em class="lk" style="--c:var(--do)">Currency</em></span><span class="wg2"><b>Tools</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Realms</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Interact</b><em class="lk" style="--c:var(--ex)">Source</em></span><span class="wg2"><b>Lore</b><em class="lk" style="--c:var(--se)">Form</em></span><span class="wg2"><b>Protect</b><em class="lk" style="--c:var(--se)">Form</em></span></div></div>
     <p class="note">The tags are my reading of his definitions. Lore as Form and Interact as Source are the most arguable.</p>
+    <div class="wq" style="margin-top:22px"><p>Classifying Others is a dangerous thing. Better to call them what they are.</p><cite>Laird Behaim — Pact 1.5</cite></div>
+    <p class="note">Said about two Others, by a man who would know, and pointed squarely at everything above. A grid is a tool for thinking and a way of being wrong confidently. The wheel on this page sorts practices by what they cost, which is a real property; it does not tell you what any particular thing <i>is</i>, and the moment it starts to feel like it does, put it down.</p>
     <a class="xl" href="https://claude.ai/artifact/2MzEUk74f8LGza73TRSM4t">Open the practice explorer: all 383 named practices on his grid</a>
   </div>
 </section>
@@ -1531,7 +1922,7 @@ details.fn[open]>section{animation:fnin .45s ease-out}
 .iv2{padding:10px 18px 16px;display:flex;flex-direction:column;gap:2px;border-left:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
 .iv2:nth-child(2){border-left:0}
 .iv2 b{font-size:16px}.iv2 span{font-size:14px;opacity:.75}.iv2 em{font-style:normal;font-size:13.5px;font-weight:700;margin-top:4px;color:color-mix(in srgb,var(--xc) 70%,var(--bg))}
-.js .dnd:not(.in) .dc{opacity:0;transform:translateY(16px)}
+.js .dnd:not(.in) .dc,.js #beyond:not(.in) .dc{opacity:0;transform:translateY(16px)}
 @media(max-width:700px){.ivs{grid-template-columns:repeat(2,minmax(0,1fr))}.iv2:nth-child(4){border-left:0}}
 </style>
 <style>
@@ -1604,7 +1995,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     root.addEventListener('focusin',e=>{const t=e.target.closest(sel);if(!t)return;const [x,y]=atEl(t);showTip(html(t),x,y)});
     root.addEventListener('focusout',e=>{if(e.target.closest(sel)){pinned=null;hideTip()}});
   };
-  document.addEventListener('click',e=>{if(!e.target.closest('.dt,.d,.tt')){pinned=null;tip.classList.remove('on')}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.dt,.d,.tt,.q2')){pinned=null;tip.classList.remove('on')}});
   addEventListener('scroll',()=>{pinned=null;tip.classList.remove('on')},{passive:true});
 
   const G={"Base grid":[["War Magic"],["Summoner"],["Elemental"],["Necromancer"],["Evangelist"],["Harbinger"],["Host"],["Blood"],["Heartless"],["Cultist"],["Goblin"],["Sympath"],["Collector"],["Luck"],["Chosen"],["Scourge"],["Nomad/City"],["Technomancer"],["Astrology"],["Draoidhe"],["Oni"],["Faerie"],["Enchant"],["Finder/Chaos"],["Shaman"],["Heroic"],["Binding"],["Alchemy"],["Augury"],["Priest"],["Ogre"],["Seals"],["Wards"],["Chrono"],["Law"]],"Spirits":[[],[],[],["Spirit Breather"],["Psychopomp"],[],[],[],["Channeler"],["Sacrificial Adept"],[],[],[],["Spiritwielder"],["Fetishist"],[],[],[],["Astral Traveler"],["Dweller in Spirit"],[],[],[],["Muse"],["Oracle"],[],[],[],["Spirit Doctor"],["Umbral Consul"],[],[],[],["Tattooed"],["Totemist"]],"Elemental":[["8 Corner Adept"],["Rudite"],["Transfigurist"],["Brainstormer"],["Djinkissed"],["Brassheart"],[],["Cataclyst"],[],[],["Elemental Jar"],[],["Kindler"],[],[],["Storm Chaser"],["Mayeure"],["Coercere"],["Slip"],["Stormsheart"],["Rustbelter"],[],["Shockjack"],[],[],["Greatspark"],[],["Principium"],[],[],["Ogre Magi"],[],["Gaian"],[],[]],"Faerie":[[],["Glamour Aesthete"],[],[],[],[],["Beguiled"],[],[],[],[],["Court Connoisseur"],[],[],[],[],["Court Ambassador"],[],[],[],["Fae Duelist"],["Fae Mage"],["Summer Child"],["Thistlewitch"],["Winter Graced"],[],["Strange Spymaster"],[],[],[],[],["Court Consort"],[],[],[]],"Warrens":[["Gang Slanger"],[],["Dumpster Divers"],[],[],["Goblin Gamer"],[],["Wound Licker"],[],[],["Fleshbinder"],["Warrens Whip"],["Chiurgeon","Slapdash"],["Assclowns"],["Killionaire"],["Gore Runner"],[],["Fomorite"],["Bogdown Witch"],[],["Namecaller"],["Brown Crowns"],["Warrens Runner","Smellamentalist"],["Namecaller"],["Argumancer"],["Warrens Ranger"],[],["Weirdo"],[],[],["Scarred"],[],["Nardbody"],[],[]],"Worship":[["Zealot"],["Herald"],["Begetter"],["Deceiver"],["Evangelist"],["Harbinger"],[],[],[],["Cultist"],[],[],[],[],["Chosen"],[],[],[],[],["Caller/Draoidhe"],[],[],[],[],["Prophets"],[],[],[],[],["Priest, Docent"],["Monk"],["Tender"],["Vessel"],["Mourner"],["Demigod"]],"Ruins":[[],["Ghost Caller"],[],["Echoist"],[],[],[],[],["Haunted"],[],[],[],["Corpsestitcher"],["Gravedigger"],["Embalmer"],[],[],[],["Ruins Delver"],[],[],[],[],["Shadowright"],[],[],[],[],["Bygone"],[],[],[],[],["Deathwarden"],[]],"Incarnations":[[],[],[],["Author of Omens"],["Arbitrator"],[],[],[],["Yoked"],["Fugitive"],[],[],[],["Burdened"],["Tanner"],[],[],[],["Apple Eater"],["Pillar Climber"],[],[],[],["Emissary"],["Ominous"],[],[],[],["Ritual Inc. Pract'r."],["Pry"],["Immortal Warrior"],["Contestant"],["Badge of Office"],["Incarnate"],["Inevitable"]],"Alchemy":[[],[],["Genesis"],[],[],[],[],["Hyde"],[],[],["Gallipot"],["Dealer"],["Chiurgeon"],["Phantasmanaut"],["Conceptor"],[],[],["Infusion"],[],["Extractor"],["Blighter"],["Maquillage"],["Glazier"],["Asphyxiant"],[],[],[],["Classic Alchemist","Principium"],[],[],["Muckamuck"],[],["Lazarus"],[],[]],"Hollow":[[],[],[],[],[],["Deathless","Wolfskin","Harbingers"],["Hosts"],["Deferred","Hyde","Abomination"],["Dream Thief","Masque","Haunted"],["Cloistered","Penitent","Cultist"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],"Rapacious":[[],["Wishmaker"],["Bloodied"],["Dream Thief"],[],["Rapparee"],["Envoy","Taker of Names"],["Ritual Killer"],["Proctor"],["Vainglory"],["Madcap"],["Peddler"],["Toymaker"],["Heartfisher","Heartforger"],["Blackforester"],[],["Conductor"],["Keeper"],[],[],["Swipe"],["Maquillage"],["Glazier"],["Cursewright"],["Deimos"],[],["Corruptor"],["Organ Thief"],[],[],[],["Interloper"],[],["Phobos"],[]],"Security":[[],[],["Thornwreath"],[],[],[],[],[],["Baskerville"],[],[],[],["Signetory"],[],[],[],[],[],["Banisher"],[],["Alarum"],["Spellbinder"],["Pin"],["Sweven"],[],[],[],[],[],[],["Monk","Realmswall"],["Censure"],["Destroyer","Conservators"],["Chainer"],["Angsturm"]],"Horror":[[],[],[],["Choir of One"],[],[],["Crossed Fingers"],["Wound Licker"],[],[],[],[],[],[],[],["Nail Biter"],["Right Hand Man"],["Shape Whipper"],["Tearjerkers"],["Upper Hand"],[],["Crossed Fingers"],[],[],[],[],[],[],[],[],["Knuckle Dragger"],["Buttoned Lips"],["Bone Picker"],["Living Soul"],["True Form"]],"Chronicles":[["Banner"],[],["Conspiracist"],["Heterodox"],["Apocryphal"],["Black Sheep"],[],[],[],[],["Keepsake"],[],[],[],[],["Estate"],["City Magic"],[],[],["Historian"],["Troupe"],[],[],["Crest"],[],["Heroic"],["Signatory"],["Exhumed","Excavator"],[],["Inheritor"],["Vigil"],[],[],[],[]],"Knots":[[],[],[],[],[],["Shark"],[],[],["Deadbeat"],[],["Knotted Stave"],["Crossroads Trader"],["Complex Craftsman"],["Cross Gardener"],[],["Knotted Nomad"],["Undercity Thane"],["Fountain Seeker"],["Unraveler"],["Odysseiac"],[],[],[],[],[],["Oddfather"],["Friend of the Valley"],["Crossbreeder"],["Subversive"],["Warped Worshiper"],[],[],["Ageless"],[],["Beyul Protector"]],"Creation":[["Draw"],["Summoner"],["Genesis"],["Insufflate"],["Fountainhead"],[],[],["Promethean Spark"],[],["Usurper"],[],["Delusives"],["Clay Sculptor"],["Heartforger"],["Engraver"],[],[],["Prime Mover"],["Fisher King"],["Demiurge"],[],[],[],[],["Aspirant"],[],[],["Principium"],[],["Docent"],[],[],[],[],["Steward"]],"Magic Items":[[],[],["Flourish"],[],[],[],[],["Irrupter","Swordswallower"],[],[],["Unsheathed","Fleshbinder","Keepsake"],["Hatcher","Peddler","Delusive"],["Craftsman","Collector","Toymaker"],["Suborned","Heartforger"],["Chosen","Grailseeker","Dragonslayer"],[],[],["Fomorite","Relic Alcazarite"],[],[],[],[],["Swordbearer","Vaultbreaker"],[],[],[],[],["Construant"],[],[],[],[],["Conservator","Konchak"],[],[]],"Paths":[[],["Dream Parade"],[],["Whimsy"],[],[],["Chaos Mage"],[],["Lost Soul"],[],[],["Boonkeep"],[],["Dream Gard'r"],[],["Little Wolf"],["Finders"],["Grounded"],["Path Runner","Receiver"],["Founder"],[],["‘Napper"],[],["Wanders"],[],[],["Seeker"],[],["The Curious"],[],[],["Loser"],[],["Transient"],[]],"Law":[[],["Castigator"],[],[],[],[],["Ivory Mask"],[],["Deadbeat"],["Penitent"],[],["Icaruscean"],[],[],["Engraver"],[],["Manuwhiri"],[],[],[],[],["Swordbearer"],[],[],[],["Heroic (variant)"],["Foregone"],["Inculpate"],["Auditor"],["Truenamer"],["Duelists"],["Contestant"],["Vanquisher"],["Agents"],["Law Mage"]],"Scrivening":[[],["Scribbler"],[],[],[],["Harbingers"],["Stigma"],[],[],[],[],["Insignia"],[],[],[],[],["Signposter"],[],[],[],[],["Memetic Pract."],[],[],[],["Mime"],["Scrivener"],["Cicatrix"],["Storytellers"],["Hieroglyph"],[],["Censure"],[],[],[]],"Dolls":[[],[],[],[],[],[],[],[],[],[],["Battle Puppeteer"],["Modeler"],["Toymaker"],["Curse Moppet"],["Engraver"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],"Antediluvian":[["Sonorite"],[],[],[],["Whilom"],["Harbinger"],[],[],[],["Primigenial"],["Fossilized"],[],["Signetory"],[],["Charkh-e-Kuhan"],["Avara"],[],[],[],[],["Ant. Companion"],["Atavistic"],["Sammu"],["Gloaming"],["Cimmerian"],["Antiquarian"],[],[],[],["Truenamer"],["Primal"],["Tremulous"],["Zahr"],["Tattooed"],["Torchbearer"]]};
@@ -1748,6 +2139,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   /* generic hover chips */
   const ttHtml=t=>`<b>${esc(t.dataset.tt)}</b>${t.dataset.ts?`<span class="m">${esc(t.dataset.ts)}</span>`:''}${t.dataset.td?'<br>'+esc(t.dataset.td):''}`;
   bindTips(document.body,'.tt',ttHtml);
+  bindTips(document.body,'.q2',ttHtml);
+  document.body.addEventListener('click',e=>{const t=e.target.closest('.q2');if(!t)return;pinned=t;const [x,y]=atEl(t);showTip(ttHtml(t),x,y);e.stopPropagation()});
   document.body.addEventListener('click',e=>{const t=e.target.closest('.tt');if(!t)return;pinned=t;const [x,y]=atEl(t);showTip(ttHtml(t),x,y);e.stopPropagation()});
 
 
@@ -1777,7 +2170,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   
 
   /* reveal on scroll */
-  const RV=[['.lad2','.mt>i',(el,i)=>Math.floor(i/4)*140+(i%4)*60],['.strata','.sl',(el,i)=>i*140],['.selfx','.bic',(el,i)=>i*90],['.cre','.dv i',(el,i)=>Math.floor(i/4)*120+(i%4)*50],['.dnd','.dc',(el,i)=>i*55],['.bonds','.btab tr',(el,i)=>i*60],['.dg','article',(el,i)=>i*90],['.mx','.mxd',(el,i)=>i*80],['.panels','.panel',(el,i)=>i*140],['.tx','.cl .tt',(el,i)=>i*45],['.cg','.d',(el,i)=>(i*4)%900],['.loop','svg',()=>0]];
+  const RV=[['.lad2','.mt>i',(el,i)=>Math.floor(i/4)*140+(i%4)*60],['.strata','.sl',(el,i)=>i*140],['.selfx','.bic',(el,i)=>i*90],['.cre','.dv i',(el,i)=>Math.floor(i/4)*120+(i%4)*50],['.dnd','.dc',(el,i)=>i*55],['#beyond','.dc',(el,i)=>i*55],['.bonds','.btab tr',(el,i)=>i*60],['.dg','article',(el,i)=>i*90],['.mx','.mxd',(el,i)=>i*80],['.panels','.panel',(el,i)=>i*140],['.tx','.cl .tt',(el,i)=>i*45],['.cg','.d',(el,i)=>(i*4)%900],['.loop','svg',()=>0]];
   const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rio.unobserve(el);
     const r=RV.find(r=>el.matches(r[0]));const kids=[...el.querySelectorAll(r[1])];kids.forEach((k,i)=>k.style.transitionDelay=r[2](k,i)+'ms');
     requestAnimationFrame(()=>el.classList.add('in'));setTimeout(()=>kids.forEach(k=>k.style.transitionDelay=''),2600)})},{threshold:.18});
@@ -1878,6 +2271,19 @@ requestAnimationFrame(f)})();
   let popY=0;btn.addEventListener('click',()=>{popY=scrollY});addEventListener('scroll',()=>{if(!pop.hidden&&Math.abs(scrollY-popY)>160){pop.hidden=true;btn.setAttribute('aria-expanded','false')}},{passive:true});
   document.getElementById('baror').addEventListener('click',()=>{window.DR={};last=0;draw()});
   draw();
+
+  /* awakening ritual scroll sequence */
+  {
+    const wv=document.getElementById('wkv');
+    if(wv){
+      const wps=[...document.querySelectorAll('.wkp')];
+      const setW=w=>{wv.setAttribute('class','w-'+w);wps.forEach(el=>el.classList.toggle('on',el.dataset.w===w))};
+      const wmob=matchMedia('(max-width:860px)').matches;
+      const wio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setW(e.target.dataset.w)})},{rootMargin:wmob?'-54% 0px -34% 0px':'-32% 0px -58% 0px'});
+      wps.forEach(el=>wio.observe(el));
+      setW('set');
+    }
+  }
 
   /* bill timeline scroll sequence */
   const bqv=document.getElementById('bqv'),coin=document.getElementById('bqcoin');
@@ -1985,17 +2391,23 @@ requestAnimationFrame(f)})();
     <div class="rc2w"><h3>The Barometer</h3><p class="sub">an itemised account, bound to the bearer</p><div class="rc2" id="rc2"></div><div class="stamp2" id="st2"></div></div>
     <div class="ops" id="payw"><button data-p="self">Pay with your Self</button><button data-p="proxy">Send a proxy</button><button data-p="later">Put it on the tab</button></div>
     <p id="payo"></p>
+    <h3 style="margin-top:46px">One page, one metaphor</h3>
+    <p>Everything here has been priced. Bills, ledgers, currency, tabs, interest, the account bound to your wrist. That frame was a choice, and it is worth saying out loud on the way out: it is not the frame the source material uses.</p>
+    <div class="wq"><p>The universe is elastic. If you push, it bounces back. If you pull, it pulls against you. If you pull too hard, too long, and it snaps, with violent consequence.</p><cite>Pact 2.4</cite></div>
+    <p class="note">Wildbow’s figures for cost are mechanical, not financial: elasticity, a spinning top you can steady with a nudge or topple, weight that dips the ground, cogs that take to grinding you up instead, lines in a circle that are <i>ditches, not walls</i>. The difference is not decoration. <b>A ledger has no breaking point; elastic snaps</b>, and the snap is sudden, total, and proportional to how long you pulled. Read back through this page and you can see where the accounting frame was doing the work and where it was in the way: the cliff is a material property, not a balance; and a ledger does not resent you, where a compressed spring does. That one is the whole of why domination gets revenge.</p>
+    <p class="note" style="margin-top:18px">Which leaves the question the chart cannot answer: why is there a bill at all? One in-world theory, from a diabolist who flags her own bias — <i>call it a diabolist’s bias, but I would posit that the only difference between Laird and I is the level of self-delusion</i> — is that the ability to practise came from demons in the first place, and that the world’s attempts to balance itself are a response to that. A response to us. On that reading the bill is not a price. It is an immune reaction, and every practitioner on this page is the infection.</p>
   </div>
 </section>
 
 <section class="band alt" id="sources">
   <div class="wrap">
     <h2>Sources</h2>
-    <p class="lede">Built from Wildbow's Pact Dice rules and the in-world extra material for Pale. Pages marked with an asterisk are images of handwritten notes, read through readers' transcripts in their comments; Binding &amp; Countermeasures only in summary. Point values, thresholds and examples in the prototypes are mine.</p>
+    <p class="lede">Built from Wildbow's Pact Dice rules, the serial text of Pact, and the in-world extra material for Pale. Pages marked with an asterisk are images of handwritten notes, read through readers' transcripts in their comments; Binding &amp; Countermeasures only in summary. Point values, thresholds and examples in the prototypes are mine.</p>
     <ul class="crules" style="margin-top:16px">
       <li style="--c:var(--xc)"><b>Pale extra material</b><a href="https://palewebserial.wordpress.com/extra-material/">palewebserial.wordpress.com/extra-material</a>: Notes on Others (1.2), Notes on Practices* (1.4), Spell Notes #2* (2.3), Information Packet (4.1), Bedtime Reading (4.5), Student Guide* (4.7), Spell Notes #3* (4.10), Faerie Courts &amp; Goblins* (5.2), Famulus, Implementum and Demesnes texts (6.1, 6.3, 6.5), Binding &amp; Countermeasures* (6.9), Soul &amp; Self* (8.2), Path Practicalities* (9.3), Magic Item Identification (9.z), Just in Case (11.2), Knots &amp; Depressions* (12.7).</li>
+      <li style="--c:var(--do)"><b>Pact, the serial</b><a href="https://pactwebserial.wordpress.com/">pactwebserial.wordpress.com</a>: Bonds 1.3, 1.4, 1.5 and 1.6 (the inheritance, the letter of instruction, the demon in the tower room), Damages 2.4 (karma in full: the rate, the arithmetic, the lie price, the awakener’s obligation, elasticity), Mala Fide 10.1–10.3 (bogeymen, the Drains, the choirs), Histories (Arc 12). Quoted directly rather than summarised.</li>
       <li style="--c:var(--ex)"><b>Pact Dice</b>The practice grid, the Hollow and Rapacious lists, and the field names on the map.</li>
-      <li style="--c:var(--st)"><b>Tabletop rules</b>D&amp;D 5e and Daggerheart core rules, named from memory without page numbers.</li>
+      <li style="--c:var(--st)"><b>Other fiction and rules</b>D&amp;D 5e and Daggerheart core rules, plus Dresden Files, Wheel of Time, Mistborn, Stormlight, Warhammer, Earthsea, Fullmetal Alchemist and Discworld — all named from memory, without page numbers or citations.</li>
     </ul>
   </div>
 </section>
@@ -2024,16 +2436,28 @@ requestAnimationFrame(f)})();
     ['Implementum','The ritual that binds one object to you for life. It returns if stolen, and costs part of your Self if lost.'],
     ['Goblins','Small, crude Others who are bad at lying and good at bargaining. Their names change. Constantly.'],
     ['Pact Dice','Wildbow\u2019s tabletop game in the same world, with a big grid of named practices.'],
-    ['Verona','One of Pale\u2019s three main characters. Some of her in-world notes are quoted here.']
+    ['Verona','One of Pale\u2019s three main characters. Some of her in-world notes are quoted here.'],
+    ['Extraction','Compel a diffuse crowd. Power flows one way, toward you, and nothing objects until it runs out. Wizards, defilers.'],
+    ['Stewardship','Reach an accord with a diffuse crowd. Power circulates: what you give comes back, for as long as you stay consistent. Druids, paladins.'],
+    ['Exchange','Reach an accord with a single will. Power arrives now and a debt travels back the other way. Warlocks, clerics.'],
+    ['Domination','Compel a single will. Power is dragged out of something that would rather keep it, and it gets revenge.'],
+    ['the grain','Reality has a direction, like wood. Against it you compel and leave something resentful; with it you reach an accord and pay in consistency instead.'],
+    ['reservoir','A store you draw down. It runs out, and the last quarter costs far more than the first.'],
+    ['medium','An ambient field you reach into that turns out to be inhabited. Nobody is on the other side to bargain with, and something is still there.'],
+    ['Inevitable','A law rather than a will: death, fate, the Seal. No bargains and no orders, so the only moves are to serve or to evade.'],
+    ['depression','A dip in the world left by the weight of power. Excess power pools in it, and a filled one behaves like a place of its own.'],
+    ['seat','A depression cut in advance, with karma arranged to cooperate with whoever sits in it. An office that pays its holder.']
   ];
   const D=Object.fromEntries(GL);
-  document.getElementById('gls').innerHTML=GL.map(([t,d])=>`<span class="tt" tabindex="0" data-tt="${t}" data-td="${d.replace(/"/g,'&quot;')}">${t}</span>`).join('');
+  const glsEl=document.getElementById('gls');
+  if(glsEl) glsEl.innerHTML=GL.map(([t,d])=>`<span class="tt" tabindex="0" data-tt="${t}" data-td="${d.replace(/"/g,'&quot;')}">${t}</span>`).join('');
   /* first use of each term below the glossary gets a dotted underline and the same tooltip */
-  const seen=new Set(),terms=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
+  const terms=GL.map(g=>g[0]).sort((a,b)=>b.length-a.length);
   const rx=new RegExp('\\b('+terms.map(t=>t.replace(/ /g,'\\s')).join('|')+')\\b');
   const start=document.getElementById('words');
   const roots=[...document.querySelectorAll('header~section,header~details>section')];
   roots.forEach(r=>{
+    const seen=new Set();
     const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,{acceptNode:x=>x.parentElement.closest('svg,script,style,button,a,h1,h2,h3,.tt,.gw,.gls,select,label,th,.k,.ql,.ends,.cs')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
     const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
     nodes.forEach(t=>{
@@ -2232,7 +2656,7 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sig" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="41" stroke-dasharray="1.5 4"/><path d="M50 12 L82.9 69 L17.1 69 Z"/><path d="M50 88 L17.1 31 L82.9 31 Z" opacity=".55"/><circle cx="50" cy="50" r="12"/></g><circle cx="50" cy="50" r="2.6" fill="currentColor"/><g fill="currentColor"><circle cx="50" cy="12" r="2.2"/><circle cx="82.9" cy="69" r="2.2"/><circle cx="17.1" cy="69" r="2.2"/></g></symbol></svg>
 <button class="sightb" id="sightb" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-controls="sightm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="iris" cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span id="sightl">The Sight</span></button>
-<div class="sightm" id="sightm" role="menu" aria-label="Ways of seeing" hidden><button role="menuitemradio" aria-checked="false" data-m="threads"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Threads</b><small>Everything named, tied together.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="avery"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11 C8 16 10 20.5 12 21.5 C14 20.5 16 16 15 11 Z"/><path d="M9.6 11 L7.4 4.5 M8.5 7.6 L5 6.4 M14.4 11 L16.6 4.5 M15.5 7.6 L19 6.4"/><path d="M10.6 15 h.1 M13.3 15 h.1"/></svg></span><span><b>Avery</b><small>Ties hang like lines. Footprints show.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="verona"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 L6 11 A7 7 0 1 0 18 11 L19 4 L14.6 7.6 L9.4 7.6 Z"/><path d="M9.4 12.6 l1.4 .6 M14.6 12.6 l-1.4 .6 M12 15.4 v1.2 M3 14 l4 .6 M21 14 l-4 .6"/></svg></span><span><b>Verona</b><small>Light reaches further. The rest goes dim.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="lucy"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4 L5.5 13 L12 21 L18.5 13 L20.5 4 L15 9 L9 9 Z"/><path d="M9 13 l1.6 .8 M15 13 l-1.6 .8 M11.2 18.4 h1.6"/></svg></span><span><b>Lucy</b><small>Dark watercolour. One colour stays bright.</small></span></button><button role="menuitemradio" aria-checked="true" data-m=""><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C7 16 17 16 21 12 M6 14.5 l-1 2 M12 15.5 v2.2 M18 14.5 l1 2"/></svg></span><span><b>Close the Sight</b><small>Ordinary eyes.</small></span></button></div>
+<div class="sightm" id="sightm" role="menu" aria-label="Ways of seeing" hidden><button role="menuitemradio" aria-checked="false" data-m="threads"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Threads</b><small>Everything named, tied together.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="avery"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11 C8 16 10 20.5 12 21.5 C14 20.5 16 16 15 11 Z"/><path d="M9.6 11 L7.4 4.5 M8.5 7.6 L5 6.4 M14.4 11 L16.6 4.5 M15.5 7.6 L19 6.4"/><path d="M10.6 15 h.1 M13.3 15 h.1"/></svg></span><span><b>Avery</b><small>Ties hang like lines. Footprints show.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="verona"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 L6 11 A7 7 0 1 0 18 11 L19 4 L14.6 7.6 L9.4 7.6 Z"/><path d="M9.4 12.6 l1.4 .6 M14.6 12.6 l-1.4 .6 M12 15.4 v1.2 M3 14 l4 .6 M21 14 l-4 .6"/></svg></span><span><b>Verona</b><small>Light reaches further. The rest goes dim.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="lucy"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4 L5.5 13 L12 21 L18.5 13 L20.5 4 L15 9 L9 9 Z"/><path d="M9 13 l1.6 .8 M15 13 l-1.6 .8 M11.2 18.4 h1.6"/></svg></span><span><b>Lucy</b><small>Dark watercolour. One colour stays bright.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="blake"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 C7 14.6 10 18.4 14 16 C17 14.2 19.6 16.2 21 15.4"/><path d="M3 20.4 C7 18 10 21.8 14 19.4 C17 17.6 19.6 19.6 21 18.8"/><circle cx="8" cy="7" r="1.5"/><circle cx="14.5" cy="4.6" r="1.1"/><circle cx="18" cy="9.4" r="1.3"/><circle cx="11.5" cy="10.6" r="1"/></svg></span><span><b>Blake</b><small>Motes that dart away. Weather at ground level.</small></span></button><button role="menuitemradio" aria-checked="true" data-m=""><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C7 16 17 16 21 12 M6 14.5 l-1 2 M12 15.5 v2.2 M18 14.5 l1 2"/></svg></span><span><b>Close the Sight</b><small>Ordinary eyes.</small></span></button></div>
 <div class="cateyes" aria-hidden="true"><i></i><i></i></div>
 
 <canvas id="sightc" aria-hidden="true"></canvas>
@@ -2261,6 +2685,13 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
     ['contain','pen','It’s a ditch, not a wall. Ditches <u>fill</u>.',-2],
     ['places','pen','Never stay anywhere it is always spring.',2],
     ['fails','gob','Five ways to be ruined! Collect them all.',-3],
+    ['beyond','gob','Other worlds, same racket. I have cousins in all of them.',-2],
+    ['play','gob','Oh, THIS one. Finally. Take notes.',3],
+    ['kept','pen','A jar, an ocean, a person, a law. Only one of them can be argued with.',-2],
+    ['realms','pen','Never stand still anywhere this comfortable. Ask me how I know.',2],
+    ['realms','eye','The dip you are sitting in was cut before you were born.',-1,1],
+    ['kept','eye','You are standing in a medium right now. It is not empty.',1,1],
+    ['enforce','pen','Arithmetic cannot be bribed. Officers can. Plan accordingly.',2],
     ['dnd','gob','Your table has dice? Give me one. Fair trade. Fair-ish.',2],
     ['tab','gob','My favourite part.',-4],
     /* under the Sight only */
@@ -2268,6 +2699,15 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
     ['v2','eye','The dotted ring has been turning the whole time. You only now noticed.',-1,1],
     ['karma','eye','Every lie you didn’t tell is written here too, in a lighter hand.',1,1],
     ['places','eye','This page is a place. You have been flowing through it.',-1,1],
+    ['wake','eye','You came through a door. You do not remember agreeing to anything.',1,1],
+    ['system','eye','Four choices. You have already made two of them, reading this.',-1,1],
+    ['spent','eye','Three layers. Count them on yourself. Take your time.',1,1],
+    ['loop','eye','The careful ones live longest, and move least.',-1,1],
+    ['beyond','eye','Other authors, other bills. The arithmetic does not care who wrote it.',1,1],
+    ['contain','eye','Check the glass. Then check your own eye.',-1,1],
+    ['when','eye','The second ink was always legible. You chose the light.',1,1],
+    ['play','eye','The clever ones all believe they are the first to notice this.',-1,1],
+    ['enforce','eye','No officer is coming. That was never the comfort you took it for.',1,1],
     ['sources','eye','Thank you for paying attention. Attention is the oldest currency.',1,1]
   ];
   const WHO={gob:['#62d08f',()=>TITLES[0]],pen:['#ae90ff',()=>'the practitioner, in pencil'],eye:['#d9ccff',()=>'something, under the Sight']};
@@ -2311,6 +2751,23 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
       pairs().forEach(([ax,ay,bx,by,i])=>{const mx=(ax+bx)/2+Math.sin(t/2100+i)*30,my=(ay+by)/2+26,g=cx.createLinearGradient(ax,ay,bx,by),k=((t/2600+i*.37)%1);
         g.addColorStop(0,'rgba(230,230,240,.16)');g.addColorStop(Math.max(.02,k-.04),'rgba(230,230,240,.16)');g.addColorStop(Math.min(.98,Math.max(.03,k)),'rgba(255,255,255,.95)');g.addColorStop(Math.min(.99,k+.04),'rgba(230,230,240,.16)');g.addColorStop(1,'rgba(230,230,240,.16)');
         cx.strokeStyle=g;cx.beginPath();cx.moveTo(ax,ay);cx.quadraticCurveTo(mx,my,bx,by);cx.stroke()})},
+    /* Blake: spirits as dust motes that will not be caught, over a ground-level weather front */
+    blake(t){const H=innerHeight;
+      for(let i=0;i<3;i++){const amp=26+i*15,base=H-66-i*44,g=cx.createLinearGradient(0,base-amp-50,0,H);
+        g.addColorStop(0,'rgba(154,144,190,0)');g.addColorStop(1,'rgba(154,144,190,'+(.17-i*.045)+')');
+        cx.fillStyle=g;cx.beginPath();cx.moveTo(0,H);
+        for(let x=0;x<=innerWidth;x+=22)cx.lineTo(x,base+Math.sin(x/185+t/(2500+i*720)+i)*amp);
+        cx.lineTo(innerWidth,H);cx.closePath();cx.fill()}
+      cx.fillStyle='rgba(217,204,255,.45)';
+      els.forEach((a,i)=>{for(let k=0;k<5;k++){const x=a.left+a.width*(k+.5)/5,o=Math.sin(t/430+i+k)*4.5;
+        cx.beginPath();cx.arc(x,a.top+o,.95,0,6.283);cx.fill()}});
+      motes.forEach(m=>{const dx=m.x-px,dy=m.y-py,d2=dx*dx+dy*dy;
+        if(d2<8200){const d=Math.sqrt(d2)||1;m.x+=dx/d*2.7;m.y+=dy/d*2.7;m.p+=.26}
+        m.y-=m.v*.6;m.x+=Math.sin(t/1500+m.p)*.45;
+        if(m.y<-4){m.y=H+4;m.x=Math.random()*innerWidth}
+        if(m.x<-6)m.x=innerWidth+6;else if(m.x>innerWidth+6)m.x=-6;
+        cx.fillStyle='rgba(226,216,255,'+(.3+.4*Math.sin(t/500+m.p))+')';
+        cx.beginPath();cx.arc(m.x,m.y,m.r,0,6.283);cx.fill()})},
     /* Lucy: dark watercolour, one colour left startlingly bright, and what hurts shows as a blade */
     lucy(t){STAIN.forEach(([x,y,r],i)=>{const X=x*innerWidth+Math.sin(t/4000+i)*14,Y=y*innerHeight+Math.cos(t/5200+i)*12,R=r+Math.sin(t/3000+i*2)*14,g=cx.createRadialGradient(X,Y,R*.15,X,Y,R);
         g.addColorStop(0,'rgba(34,16,38,.5)');g.addColorStop(.7,'rgba(34,16,38,.28)');g.addColorStop(1,'rgba(34,16,38,0)');cx.fillStyle=g;cx.beginPath();cx.arc(X,Y,R,0,6.283);cx.fill()});
@@ -2322,9 +2779,9 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
     if(dirty||++fc>30){els=[...document.querySelectorAll('.gw,.sn.in,h2,.tt,.fnt,.fng,.fgl,.lede,.card h3,.sigil')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<innerHeight&&b.width).slice(0,24);dirty=false;fc=0}
     DRAW[mode](t);if(!RM)raf=requestAnimationFrame(frame)};
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(mode==='avery'&&Math.hypot(px-lx,py-ly)>54){prints.push({x:px,y:py,a:Math.atan2(py-ly,px-lx),l:foot^=1,t:performance.now()});lx=px;ly=py}},{passive:true});
-  const SAY={threads:'The Sight opens. Everything named is tied to everything else.',avery:'Avery’s way: the world thins, and every tie hangs like a line between posts. Mind your footprints.',verona:'Verona’s way: light reaches further and the rest goes dim. Bring your own.',lucy:'Lucy’s way: the colour drains to watercolour, one thing stays bright, and what hurts shows.'},
-    NAME={threads:'Threads',avery:'Avery',verona:'Verona',lucy:'Lucy'},seen={};
-  const setSight=(m,ev)=>{mode=m;const b=document.body;b.classList.remove('s-threads','s-avery','s-verona','s-lucy');b.classList.toggle('sight',!!m);if(m)b.classList.add('s-'+m);
+  const SAY={threads:'The Sight opens. Everything named is tied to everything else.',avery:'Avery’s way: the world thins, and every tie hangs like a line between posts. Mind your footprints.',verona:'Verona’s way: light reaches further and the rest goes dim. Bring your own.',lucy:'Lucy’s way: the colour drains to watercolour, one thing stays bright, and what hurts shows.',blake:'Blake’s way: spirits everywhere, as dust motes and a storm rolling in at ground level. Try to catch one.'},
+    NAME={threads:'Threads',avery:'Avery',verona:'Verona',lucy:'Lucy',blake:'Blake'},seen={};
+  const setSight=(m,ev)=>{mode=m;const b=document.body;b.classList.remove('s-threads','s-avery','s-verona','s-lucy','s-blake');b.classList.toggle('sight',!!m);if(m)b.classList.add('s-'+m);
     sb.setAttribute('aria-pressed',!!m);sl.textContent=m?'Sight: '+NAME[m]:'The Sight';
     sm.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x.dataset.m===m));
     cancelAnimationFrame(raf);prints=[];dirty=true;
