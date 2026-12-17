@@ -84,7 +84,7 @@
     {
       "hash": "7c3e9b1",
       "org": "Lambda School",
-      "context": "US coding bootcamp",
+      "context": "US online software engineering school",
       "place": "Remote",
       "span": "Jun 2020",
       "roles": [
@@ -118,7 +118,7 @@
     },
     {
       "when": "Oct 2019 – 2020",
-      "text": "Lambda School (US coding bootcamp), full-stack web development"
+      "text": "Lambda School (US), full-stack web development programme"
     }
   ],
   "skills": [
