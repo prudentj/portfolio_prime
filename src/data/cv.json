@@ -23,14 +23,14 @@
           "when": "Apr 2026 – present",
           "gist": "Lead the Commerce team of six engineers, with product responsibility for the patient-facing platform.",
           "bullets": [
-            "Led a six-person e-commerce team from greenfield to a live platform and new checkout.",
-            "Set priorities, write specifications and review all code before release.",
-            "Integrated wallet payments, identity checks, lab tests, pharmacies and ad tracking.",
-            "Built a self-service tool to reprice and reissue invoices, replacing manual corrections.",
-            "Analyse conversion funnels to guide product decisions and report results to clinic clients.",
-            "Oversee production releases, incident reports and data fixes.",
-            "Secured a clean SOC 2 Type II report as engineering co-lead: upgraded infrastructure and fixed penetration-test findings.",
-            "Prototype new features and coordinate with Product to meet business requirements."
+            "Leads a six-person e-commerce team from greenfield to a live platform and new checkout.",
+            "Sets priorities, writes specifications and reviews all code before release.",
+            "Integrates wallet payments, identity checks, lab tests, pharmacies and ad tracking.",
+            "Builds self-service tools to reprice and reissue invoices.",
+            "Analyses conversion funnels to guide product decisions and report results to clinic clients.",
+            "Oversees production releases, incident reports and data fixes.",
+            "Drives SOC 2 Type II engineering as co-lead, earning a clean report: upgrades infrastructure and fixes penetration-test findings.",
+            "Prototypes new features and coordinates with Product to meet business requirements."
           ],
           "stack": "MERN (MongoDB · Express · React · Node.js) · TypeScript · Next.js · Redis · BullMQ · Stripe · AWS",
           "link": "/work/commerce"
@@ -50,8 +50,8 @@
           "place": "Pasco, WA, USA",
           "gist": "Technical owner of a telehealth e-commerce platform running prescription subscriptions.",
           "bullets": [
-            "Owned the technology: e-commerce, CRM, patient records, e-prescribing, payments.",
-            "Shipped a React and Node.js prescription-order platform as co-lead of the build.",
+            "Directed all technology: e-commerce, CRM, patient records, e-prescribing, payments.",
+            "Shipped a React and Node.js prescription-order platform as co-lead.",
             "Automated order routing, billing and subscription recovery across 15+ workflows.",
             "Defined prescription routing rules by state, medication and pharmacy.",
             "Designed payments that charge patients only after a clinician approves the order.",
@@ -157,14 +157,14 @@
       "roles": {
         "a4f1c2e": {
           "bullets": [
-            "Led a six-person e-commerce team from greenfield to a live platform and new checkout.",
-            "Translate client requirements into specifications and sprint plans; review all code.",
-            "Analyse conversion funnels to guide product decisions and report results to clinic clients.",
-            "Prototype new features and coordinate with Product to meet business requirements.",
-            "Integrated wallet payments, identity checks, lab tests, pharmacies and ad tracking.",
-            "Built a self-service tool to reprice and reissue invoices, replacing manual corrections.",
-            "Oversee production releases, incident reports and data fixes.",
-            "Secured a clean SOC 2 Type II report as engineering co-lead: upgraded infrastructure and fixed penetration-test findings."
+            "Leads a six-person e-commerce team from greenfield to a live platform and new checkout.",
+            "Translates client requirements into specifications and sprint plans; reviews all code.",
+            "Analyses conversion funnels to guide product decisions and report results to clinic clients.",
+            "Prototypes new features and coordinates with Product to meet business requirements.",
+            "Integrates wallet payments, identity checks, lab tests, pharmacies and ad tracking.",
+            "Builds self-service tools to reprice and reissue invoices.",
+            "Oversees production releases, incident reports and data fixes.",
+            "Drives SOC 2 Type II engineering as co-lead, earning a clean report: upgrades infrastructure and fixes penetration-test findings."
           ]
         }
       },
