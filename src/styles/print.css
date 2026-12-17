@@ -69,3 +69,20 @@
   .edu, .skills { display: block; margin-top: 6pt; }
   .edu h3, .skills h3 { margin-bottom: 3pt; }
 }
+
+/* One-page CV (?onepage=1): the same content cut to the first three bullets per role, without stack lines. */
+@media print {
+  :root[data-onepage] .cv-more li:nth-child(n+4), :root[data-onepage] .cv-more .stack { display: none !important; }
+  :root[data-onepage] .job { padding: 2pt 0; }
+  :root[data-onepage] main.wrap > section, :root[data-onepage] .hero { margin-bottom: 5pt; }
+  :root[data-onepage] .edu, :root[data-onepage] .skills { margin-top: 4pt; }
+  :root[data-onepage] .edu li, :root[data-onepage] .skills dl div { margin-bottom: 0; }
+}
+@media print {
+  :root[data-onepage] body { line-height: 1.26; }
+  :root[data-onepage] .name-h { font-size: 17pt; }
+  :root[data-onepage] .profile, :root[data-onepage] .gist { font-size: 8.8pt; }
+  :root[data-onepage] .cv-more ul, :root[data-onepage] .skills dt, :root[data-onepage] .skills dd { font-size: 8.2pt; }
+  :root[data-onepage] main.wrap > section { padding-top: 3pt; margin-bottom: 3pt; }
+  :root[data-onepage] .skills { break-inside: auto; }
+}

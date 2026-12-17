@@ -17,21 +17,19 @@
       "org": "Telegra",
       "context": "US telehealth platform for clinics and brands",
       "place": "Remote / Kennewick, WA, USA",
-      "span": "2026 – present",
+      "span": "Apr 2026 – present",
       "roles": [
         {
           "title": "Commerce Team Lead",
-          "when": "2026 – present",
+          "when": "Apr 2026 – present",
           "gist": "Lead the Commerce team of six engineers, with product responsibility for the patient-facing platform.",
           "bullets": [
             "Lead a six-person engineering team, plus QA: write the specifications, plan the sprints, review and merge all code, and sit on hiring panels.",
             "Led the build-out of Telegra Commerce, the company’s own end-to-end commerce platform, tracked from storefront to fulfilment; specified the renewals engine the team built.",
             "Led the one-page checkout from specification to release; review caught four release blockers, including a security issue.",
             "Built a self-service tool to reprice and reissue invoices for closed billing periods, replacing manual corrections for clinic customers.",
-            "Responsible for production: releases, incidents and data fixes.",
-            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build.",
-            "One of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
-            "Set up the team’s AI-assisted development workflow: specification-first tickets, and no merge until a person has reviewed the full change."
+            "Own production (releases, incidents and data fixes), and was one of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
+            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build."
           ],
           "stack": "MERN (MongoDB · Express · React · Node.js) · TypeScript · Next.js · Redis · BullMQ · Stripe · AWS",
           "link": "/work/commerce"
@@ -129,7 +127,7 @@
     },
     {
       "k": "Data & infrastructure",
-      "v": "MongoDB, Redis, BullMQ, AWS, Docker, Jenkins"
+      "v": "MongoDB, Redis, BullMQ, AWS, Docker, CI/CD (Jenkins), Jest"
     },
     {
       "k": "Payments & integrations",
@@ -162,10 +160,8 @@
             "Led the one-page checkout from specification to release; review caught four release blockers, including a security issue.",
             "Turn client and operational requirements into specifications, acceptance criteria and sprint plans for a six-person engineering team, plus QA; review and merge all code, and sit on hiring panels.",
             "Built a self-service tool to reprice and reissue invoices for closed billing periods, replacing manual corrections for clinic customers.",
-            "Responsible for production: releases, incidents and data fixes.",
-            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build.",
-            "One of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
-            "Set up the team’s AI-assisted development workflow: specification-first tickets, and no merge until a person has reviewed the full change."
+            "Own production (releases, incidents and data fixes), and was one of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
+            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build."
           ]
         }
       },
@@ -180,7 +176,7 @@
         },
         {
           "k": "Engineering",
-          "v": "TypeScript, JavaScript, React, Next.js, Node.js, Express, MongoDB, Redis, AWS, code review, AI-assisted development (Claude Code)"
+          "v": "TypeScript, JavaScript, React, Next.js, Node.js, Express, MongoDB, Redis, AWS, CI/CD (Jenkins), Jest, code review, AI-assisted development (Claude Code)"
         }
       ],
       "showReloc": true
