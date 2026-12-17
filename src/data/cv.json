@@ -24,11 +24,13 @@
           "when": "2026 – present",
           "gist": "Lead the Commerce team of six engineers, with product responsibility for the patient-facing platform.",
           "bullets": [
-            "Lead a six-person engineering team based in India, plus QA: write the specifications, plan the sprints, review and merge all code, and sit on hiring panels.",
-            "Led the build-out of Telegra Commerce, replacing reliance on a WooCommerce plugin with an end-to-end platform tracked from storefront to fulfilment; specified the renewals engine the team built.",
+            "Lead a six-person engineering team, plus QA: write the specifications, plan the sprints, review and merge all code, and sit on hiring panels.",
+            "Led the build-out of Telegra Commerce, the company’s own end-to-end commerce platform, tracked from storefront to fulfilment; specified the renewals engine the team built.",
             "Led the one-page checkout from specification to release; review caught four release blockers, including a security issue.",
             "Built a self-service tool to reprice and reissue invoices for closed billing periods, replacing manual corrections for clinic customers.",
             "Responsible for production: releases, incidents and data fixes.",
+            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build.",
+            "One of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
             "Set up the team’s AI-assisted development workflow: specification-first tickets, and no merge until a person has reviewed the full change."
           ],
           "stack": "MERN (MongoDB · Express · React · Node.js) · TypeScript · Next.js · Redis · BullMQ · Stripe · AWS",
@@ -156,11 +158,13 @@
       "roles": {
         "a4f1c2e": {
           "bullets": [
-            "Led the build-out of Telegra Commerce, replacing reliance on a WooCommerce plugin with an end-to-end platform tracked from storefront to fulfilment; specified the renewals engine the team built.",
+            "Led the build-out of Telegra Commerce, the company’s own end-to-end commerce platform, tracked from storefront to fulfilment; specified the renewals engine the team built.",
             "Led the one-page checkout from specification to release; review caught four release blockers, including a security issue.",
-            "Turn client and operational requirements into specifications, acceptance criteria and sprint plans for a six-person engineering team based in India, plus QA; review and merge all code, and sit on hiring panels.",
+            "Turn client and operational requirements into specifications, acceptance criteria and sprint plans for a six-person engineering team, plus QA; review and merge all code, and sit on hiring panels.",
             "Built a self-service tool to reprice and reissue invoices for closed billing periods, replacing manual corrections for clinic customers.",
             "Responsible for production: releases, incidents and data fixes.",
+            "Investigate new feature ideas and build working prototypes, giving the business and product teams something real to assess before deciding what to build.",
+            "One of two engineers who led the engineering work behind Telegra’s SOC 2 compliance.",
             "Set up the team’s AI-assisted development workflow: specification-first tickets, and no merge until a person has reviewed the full change."
           ]
         }
