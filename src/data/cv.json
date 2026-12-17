@@ -27,9 +27,9 @@
             "Lead a team of six engineers and QA: set priorities, write specifications and review all code before release.",
             "Led the build of Telegra Commerce, the company’s own e-commerce platform, including a new one-page checkout.",
             "Built a self-service tool to reprice and reissue invoices, replacing manual corrections.",
-            "Run production: releases, incident response and data fixes.",
+            "Oversee production releases, incident reports and data fixes.",
             "Co-led the engineering work behind Telegra’s SOC 2 compliance.",
-            "Prototype new features so the product and business teams have working software to evaluate."
+            "Prototype new features and coordinate with the Product team to ensure business requirements are met."
           ],
           "stack": "MERN (MongoDB · Express · React · Node.js) · TypeScript · Next.js · Redis · BullMQ · Stripe · AWS",
           "link": "/work/commerce"
@@ -158,9 +158,9 @@
           "bullets": [
             "Led the build of Telegra Commerce, the company’s own e-commerce platform, including a new one-page checkout.",
             "Turn client and operational requirements into specifications and sprint plans for a team of six engineers and QA; review all code before release.",
-            "Prototype new features so the product and business teams have working software to evaluate.",
+            "Prototype new features and coordinate with the Product team to ensure business requirements are met.",
             "Built a self-service tool to reprice and reissue invoices, replacing manual corrections.",
-            "Run production: releases, incident response and data fixes.",
+            "Oversee production releases, incident reports and data fixes.",
             "Co-led the engineering work behind Telegra’s SOC 2 compliance."
           ]
         }
