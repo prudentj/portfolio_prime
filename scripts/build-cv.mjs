@@ -22,8 +22,8 @@ const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 const cvData = JSON.parse(await readFile(resolve('src/data/cv.json'), 'utf8'));
 const versions = [{ path: '/', file: cvData.file }, ...Object.values(cvData.variants || {}).filter((v) => !v.sharedFiles).map((v) => ({ path: v.path, file: v.file }))];
 try {
-  for (const v of versions.flatMap((x) => [{ ...x, want: 2, q: '' }, { ...x, file: `${x.file}-1-page`, want: 1, q: '&onepage=1' }])) {
-    const url = `http://127.0.0.1:${server.address().port}${v.path}?cvdoc=1&cv=expanded${v.q}`;
+  for (const v of versions) {
+    const url = `http://127.0.0.1:${server.address().port}${v.path}?cvdoc=1&cv=expanded`;
     const out = resolve(`public/${v.file}.pdf`);
     const profile = mkdtempSync(join(tmpdir(), 'cv-chrome-')); // separate profile so a running Chrome can't block it
     try {
@@ -33,6 +33,6 @@ try {
     await copyFile(out, resolve(`build/${v.file}.pdf`));
     const pages = ((await readFile(out, 'latin1')).match(/\/Type\s*\/Page[^s]/g) || []).length;
     console.log(`Wrote ${out} (${pages} pages)`);
-    if (pages !== v.want) { console.error(`Expected ${v.want} page(s) for ${v.file}: tighten src/styles/print.css`); process.exitCode = 1; }
+    if (pages !== 1) { console.error(`Expected 1 page for ${v.file}: tighten src/styles/print.css`); process.exitCode = 1; }
   }
 } finally { server.close(); }

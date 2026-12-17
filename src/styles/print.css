@@ -1,4 +1,4 @@
-/* Print = a two-page UK CV: name, contact line, profile, experience (full), education, skills.
+/* Print = a one-page CV: name, contact line, profile, experience (full), education, skills.
    Black text, no colour, no switches or party styling. */
 @media print {
   @page { size: A4; margin: 13mm 15mm; }
@@ -70,19 +70,31 @@
   .edu h3, .skills h3 { margin-bottom: 3pt; }
 }
 
-/* One-page CV (?onepage=1): the same content cut to the first three bullets per role, without stack lines. */
+/* Tight spacing so the whole CV fits one A4 page. */
 @media print {
-  :root[data-onepage] .cv-more li:nth-child(n+4), :root[data-onepage] .cv-more .stack { display: none !important; }
-  :root[data-onepage] .job { padding: 2pt 0; }
-  :root[data-onepage] main.wrap > section, :root[data-onepage] .hero { margin-bottom: 5pt; }
-  :root[data-onepage] .edu, :root[data-onepage] .skills { margin-top: 4pt; }
-  :root[data-onepage] .edu li, :root[data-onepage] .skills dl div { margin-bottom: 0; }
+  .job { padding: 2pt 0; }
+  main.wrap > section, .hero { margin-bottom: 5pt; }
+  .edu, .skills { margin-top: 4pt; }
+  .edu li, .skills dl div { margin-bottom: 0; }
 }
 @media print {
-  :root[data-onepage] body { line-height: 1.26; }
-  :root[data-onepage] .name-h { font-size: 17pt; }
-  :root[data-onepage] .profile, :root[data-onepage] .gist { font-size: 8.8pt; }
-  :root[data-onepage] .cv-more ul, :root[data-onepage] .skills dt, :root[data-onepage] .skills dd { font-size: 8.2pt; }
-  :root[data-onepage] main.wrap > section { padding-top: 3pt; margin-bottom: 3pt; }
-  :root[data-onepage] .skills { break-inside: auto; }
+  body { line-height: 1.26; }
+  .name-h { font-size: 17pt; }
+  .profile, .gist { font-size: 8.8pt; }
+  .cv-more ul, .skills dt, .skills dd { font-size: 8.2pt; }
+  main.wrap > section { padding-top: 3pt; margin-bottom: 3pt; }
+  .skills { break-inside: auto; }
+}
+/* Fit the full CV on one page: slimmer page margins, single-line stack and skill labels. */
+@media print {
+  @page { size: A4; margin: 10mm 14mm; }
+  .cv-more .stack { max-width: none; }
+  .skills dt { white-space: nowrap; }
+  .job-side, .edu .when, .skills dt { flex: 0 0 9.5rem; }
+  .role-multi + .role-multi { margin-top: 2pt; }
+}
+@media print {
+  .contact-line { font-size: 7.8pt; }
+  .cv-more .stack { font-size: 6.8pt; }
+  .job { padding: 1.5pt 0; }
 }

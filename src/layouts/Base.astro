@@ -40,8 +40,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         if (q) m = q[1];
         // ?cvdoc=1 is the downloadable-CV render (scripts/build-cv.mjs).
         if (/[?&]cvdoc=1/.test(location.search)) r.setAttribute('data-cvdoc', '');
-        // ?onepage=1 is the one-page CV render: first three bullets per role, no stack lines.
-        if (/[?&]onepage=1/.test(location.search)) r.setAttribute('data-onepage', '');
         if (m === 'party') {
           r.setAttribute('data-mode', 'party');
         }
