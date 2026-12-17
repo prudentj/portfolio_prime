@@ -51,7 +51,7 @@ def build(cv):
   strip = lambda u: u.replace('https://', '').replace('www.', '')
   para(cv['name'], size=20, bold=True, after=0)
   para(cv['title'], size=12, after=2)
-  para(' · '.join([cv['location'], cv['email'], cv['phoneNote'], strip(cv['linkedin']), strip(cv['github']), strip(cv['site'])]), size=9.5, after=4)
+  para(' · '.join([cv['location'], cv['email'], strip(cv['linkedin']), strip(cv['github']), strip(cv['site'])]), size=9.5, after=4)
 
   heading('Profile')
   para(cv['profile'])
