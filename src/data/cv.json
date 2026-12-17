@@ -29,7 +29,7 @@
             "Builds self-service tools to reprice and reissue invoices.",
             "Analyses conversion funnels to guide product decisions and report results to clinic clients.",
             "Oversees production releases, incident reports and data fixes.",
-            "Drives SOC 2 Type II engineering as co-lead, earning a clean report: upgrades infrastructure and fixes penetration-test findings.",
+            "Drives SOC 2 Type II engineering as co-lead: infrastructure upgrades and pen-test fixes.",
             "Prototypes new features and coordinates with Product to meet business requirements."
           ],
           "stack": "MERN (MongoDB · Express · React · Node.js) · TypeScript · Next.js · Redis · BullMQ · Stripe · AWS",
@@ -84,7 +84,7 @@
     {
       "hash": "7c3e9b1",
       "org": "Lambda School",
-      "context": "US online software engineering school",
+      "context": "US online software engineering programme",
       "place": "Remote",
       "span": "Jun 2020",
       "roles": [
@@ -164,7 +164,7 @@
             "Integrates wallet payments, identity checks, lab tests, pharmacies and ad tracking.",
             "Builds self-service tools to reprice and reissue invoices.",
             "Oversees production releases, incident reports and data fixes.",
-            "Drives SOC 2 Type II engineering as co-lead, earning a clean report: upgrades infrastructure and fixes penetration-test findings."
+            "Drives SOC 2 Type II engineering as co-lead: infrastructure upgrades and pen-test fixes."
           ]
         }
       },
