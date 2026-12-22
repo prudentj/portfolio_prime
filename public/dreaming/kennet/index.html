@@ -45,7 +45,7 @@ footer{padding:14px 20px 30px;color:var(--mute);font-size:16px;max-width:90ch}
 .sink{animation:sink 1.3s cubic-bezier(.3,0,.2,1) both}@keyframes sink{from{transform:translateY(-44px);opacity:.35}}
 .go .mis{animation:in 2.6s 1s both}
 .vl{pointer-events:none;transition:opacity .7s}
-@media(max-width:700px){#lay{padding-inline:14px}#lay{gap:0 4px;padding-bottom:4px}#lay button{padding:0 9px;font-size:19px}#lay button.dk{font-size:15.5px;line-height:1.15;max-width:128px;text-align:left}#lay{flex-wrap:nowrap}.stage{margin-top:-46px}#arc button{padding-inline:8px;font-size:16.5px}#round{padding-inline:14px}.ln{padding-inline:14px}header{padding:8px 14px}h1{font-size:25px}header p{order:3;flex-basis:100%}#card,#card.L,#card.R{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:54dvh}.bar{padding:10px 14px 0;gap:12px}#say,footer{padding-inline:14px}}
+@media(max-width:700px){#lay{padding-inline:14px}#lay{gap:0 4px;padding-bottom:4px}#lay button{padding:0 9px;font-size:19px}#lay button.dk{font-size:15.5px;line-height:1.15;max-width:128px;text-align:left}#lay{flex-wrap:nowrap}.stage{margin-top:-46px}#arc button{padding-inline:6px;font-size:15.5px}#round{padding-inline:14px}.ln{padding-inline:14px}header{padding:8px 14px}h1{font-size:25px}header p{order:3;flex-basis:100%}#card,#card.L,#card.R{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:54dvh}.bar{padding:10px 14px 0;gap:12px}#say,footer{padding-inline:14px}}
 @media(max-width:700px){body{display:flex;flex-direction:column}main,header{display:contents}h1{position:absolute;left:14px;top:14px;z-index:3;text-shadow:0 0 8px #0b0913,0 0 8px #0b0913}.scr{min-width:0}#say,#go,#round{order:1}#go{align-self:flex-start}#lay{order:2;padding-top:6px}.bar{order:3}header p{order:4;flex:none;padding:16px 14px 0}header nav{order:5;padding:0 14px}footer{order:6}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -59,12 +59,12 @@ footer{padding:14px 20px 30px;color:var(--mute);font-size:16px;max-width:90ch}
 <section id="round" aria-label="The round" hidden></section>
 <div class="bar">
 <fieldset class="grp" id="eye"><legend>Whose eyes</legend><button data-e="">Your own</button><button data-e="lucy">Lucy’s</button><button data-e="avery">Avery’s</button><button data-e="verona">Verona’s</button></fieldset>
-<fieldset class="grp" id="arc"><legend>How far have you read?</legend><button data-a="3">Arc 3</button><button data-a="8">Arc 8</button><button data-a="13">Arc 13</button><button data-a="16">Arc 16</button><button data-a="18">Arc 18</button><button data-a="99">All of it</button></fieldset>
+<fieldset class="grp" id="arc"><legend>How far have you read?</legend><button data-a="1">Arc 1</button><button data-a="3">Arc 3</button><button data-a="8">Arc 8</button><button data-a="13">Arc 13</button><button data-a="16">Arc 16</button><button data-a="18">Arc 18</button><button data-a="99" aria-label="All of it">All</button></fieldset>
 <button class="snd" id="snd" aria-pressed="false">sound off</button>
 </div>
 <section id="card" role="region" aria-labelledby="ch" hidden></section>
 </main>
-<footer>Kennet belongs to Wildbow, and to <a href="https://palewebserial.wordpress.com/">Pale</a>. The words and drawings here are mine, and every card links to the chapters it came from. The story says who’s near what, but it doesn’t give a full map. So the street plan is partly a guess. The seven little gods on the round, and whatever you see moving while you wait, are made up here. They aren’t in the story.</footer>
+<footer>Kennet belongs to Wildbow, and to <a href="https://palewebserial.wordpress.com/">Pale</a>. The words and drawings here are mine, and every card links to the chapters it came from. The story says who’s near what, but it doesn’t give a full map. So the street plan is partly a guess. The seven little gods on the round, and whatever you see moving while you wait, are made up here. They aren’t in the story. <a href="/dreaming/the-files/">The files on everybody</a> are next door.</footer>
 <script>
 // [id, name, x, y, kind p|r, arc, hidden(1 = needs the Sight), {what,who,want,rule}, later:[[arc,text]], sources]
 const W='https://palewebserial.wordpress.com/',SRC={
@@ -139,8 +139,10 @@ found:[
 ]};
 
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ALL=[...TOWN.above,...TOWN.below,...TOWN.found];
-let L='above',eye='',arc=3,open=null,snd=false,A=null;try{const a=+JSON.parse(localStorage.getItem('kennet')||'{}').arc;if([3,8,13,16,18,99].includes(a))arc=a}catch(e){}
+let L='above',eye='',arc=1,open=null,snd=false,A=null;// one answer for the whole site: cast-far.pale, 1 to 25. This map rounds it down to the nearest stop, so it never shows too much
+try{const g=k=>JSON.parse(localStorage.getItem(k)||'{}')||{},a=+g('cast-far').pale||+g('kennet').arc||1;arc=a>24?99:[1,3,8,13,16,18].filter(n=>n<=a).pop()||1}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('who-pays')||'{}').see;if(['lucy','avery','verona'].includes(s))eye=s}catch(e){}
+const FILE={miss:'miss',john:'john',charles:'charles',matthew:'matthew',ken:'ken',rook:'rook',ghouls:'nibble',montague:'montague',tashlit:'tashlit',louise:'louise',goblins:'toadswallow',cave:'guilherme',bschool:'vice-principal',bitter:'witch',mal:'mallory',south:'family-man',miss2:'miss',castle:'sootsleeves',luna:'luna'};
 const NEED={above:0,below:14,found:17},NAME={above:'Kennet above',below:'Kennet below',found:'Kennet found'},DARK={below:'Something under it',found:'Something over it'};
 const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/2**32;
 // ---- the same town, three times ----
@@ -240,7 +242,7 @@ function shut(back=true){const id=open;open=null;$('#card').hidden=true;document
 function card(id){const s=TOWN[L].find(q=>q[0]===id),c=$('#card'),d=s[7],res=s[4]==='r';open=id;
  document.querySelectorAll('.sp').forEach(b=>b.setAttribute('aria-expanded',b.dataset.id===id));
  const row=(t,x)=>x?`<dt>${t}</dt><dd>${x}</dd>`:'';
- c.innerHTML=`<button class="x" aria-label="Close">×</button><h2 id="ch" tabindex="-1">${s[1]}</h2><p>${d.what}</p><dl style="margin:0">${row(res?'Also':'Who’s here',d.who)}${row('What’s wanted',d.want)}${row('Worth knowing',d.rule)}</dl>${s[8].filter(m=>m[0]<=arc).map(m=>`<p class="lt">${m[1]}</p>`).join('')}${id==='shrines'?'<p><button class="ln" data-rd>Walk the round tonight</button></p>':''}${THR[id]?`<p class="thr"><a href="${THR[id][0]}">${THR[id][1]}</a></p>`:''}${s[9].length?`<p class="src">From ${s[9].filter(k=>+(/\d+/.exec(k)||[0])[0]<=arc).map(k=>`<a href="${W+SRC[k]}">${k}</a>`).join(', ')}</p>`:''}<div class="pn"><button data-n="-1">Go left</button><button data-n="1">Go right</button></div>`;
+ c.innerHTML=`<button class="x" aria-label="Close">×</button><h2 id="ch" tabindex="-1">${s[1]}</h2><p>${d.what}</p><dl style="margin:0">${row(res?'Also':'Who’s here',d.who)}${row('What’s wanted',d.want)}${row('Worth knowing',d.rule)}</dl>${s[8].filter(m=>m[0]<=arc).map(m=>`<p class="lt">${m[1]}</p>`).join('')}${id==='shrines'?'<p><button class="ln" data-rd>Walk the round tonight</button></p>':''}${THR[id]?`<p class="thr"><a href="${THR[id][0]}">${THR[id][1]}</a></p>`:''}${FILE[id]?`<p><a href="/dreaming/the-files/#${FILE[id]}">We’ve got a file</a></p>`:''}${s[9].length?`<p class="src">From ${s[9].filter(k=>+(/\d+/.exec(k)||[0])[0]<=arc).map(k=>`<a href="${W+SRC[k]}">${k}</a>`).join(', ')}</p>`:''}<div class="pn"><button data-n="-1">Go left</button><button data-n="1">Go right</button></div>`;
  const b=document.querySelector(`[data-id="${id}"]`),sc=$('#scr');sc.scrollTo({left:b.offsetLeft-sc.clientWidth/2,behavior:calm?'auto':'smooth'});
  c.className=b.getBoundingClientRect().left>innerWidth/2&&sc.scrollWidth<=sc.clientWidth+4?'L':'R';c.style.setProperty('--h',res?'#f4e6a8':{above:'#ffc98a',below:'#ff9a70',found:'#cfdcff'}[L]);c.hidden=false;c.scrollTop=0;c.querySelector('h2').focus({preventScroll:true});ping(s[2])}
 const step=n=>{const v=vis(),i=v.findIndex(s=>s[0]===open);card(v[(i+n+v.length)%v.length][0])};
@@ -250,7 +252,7 @@ addEventListener('keydown',e=>{if(!open){if(e.key==='Escape'&&R)home();return}if
 $('#lay').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.l)};
 const LOOK={'':'Just a town again.',lucy:'The colour runs. There’s red in the walls, and blades in nearly everyone.',avery:'There are handprints on everything anyone ever cared about. And lines, between all of them.',verona:'There’s a skin over it all, and wet threads. The sky looks like the roof of a cave.'};
 $('#eye').onclick=e=>{const b=e.target.closest('button');if(!b)return;eye=b.dataset.e;const id=open;show();if(id&&!vis().some(s=>s[0]===id))shut(false);say(LOOK[eye])};
-$('#arc').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const was=arc;arc=+b.dataset.a;try{localStorage.setItem('kennet',JSON.stringify({arc}))}catch(x){}shut(false);if(arc<NEED[L]){L='above';tone()}show();b.focus();
+$('#arc').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const was=arc;arc=+b.dataset.a;try{localStorage.setItem('kennet',JSON.stringify({arc}));localStorage.setItem('cast-far',JSON.stringify({pact:2,...JSON.parse(localStorage.getItem('cast-far')||'{}'),pale:Math.min(arc,25)}))}catch(x){}shut(false);if(arc<NEED[L]){L='above';tone()}show();b.focus();
  say(arc>=17&&was<17?'There are three of them now.':arc>=14&&was<14?'Something’s opened, underneath.':arc===99?'Nothing’s hidden from you now.':'The rest stays dark.')};
 // ---- sound: a low chord for each town, and a bell where you touch ----
 let out,osc=[];const CH={above:[110,164.8,220],below:[55,58.3,82.4],found:[220,277.2,415.3]};
