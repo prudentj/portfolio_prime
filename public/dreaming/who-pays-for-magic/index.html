@@ -270,12 +270,13 @@ html{scroll-behavior:smooth}
   <div id="night">
     <canvas id="ntc" role="img" aria-label="A small figure with a lantern on a dark road, under a few stars."></canvas>
     <p id="nts" aria-live="polite"></p>
+    <div id="ntq"></div>
     <button id="ntx">leave</button><button id="ntm" aria-pressed="true">sound on</button><button id="ntr" hidden>read the bill</button>
   </div>
   <div class="wrap" style="width:100%">
     <p class="eyebrow">A field guide, kept by a practitioner who has read the fine print</p>
     <h1 id="h1">Who pays for magic?</h1>
-    <p class="lede">Every spell has a bill. Walk a little way in the dark, and see <em>who settles yours</em>.</p>
+    <p class="lede">Every light is burning something. Take a lantern down the road tonight, and see <em>who pays for yours</em>.</p>
     <div class="ntgo"><button id="ntb">Take the lantern</button><a href="#v2">Go straight to the guide</a></div>
   </div>
 </header>
@@ -2951,6 +2952,11 @@ header.top{min-height:100svh;padding-top:clamp(84px,13vh,140px);display:flex;fle
 #night.go>button{display:block}#night.go>button[hidden]{display:none}
 #ntx{left:8px;top:8px}#ntm{right:8px;top:8px}
 #night.go>#ntr{left:50%;top:37%;transform:translateX(-50%);min-height:48px;padding:0 24px;border:1px solid #8a7fa6;border-radius:99px;color:#efeaf7;background:rgba(22,18,31,.6);font-size:20px;white-space:nowrap}
+#ntq{position:absolute;left:12px;right:12px;bottom:calc(max(8vh,34px) + 62px);display:none;flex-wrap:wrap;justify-content:center;gap:10px}
+#night.go #ntq{display:flex;pointer-events:none}
+#ntq button{pointer-events:auto;min-height:44px;padding:0 20px;border:1px solid #6a5e86;border-radius:99px;background:rgba(14,11,22,.78);color:#e6e1f2;font:italic 19px/1 "Fanwood Text",Georgia,serif;animation:ntin 1.2s both}
+#ntq button:hover{border-color:#ffc98a;color:#ffe3c2}#ntq button:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
+@keyframes ntin{from{opacity:0}}
 html.walking{overflow:hidden}
 #top>aside.sn{position:relative;top:auto;right:auto;align-self:flex-start;margin:26px 0 0;width:fit-content;max-width:min(34ch,80vw);z-index:1}
 .ntgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px}
@@ -2972,7 +2978,7 @@ const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const rng=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296;
 const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t)))})`;
 const GOLD=[255,178,92],SILVER=[196,206,255],VIOLET=[174,144,255],RED=[255,111,134],TEAL=[150,236,226],DARK=[5,4,9];
-const FIELD=920,HILL=2050,BEAST=2235,BILL=4000,END=5250;
+const FIELD=920,HILL=2050,BEAST=2235,BILL=4000,END=5250,DOOR=500,BELLS=1590;
 let W,H,Z0;
 function size(){const d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);Z0=clamp(Math.min(H/620,W/520),.7,1.6)}
 new ResizeObserver(()=>{size();draw()}).observe(box);
@@ -2982,51 +2988,67 @@ function makeTree(seed){const t=document.createElement('canvas');t.width=680;t.h
   (function limb(x,y,a,l,w){if(l<7)return;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(lerp(x,X,.5)+(r()-.5)*l*.3,lerp(y,Y,.5),X,Y);g.stroke();
     const n=r()<.35?3:2;for(let i=0;i<n;i++)limb(X,Y,a+(r()-.5)*1.35-(a+Math.PI/2)*.12,l*(.66+r()*.16),w*.66)})(340,560,-Math.PI/2+(r()-.5)*.15,96,13);return t}
 const TREES=[11,23,37,58,71,94].map(makeTree),R=rng(5),trees=[];
-for(let x=-700;x<4300;x+=80+R()*190)if(!(x>740&&x<1420)&&!(x>1960&&x<2520)&&!(x>2850&&x<3560))trees.push([x,R()*6|0,.35+R()*.45]);
+for(let x=-700;x<4300;x+=80+R()*190)if(!(x>740&&x<1420)&&!(x>1960&&x<2520)&&!(x>2850&&x<3560)&&Math.abs(x-DOOR)>70&&Math.abs(x-BELLS-50)>120)trees.push([x,R()*6|0,.35+R()*.45]);
 for(let x=3620;x<4240;x+=30+R()*34)trees.push([x,R()*6|0,.6+R()*.5]);
 const stars=Array.from({length:170},()=>[R(),R()*.75,R()*1.1+.35,R()*TAU]);
 const others=Array.from({length:34},()=>[R(),R()*3|0,R()*5,R()*TAU,8+R()*22]);
+const eyes=Array.from({length:17},(_,i)=>({x:130+i*228+R()*90,h:26+R()*90,p:R()*9,s:.8+R()*.6})).filter(e=>!(e.x>740&&e.x<1420)&&!(e.x>1960&&e.x<2520)&&!(e.x>2750&&e.x<4400));
+const chimes=[220,261.6,329.6,392,440].map((f,i)=>({f,x:BELLS+10+i*20,len:26+((i*7)%4)*7,t:-9}));
 const sparks=Array.from({length:74},(_,i)=>({x:800+R()*600,h:8+R()*70,p:R()*TAU,d:R(),i}));
 
-let P,held=false,T=0,sayTimer,live=false;
+let P,V=null,ptr=null,spot=null,downAt=0,held=false,T=0,sayTimer,live=false;
 const once=(k,s,n)=>{if(!P.said[k]){P.said[k]=1;say(s,n)}};
-function init(){P={x:0,v:0,step:0,mode:'idle',L:.95,t:0,A:0,B:0,r:0,hold:0,wait:0,self:1,bow:0,comp:null,cl:0,said:{},zoom:0,camY:ground(0)};$('ntr').hidden=true}
+function init(){P={x:0,v:0,step:0,mode:'idle',L:.95,t:0,A:0,B:0,r:0,hold:0,wait:0,self:1,bow:0,comp:null,cl:0,said:{},zoom:0,camY:ground(0),door:0,opened:false,freed:false,snuff:0,price:'',lamps:[],px:0};offer([]);$('ntr').hidden=true}
 function say(s,secs=5){const e=$('nts');clearTimeout(sayTimer);e.textContent=s;e.classList.add('on');if(secs)sayTimer=setTimeout(()=>e.classList.remove('on'),secs*1000)}
+// quiet choices, under your feet
+function offer(list){$('ntq').replaceChildren(...list.map(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{offer([]);cv.focus({preventScroll:true});fn()};return b}))}
+const letGo=['let it go',()=>{P.freed=T||.01;say('It stands there a while. Then it goes.');[329.6,392,493.9].forEach((f,i)=>bell(f,.05,i*.3));if(P.x>3120&&!P.snuff)offer([snuffIt])}],
+  snuffIt=['put the lantern out',()=>{P.snuff=P.x;say('Dark, then. Your eyes get used to it.');bell(196,.06);if(P.B==='take'&&!P.freed)offer([letGo])}];
+const PRICES={name:['my name','You say it once. It keeps the sound.','It says your name, and now you can’t.'],memory:['a good memory','You choose one. It’s gone before you can check which.','You can feel the gap. You can’t feel the shape.'],day:['a warm day','You thought you had plenty of those.','Some part of June will always be cold now.']};
 const hush=()=>$('nts').classList.remove('on'),go=(m)=>{P.mode=m;P.t=0};
 function update(dt){
   P.t+=dt;const m=P.mode;
   P.v=lerp(P.v,m==='walk'&&held?54:m==='led'?(held?58:42):0,1-Math.exp(-dt*3));if(!['walk','led'].includes(m))P.v*=1-clamp(dt*6);
   P.x=Math.min(P.x+P.v*dt,END);P.step+=P.v*dt/9;
   if(m==='walk'){
-    const top1=P.A==='take'?1:.82,top2=P.B==='take'?1:.85,x=P.x;
-    P.L=!P.A?lerp(.95,.42,sm(0,FIELD,x)):!P.B?lerp(top1,.4,sm(FIELD,HILL,x)):lerp(top2,.1,sm(HILL,BILL,x));
+    const top1=P.A==='take'?1:.82,top2=P.freed?.5:P.B==='take'?1:.85,x=P.x;
+    const want=P.snuff?0:!P.A?lerp(.95,.42,sm(0,FIELD,x)):!P.B?lerp(top1,.4,sm(FIELD,HILL,x)):lerp(top2,.1,sm(HILL,BILL,x));
+    P.L=lerp(P.L,want,1-Math.exp(-dt*2.5));
+    for(const b of chimes)if(P.px<b.x&&x>=b.x)ring(b);P.px=x;
     if(x>14&&!P.said.go){P.said.go=1;hush()}
-    if(x>230)once('burn',"It's burning something. It always is.");
-    if(P.B){P.self=1-.68*sm(2820,3700,x);if(x>2780)once('none','Nobody else out here.');if(x>3180)once('you','So it burns you.')}
-    if(!P.A&&x>=FIELD||P.A&&!P.B&&x>=HILL){P.enc=P.A?'B':'A';P.x=P.A?HILL:FIELD;P.hold=P.wait=0;P.armed=false;P.asked=false;go('ask');say(P.enc==='A'?'Your light is low.':'Someone is already here.',2.4)}
-    if(x>=BILL){P.x=BILL;P.L=0;go('out');say('Then the bill comes.',3.4)}
+    if(x>230)once('burn','The lantern is lit. Something is paying for that.');
+    if(P.B){P.self=P.snuff?Math.min(1,P.self+dt*.06):1-.68*sm(2820,3700,x);
+      if(P.B==='take'&&x>2540&&!P.said.hum){once('hum','The line hums in your hand.');offer([letGo])}
+      if(x>2800)once('none','Nobody out here but you.');
+      if(x>3120&&!P.said.you){once('you','So it burns you.');offer(P.B==='take'&&!P.freed?[letGo,snuffIt]:[snuffIt])}
+      if(x>3780&&!P.said.off){P.said.off=1;offer([])}}
+    if(!P.A&&x>=FIELD||P.A&&!P.B&&x>=HILL){P.enc=P.A?'B':'A';P.x=P.A?HILL:FIELD;P.hold=P.wait=0;P.armed=false;P.asked=false;go('ask');say(P.enc==='A'?'The light is getting low. The field is full of it.':'That hill just opened an eye.',2.8)}
+    if(x>=BILL){P.x=BILL;P.L=0;go('out');offer([]);say('This is where it comes due.',3.4)}
   }else if(m==='ask'){ // still holding on from the walk counts too, if you never let go
-    if(P.t>3.2&&!P.asked){P.asked=true;say('Hold to take. Let go to ask.',0)}
+    if(P.t>3.4&&!P.asked){P.asked=true;say(P.enc==='A'?'Hold on, and take it. Let go, and ask.':'Hold on, and bind it. Let go, and ask.',0)}
     if(!held||P.t>6.5)P.armed=true;
     if(P.asked&&P.armed&&held){P.hold+=dt;P.wait=Math.max(0,P.wait-dt)}else{P.hold=Math.max(0,P.hold-dt*2);if(P.asked&&!held)P.wait+=dt}
     if(P.enc==='B')P.bow=Math.max(P.bow*(1-dt),sm(1,5,P.wait));
     const how=P.hold>1.9?'take':P.wait>5?'ask':0;
     if(how){P[P.enc]=how;P.r=0;P.L0=P.L;go('got');hush();
       if(how==='take'){[110,155.6,164.8].forEach((f,i)=>bell(f,.09,i*.05))}else[329.6,392,493.9].forEach((f,i)=>bell(f,.05,i*.3));
-      setTimeout(()=>live&&say(P.enc==='A'?(how==='take'?'That was easy.':'A few of them come with you.'):(how==='take'?'It lets you. For now.':'It names a price. You nod.'),4.5),900)}
+      P.told=false}
   }else if(m==='got'){
+    if(P.t>.9&&!P.told){P.told=true;if(P.enc==='A')say(P.A==='take'?'They go out so quietly.':'A few of them decide to come along.',4.5);else if(P.B==='take')say('It lets you tie the knot. It watches how you do it.',5)}
     P.r=sm(0,3.4,P.t);P['r'+P.enc]=P.r;const h=P[P.enc];P.L=lerp(P.L0,h==='take'?1:P.enc==='A'?.82:.85,P.r);if(P.enc==='B')P.bow=h==='ask'?1:0;
-    if(P.t>4.6)go('walk');
+    if(P.t>(P.enc==='B'&&h==='ask'?1.6:4.6)){if(P.enc==='B'&&h==='ask'){go('price');say('It will light your way. What can you spare?',0);offer(Object.entries(PRICES).map(([k,v])=>[v[0],()=>{P.price=k;go('given');say(v[1],4.2);bell(246.9,.07);bell(370,.05,.4)}]))}else go('walk')}
+  }else if(m==='given'){P.r=P.rB=Math.max(P.rB,sm(0,2.5,P.t));P.L=lerp(P.L,.85,1-Math.exp(-dt*2));if(P.t>4.2)go('walk')
   }else if(m==='out'){
-    if(P.t>4.2)once('b1',P.B==='take'?'It was patient.':'It came for its part.',4.5);
-    if(P.t>10.5)once('b2',P.A==='take'?'Nothing is left back there to ask.':'A few of them stayed.',4.5);
+    if(P.t>4.2)once('b1',P.freed?'It could have. It only looks at you.':P.B==='take'?'It remembers the knot.':PRICES[P.price||'name'][2],4.8);
+    if(P.t>10.5)once('b2',P.A==='take'?'You look back. The field is dark.':'The small ones are still here.',4.5);
     if(P.t>16.5){go('come');P.comp=P.x+430}
   }else if(m==='come'){
-    P.cl=sm(0,2,P.t);P.comp=lerp(P.x+430,P.x+38,sm(0,8,P.t));
-    if(P.t>8.8){go('kindle');say("You don't owe me for this.",6);[220,277.2,329.6,440,554.4].forEach((f,i)=>bell(f,.09,i*.22))}
+    P.cl=sm(0,2,P.t);P.comp=lerp(P.x+430,P.x+38,sm(0,8,P.t));if(P.t>6.2)once('there',P.snuff?'There you are. I saw you put it out.':'There you are. I saw your light go.',4);
+    if(P.t>10.4){go('kindle');say("You don't owe me for this.",6);[220,277.2,329.6,440,554.4].forEach((f,i)=>bell(f,.09,i*.22))}
   }else if(m==='kindle'){P.L=sm(0,3,P.t);P.self=lerp(.32,1,sm(.5,5,P.t));if(P.t>5.5)go('led')}
-  else if(m==='led'){P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.x>=END-1)go('end')}
-  else if(m==='end'){P.zoom=calm?1:sm(1,14,P.t);if(P.t>11)once('e1','Someone paid for every light out there.',6);if(P.t>19)once('e2','One of them was a gift.',7);if(P.t>23)$('ntr').hidden=false}
+  else if(m==='led'){P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.x>4420)once('easy','You can let go. We’ll still get there.',5);if(P.x>=END-1)go('end')}
+  else if(m==='end'){P.zoom=calm?1:sm(1,14,P.t);if(P.t>4)once('e0','Look how far back it goes.',4.5);if(P.t>11)once('e1','Someone paid for every light out there.',5);if(P.t>18)once('e2','One of them was a gift.',5);if(P.t>25)once('e3','You have some to spare. Touch the dark.',0);if(P.t>27)$('ntr').hidden=false}
+  P.door=lerp(P.door,P.opened?1:0,1-Math.exp(-dt*1.6));
   P.camY=lerp(P.camY,ground(P.x),1-Math.exp(-dt*1.5));
 }
 
@@ -3059,10 +3081,23 @@ function draw(){
   const lit=x=>clamp(P.L*sm(240,20,Math.abs(x-P.x-14))+(P.comp?P.cl*sm(240,20,Math.abs(x-P.comp)):0)),seen=(x,p=400)=>X(x)>-p*z&&X(x)<W+p*z;
   for(const[x,i,s]of trees)if(seen(x))c.drawImage(TREES[i],X(x)-340*s*z,Y(ground(x)+6)-560*s*z,680*s*z,560*s*z);
 
+  V={X,Y,z};
+  // where you point, the lantern leans
+  if(live&&ptr&&P.L>.03&&!e){const dx=ptr[0]-lx,dy=ptr[1]-ly,d=Math.hypot(dx,dy)||1,k=Math.min(d,230*z)/d,to=[lx+dx*k,ly+dy*k];spot=spot?[lerp(spot[0],to[0],.12),lerp(spot[1],to[1],.12)]:to;glow(spot[0],spot[1],150*z,GOLD,.34*P.L*fl)}else spot=null;
+  // things that watch from the trees, and shut their eyes when the light finds them
+  if(live&&far>.5&&(mode==='walk'||mode==='ask'))for(const w of eyes){if(!seen(w.x,60))continue;const x=X(w.x),y=Y(ground(w.x)-w.h),near=Math.min(Math.hypot(x-lx,y-ly)/(150*z*Math.max(P.L,.3)),spot?Math.hypot(x-spot[0],y-spot[1])/(105*z):9),open=sm(.85,1.25,near)*(Math.sin(T*.7+w.p*3)>-.93?1:0);if(open<.05)continue;c.fillStyle=`rgba(236,222,170,${.62*open})`;for(const d of[-1,1]){c.beginPath();c.ellipse(x+d*3.6*w.s*z,y,1.5*w.s*z,1.5*w.s*z*open,0,0,TAU);c.fill()}}
+  // a door with no house. Someone may have left it on for you
+  if(seen(DOOR)){const x=X(DOOR),y=Y(ground(DOOR)+3),o=P.door;glow(x,y-36*z,(60+110*o)*z,GOLD,(.12+.42*o)*Math.max(far,.5));c.fillStyle=mix([20,14,16],[255,214,150],o);c.fillRect(x-15*z,y-72*z,30*z,72*z);c.fillStyle='#07060b';const w=lerp(30,7,o)*z;c.beginPath();c.moveTo(x-15*z,y-72*z);c.lineTo(x-15*z+w,y-(72-4*o)*z);c.lineTo(x-15*z+w,y+2*o*z);c.lineTo(x-15*z,y);c.fill();c.fillStyle='rgba(255,196,120,.8)';c.fillRect(x-15*z,y-1.6*z,30*z,1.6*z);c.beginPath();c.arc(x-15*z+w*.82,y-34*z,1.5*z,0,TAU);c.fill();c.strokeStyle='#07060b';c.lineWidth=4*z;c.strokeRect(x-17*z,y-74*z,34*z,75*z)}
+  // bells on a line
+  if(seen(BELLS+50)&&z>.4){const y0=ground(BELLS+50)-104;c.strokeStyle='#050409';c.lineCap='round';c.lineWidth=4*z;for(const k of[0,100]){c.beginPath();c.moveTo(X(BELLS+k),Y(ground(BELLS+k)+4));c.lineTo(X(BELLS+k),Y(y0-6));c.stroke()}
+    c.lineWidth=1*z;c.strokeStyle='rgba(150,135,160,.55)';c.beginPath();c.moveTo(X(BELLS),Y(y0));c.quadraticCurveTo(X(BELLS+50),Y(y0+14),X(BELLS+100),Y(y0));c.stroke();
+    for(const b of chimes){const u=(b.x-BELLS)/100,ty=y0+28*u*(1-u),age=T-b.t,sw=(age<5?Math.sin(age*7)*.5*Math.exp(-age*.9):0)+(calm?0:Math.sin(T*.9+b.x)*.03),bx=X(b.x+Math.sin(sw)*b.len),by=Y(ty+Math.cos(sw)*b.len),hot=clamp(1-age/2.4);b.sx=bx;b.sy=by;
+      c.strokeStyle='rgba(150,135,160,.5)';c.beginPath();c.moveTo(X(b.x),Y(ty));c.lineTo(bx,by);c.stroke();glow(bx,by+3*z,34*z,GOLD,.55*hot);c.fillStyle=mix([92,78,84],[255,222,170],Math.max(hot,lit(b.x)*.5));c.beginPath();c.moveTo(bx-4.6*z,by+7*z);c.quadraticCurveTo(bx-3.6*z,by-3*z,bx,by-3*z);c.quadraticCurveTo(bx+3.6*z,by-3*z,bx+4.6*z,by+7*z);c.fill();c.beginPath();c.arc(bx,by+8*z,1.4*z,0,TAU);c.fill()}}
+
   // the one on the hill. Its antlers pass for trees until it moves
-  const rB=P.rB||0,held2=mode==='ask'&&P.enc==='B'?clamp(P.hold/1.9):P.B==='take'?1:0,snapped=P.B==='take'&&(P.x>=BILL&&(mode!=='out'||P.t>4));
+  const rB=P.rB||0,held2=mode==='ask'&&P.enc==='B'?clamp(P.hold/1.9):P.B==='take'&&!P.freed?1:0,snapped=P.freed?T-P.freed>.9:P.B==='take'&&(P.x>=BILL&&(mode!=='out'||P.t>4));
   const hx=BEAST-62-20*P.bow,hy=ground(BEAST)-96+42*P.bow;
-  if(seen(BEAST)&&!(mode==='out')){const gone=P.x>=BILL&&e<.2;if(!gone){const bx=X(BEAST),by=Y(ground(BEAST)+6),tone=P.B==='take'?RED:VIOLET;
+  if(seen(BEAST)&&!(mode==='out')){const gone=P.x>=BILL&&e<.2;if(!gone){const bx=X(BEAST),by=Y(ground(BEAST)+6),tone=P.B==='take'&&!P.freed?RED:VIOLET;
     glow(bx-10*z,by-100*z,250*z,tone,(.16+.3*sm(1500,HILL,P.x))*far+.12*e);
     c.save();c.translate(bx,by);c.scale(z,z);c.fillStyle='#050409';
     c.beginPath();c.moveTo(-58,2);c.bezierCurveTo(-68,-40,-62,-96,-22,-114);c.bezierCurveTo(6,-126,30,-96,62,-88);c.bezierCurveTo(96,-84,128,-74,146,-34);c.quadraticCurveTo(154,-10,150,2);c.fill();c.strokeStyle='#050409';c.lineWidth=1.4;c.beginPath();for(let i=0;i<30;i++){const t=i/29,x=-34+t*150,y=t<.3?-112+Math.abs(t-.12)*40:-103+t*36+Math.sin(t*5)*4;c.moveTo(x,y+8);c.lineTo(x+9,y-5-(i*7%5))}c.stroke();
@@ -3070,7 +3105,7 @@ function draw(){
     c.translate(-46-20*P.bow,-112+44*P.bow);c.rotate(-.12-.42*P.bow+(calm?0:Math.sin(T*.7)*.015));
     for(const[i,a]of[[0,-.42],[3,.3]]){c.save();c.translate(2,-10);c.rotate(a);c.drawImage(TREES[i],-340*.32,-560*.32,680*.32,560*.32);c.restore()}
     c.beginPath();c.moveTo(18,10);c.quadraticCurveTo(14,-20,-8,-20);c.quadraticCurveTo(-34,-10,-54,4);c.quadraticCurveTo(-58,14,-46,16);c.quadraticCurveTo(-16,20,18,10);c.fill();c.restore();
-    const o=sm(HILL-420,HILL-120,P.x)*(P.B==='take'?1-.75*rB:1);eye(X(BEAST-46-20*P.bow-13),Y(ground(BEAST)+6-112+44*P.bow-7+6*P.bow),Math.max(2.1*z,1),tone,o*far);
+    const o=sm(HILL-420,HILL-120,P.x)*(P.B==='take'&&!P.freed?1-.75*rB:1);eye(X(BEAST-46-20*P.bow-13),Y(ground(BEAST)+6-112+44*P.bow-7+6*P.bow),Math.max(2.1*z,1),tone,o*far);
     if(held2&&e<.5){c.save();c.translate(bx+20*z,by);c.scale(1,.2);c.strokeStyle=`rgba(${RED},.85)`;c.lineWidth=3*z;c.beginPath();c.arc(0,0,150*z,Math.PI,Math.PI+TAU*held2);c.stroke();c.lineWidth=2*z;c.setLineDash([9*z,8*z]);c.beginPath();c.arc(0,0,128*z,Math.PI,Math.PI+TAU*held2);c.stroke();c.restore();glow(bx,by,170*z,RED,.2*held2)}
   }}
   // what the bargain, or the binding, is tied to
@@ -3083,14 +3118,15 @@ function draw(){
   for(const s of sparks){let wx=s.x+(calm?0:Math.sin(T*.5+s.p)*12),wy=ground(s.x)-s.h+(calm?0:Math.sin(T*.8+s.p*2)*6),a=.75+.25*Math.sin(T*1.7+s.p),tx=P.x+14,ty=ground(P.x)-20;
     if(P.A==='take'){const k=sm(s.d*.55,s.d*.55+.42,rA);if(k>=1)continue;wx=lerp(wx,tx,k);wy=lerp(wy,ty,k)-Math.sin(k*Math.PI)*30;a*=1-k*.4}
     else if(pullA){wx=lerp(wx,tx,pullA*(.4+s.d));wy=lerp(wy,ty,pullA*(.4+s.d))}
-    else if(s.i<7){const ox=P.x-6+Math.cos(T*.45+s.i*.9)*(26+s.i*5),oy=ground(P.x)-42-s.i*5+Math.sin(T*.7+s.i)*12;const k=P.A==='ask'?.35+.65*rA:nearA*.35;wx=lerp(wx,ox,k);wy=lerp(wy,oy,k);
+    else if(s.i<7&&(P.A||mode==='ask')){const ox=P.x-6+Math.cos(T*.45+s.i*.9)*(26+s.i*5),oy=ground(P.x)-42-s.i*5+Math.sin(T*.7+s.i)*12;const k=P.A==='ask'?.35+.65*rA:nearA*.35;wx=lerp(wx,ox,k);wy=lerp(wy,oy,k);
       if(P.A){a*=1-sm(3300,BILL,P.x)*(1-(mode==='out'?sm(10,13,P.t)*.8:mode==='walk'?0:1))}}
-    if(!seen(wx,40))continue;const x=X(wx),y=Y(wy);glow(x,y,Math.max(15*z,5),TEAL,a*.55);c.fillStyle=`rgba(232,255,250,${a})`;c.beginPath();c.arc(x,y,Math.max(1.5*z,.7),0,TAU);c.fill()}
+    if(!seen(wx,40))continue;let x=X(wx),y=Y(wy);if(ptr&&live&&P.A!=='take'&&!e){const dx=ptr[0]-x,dy=ptr[1]-y,k=.42*sm(150*z,20*z,Math.hypot(dx,dy));x+=dx*k;y+=dy*k}glow(x,y,Math.max(15*z,5),TEAL,a*.55);c.fillStyle=`rgba(232,255,250,${a})`;c.beginPath();c.arc(x,y,Math.max(1.5*z,.7),0,TAU);c.fill()}
   // the bill
-  if(mode==='out'){const col=P.B==='take'?RED:VIOLET,a=sm(3.6,5,P.t)*(1-sm(8.2,9.6,P.t)),near=sm(4,8.4,P.t),ex=lerp(px-190*z,px-34*z,near),ey=lerp(py-120*z,py-62*z,near),r=lerp(2.4,P.B==='take'?6:4,near)*z;eye(ex,ey,r,col,a);eye(ex+r*7,ey+r*.6,r,col,a)}
+  if(mode==='out'){const col=P.freed?SILVER:P.B==='take'?RED:VIOLET,a=sm(3.6,5,P.t)*(1-sm(8.2,9.6,P.t)),near=sm(4,8.4,P.t)*(P.freed?.45:1),ex=lerp(px-190*z,px-34*z,near),ey=lerp(py-120*z,py-62*z,near),r=lerp(2.4,P.B==='take'?6:4,near)*z;eye(ex,ey,r,col,a);eye(ex+r*7,ey+r*.6,r,col,a)}
   if(P.comp)person(qx,qy,z*1.08,mode==='come'?P.t*3:mode==='led'?P.step+.6:0,SILVER,P.cl,mode==='come'||mode==='kindle'?-1:1);
-  person(px,py,z,P.step,GOLD,P.L*fl,1,mode==='out'?P.self*(1-.55*sm(6,9,P.t)):P.self);
-  if(e>.3){const at=[[60,GOLD],[3000,GOLD],[3260,GOLD],[3520,GOLD],[BILL-8,GOLD],[BILL+60,SILVER],[END-14,GOLD],[END+30,SILVER],[BEAST,P.B==='take'?RED:VIOLET]];for(const[x,col]of at){const o=sm(3+(END-x)/650,7+(END-x)/650,P.t),big=col===SILVER?1:.6;glow(X(x),Y(ground(x))-4,30*big,col,o*.95);c.fillStyle=`rgba(255,252,250,${o*big})`;c.beginPath();c.arc(X(x),Y(ground(x))-4,1.6,0,TAU);c.fill()}}
+  person(px,py,z,P.step,GOLD,P.L*fl,1,mode==='out'?P.self*(1-(P.freed?0:.55)*sm(6,9,P.t)):P.self);
+  if(e>.3){const at=[[60,GOLD],...(P.opened?[[DOOR,GOLD]]:[]),...[3000,3260,3520].filter(x=>!P.snuff||x<P.snuff).map(x=>[x,GOLD]),[BILL-8,GOLD],[BILL+60,SILVER],[END-14,GOLD],[END+30,SILVER],[BEAST,P.B==='take'&&!P.freed?RED:VIOLET]];for(const[x,col]of at){const o=sm(3+(END-x)/650,7+(END-x)/650,P.t),big=col===SILVER?1:.6;glow(X(x),Y(ground(x))-4,30*big,col,o*.95);c.fillStyle=`rgba(255,252,250,${o*big})`;c.beginPath();c.arc(X(x),Y(ground(x))-4,1.6,0,TAU);c.fill()}}
+  for(const l of P.lamps){const a=sm(0,1.4,T-l.t),x=l.x*W,y=l.y*H;glow(x,y,(16+26*(1-sm(0,2.5,T-l.t))),GOLD,a*(.85+.12*Math.sin(T*1.4+l.x*40)));c.fillStyle=`rgba(255,246,228,${a})`;c.beginPath();c.arc(x,y,1.6,0,TAU);c.fill()}
 }
 
 // sound, all made in the page
@@ -3106,25 +3142,38 @@ function music(dt){nextBell-=dt;if(nextBell>0)return;
   if(P.mode==='led'||P.mode==='end'){const s=[220,277.2,329.6,370,440,554.4,659.3];bell(s[Math.random()*7|0],.06);if(Math.random()<.4)bell(s[Math.random()*4|0],.04,.4);nextBell=1.5+Math.random()*2}
   else{if(P.mode!=='out'&&P.mode!=='come'&&P.x<3500)bell([220,261.6,329.6,392][Math.random()*4|0],.045);nextBell=4+Math.random()*4}}
 
+// touching things
+function ring(b){if(T-b.t<.45)return;b.t=T;bell(b.f*2,.07);bell(b.f,.03)}
+function lamp(x,y){y=Math.max(y,ridge(0,x)+5);P.lamps.push({x:x/W,y:clamp(y/H,0,.97),t:T});bell([220,277.2,329.6,440,554.4,659.3][P.lamps.length*5%6],.08);if(P.lamps.length===1)hush();if(P.lamps.length===6)once('seen','Someone will see that.',5)}
+function touch(x,y){if(!V)return;
+  if(P.mode==='end'){if(P.t>16&&P.lamps.length<120)lamp(x,y);return}
+  if(P.x<1100&&!P.opened&&Math.hypot(x-V.X(DOOR),y-V.Y(ground(DOOR)-34))<52*V.z){P.opened=true;P.said.burn=1;say('Nobody home. They left a light on anyway.');[329.6,440].forEach((f,i)=>bell(f,.07,i*.2))}}
+const brush=()=>{if(live&&ptr)for(const b of chimes)if(b.sx!=null&&Math.abs(P.x-BELLS)<900&&Math.hypot(b.sx-ptr[0],b.sy+3-ptr[1])<Math.max(11*V.z,13))ring(b)};
+const at=e=>{const q=cv.getBoundingClientRect();ptr=[e.clientX-q.left,e.clientY-q.top]};
+
 // going in and coming back
 const outside=()=>[...document.body.children,...$('top').children].filter(n=>n!==box&&n!==$('top')&&!/^(SCRIPT|STYLE)$/.test(n.tagName));
 let last=0,raf=0;
-function start(){init();live=true;held=false;go('walk');box.classList.add('go');document.documentElement.classList.add('walking');outside().forEach(n=>n.inert=true);cv.tabIndex=0;cv.setAttribute('aria-label','A small figure with a lantern on a dark road. Hold the mouse, a finger or the space bar to walk. Let go to stop.');size();cv.focus({preventScroll:true});audio();say('Hold to walk.',0);wake()}
-function leave(){const done=P.mode==='end',a=P.A,b=P.B;live=false;held=false;box.classList.remove('go');document.documentElement.classList.remove('walking');outside().forEach(n=>n.inert=false);cv.removeAttribute('tabindex');cv.setAttribute('aria-label','A small figure with a lantern on a dark road, under a few stars.');hush();clearTimeout(sayTimer);if(A)A.suspend();init();size();
+function start(){init();live=true;held=false;go('walk');box.classList.add('go');document.documentElement.classList.add('walking');outside().forEach(n=>n.inert=true);cv.tabIndex=0;cv.setAttribute('aria-label','A small figure with a lantern on a dark road. Hold the mouse, a finger or the space bar to walk. Let go to stop.');size();cv.focus({preventScroll:true});audio();say('Hold to walk. Touch anything that looks back.',0);wake()}
+function leave(){const done=P.mode==='end',a=P.A,b=P.B,{freed,snuff,price,lamps:{length:n}}=P;ptr=null;live=false;held=false;box.classList.remove('go');document.documentElement.classList.remove('walking');outside().forEach(n=>n.inert=false);cv.removeAttribute('tabindex');cv.setAttribute('aria-label','A small figure with a lantern on a dark road, under a few stars.');hush();clearTimeout(sayTimer);if(A)A.suspend();init();size();
   if(!done){$('ntb').focus();return}
   const w=(col,s)=>`<b style="color:${col}">${s}</b>`;
-  $('walked').innerHTML=`Out there you ${a==='take'?'took the small lights without asking. The chart calls that '+w('#3fc6c9','extraction')+', and the field paid':'waited for the small lights to come. The chart calls that '+w('#62d08f','stewardship')+', and it paid you less'}. On the hill you ${b==='take'?'put a ring around someone. That is '+w('#ff6f86','domination')+', and it waited':'said yes to a price. That is '+w('#ae90ff','exchange')+', and it came due'}. On the empty stretch, you paid. And then someone lit your lantern and asked for nothing. You won't find that one on the chart.`;
+  $('walked').innerHTML=(a==='take'?`You took the lights in the field, and they went out. That is ${w('#3fc6c9','extraction')}.`:`You asked the field, and a few came along. That is ${w('#62d08f','stewardship')}.`)+' '+
+    (b==='take'?`You tied a knot around the one on the hill${freed?', and then you undid it':''}. That is ${w('#ff6f86','domination')}${freed?', and almost nobody does the second part':''}.`:`You gave the one on the hill ${({name:'your name',memory:'a good memory',day:'a warm day'})[price]||'what it asked for'}. That is ${w('#ae90ff','exchange')}.`)+
+    ` Where there was nobody else, it burned you${snuff?', until you put it out':''}. Then someone came back for you and asked for nothing${n?`, and you left ${n===1?'a light':n+' lights'} for whoever is next`:''}. That part isn’t on the chart.`;
   document.querySelectorAll('.wlk').forEach(n=>n.hidden=![a==='take'?'ex':'st',b==='take'?'do':'xc'].includes(n.dataset.q));
-  $('walked').hidden=false;window.jpDrift&&jpDrift('walk',(a==='take'?8:0)+(b==='take'?12:0));
+  $('walked').hidden=false;window.jpDrift&&jpDrift('walk',(a==='take'?8:0)+(b==='take'&&!freed?12:0));
   $('v2').scrollIntoView({behavior:'instant'});$('walked').focus({preventScroll:true})}
 $('ntb').onclick=start;$('ntx').onclick=leave;$('ntr').onclick=leave;
 $('ntm').onclick=()=>{soundOn=!soundOn;$('ntm').textContent=soundOn?'sound on':'sound off';$('ntm').setAttribute('aria-pressed',soundOn);if(A){out.gain.cancelScheduledValues(A.currentTime);out.gain.setTargetAtTime(soundOn?.8:0,A.currentTime,.3)}};
 const up=()=>{held=false};
-cv.addEventListener('pointerdown',e=>{if(!live||e.button)return;cv.setPointerCapture(e.pointerId);held=true;audio()});
+cv.addEventListener('pointerdown',e=>{if(!live||e.button)return;cv.setPointerCapture(e.pointerId);held=true;downAt=T;at(e);brush();audio()});
+cv.addEventListener('pointermove',e=>{if(live){at(e);brush()}});cv.addEventListener('pointerleave',()=>{ptr=null});
+cv.addEventListener('pointerup',e=>{if(live&&T-downAt<.35){at(e);touch(...ptr)}if(e.pointerType==='touch')ptr=null});
 for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,up);
 cv.addEventListener('contextmenu',e=>live&&e.preventDefault());
 const key=e=>live&&(e.code==='Space'||e.code==='ArrowRight')&&e.target.tagName!=='BUTTON';
-addEventListener('keydown',e=>{if(live&&e.code==='Escape')leave();else if(key(e)){e.preventDefault();held=true;audio()}});
+addEventListener('keydown',e=>{if(live&&e.code==='Escape')leave();else if(live&&e.code==='Enter'&&e.target===cv){e.preventDefault();if(P.mode==='end')touch(W*Math.random(),H*(.5+.4*Math.random()));else if(V&&Math.abs(P.x-DOOR)<120)touch(V.X(DOOR),V.Y(ground(DOOR)-34))}else if(key(e)){e.preventDefault();held=true;audio()}});
 addEventListener('keyup',e=>{if(key(e))up()});addEventListener('blur',up);
 document.addEventListener('visibilitychange',()=>{up();if(A&&live)document.hidden?A.suspend():A.resume()});
 // the scene only runs while it can be seen
