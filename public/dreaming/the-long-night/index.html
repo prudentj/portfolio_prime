@@ -81,9 +81,27 @@ function update(dt){
     P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.t>4)once('f',"You don’t have to hold on.",7);
     if(P.x>=END-1){P.mode='end';P.t=0}
   }else{P.zoom=calm?1:sm(2,17,P.t);if(P.t>24)once('g','Stay as long as you like.',9);if(P.t>30)$('again').hidden=$('door').hidden=false}
+  sparrow(dt);
   for(const f of P.flowers)f.g=Math.min(1,f.g+dt/3);
   P.camY=lerp(P.camY,ground(P.x),1-Math.exp(-dt*1.5));
 }
+
+const PERCH=k=>Math.min(DARKEST+150+k*215,END+64);
+function sparrow(dt){
+  if(P.mode!=='led'&&P.mode!=='end'){P.b=null;return}
+  if(!P.b)P.b={k:0,u:0,x:P.x-150,y:ground(P.x)-190,d:1};const b=P.b;
+  if(b.u===0){b.fx=b.x;b.fy=b.y;b.tx=PERCH(b.k);b.ty=ground(b.tx)-27}
+  if(b.u<1){b.u=Math.min(1,b.u+dt/(b.k?1.5:2.6));const s=sm(0,1,b.u);b.x=lerp(b.fx,b.tx,s);b.y=lerp(b.fy,b.ty,s)-Math.sin(s*Math.PI)*34}
+  else if(P.mode==='led'&&b.tx-P.x<96&&b.tx<END+60){b.k++;b.u=0;bell(1320,.018);bell(1760,.014,.09)}
+  if(P.mode==='end')b.gone=sm(3,9,P.t);
+}
+function drawSparrow(X,Y,z,mx,my){const b=P.b;
+  for(let k=0;k<=b.k;k++){const x=PERCH(k),a=k<b.k?1:sm(0,.5,b.u);if(X(x)<-20||X(x)>W+20||z<.4)continue;c.strokeStyle=`rgba(9,10,18,${a})`;c.lineWidth=2.6*z;c.beginPath();c.moveTo(X(x),Y(ground(x)+3));c.lineTo(X(x)+.8*z,Y(ground(x)-24));c.stroke()}
+  const go=b.gone||0,fly=b.u<1||go>0,x=lerp(X(b.x),mx,go),y=lerp(Y(b.y),my,go),s=Math.max(z,.5)*(1-.75*go);if(go>=1)return;
+  glow(x,y,30*s,GOLD,.42*(1-go));c.save();c.translate(x,y);c.scale(s,s);if(!fly&&!calm)c.rotate(Math.sin(T*1.7)>.86?.22:0);
+  c.fillStyle=mix(DARK,[222,176,120],.72);c.beginPath();c.ellipse(0,0,5.2,3.5,-.22,0,TAU);c.fill();c.beginPath();c.arc(4.3,-3,2.5,0,TAU);c.fill();
+  c.beginPath();c.moveTo(-4,0);c.lineTo(-10,2.6);c.lineTo(-9,.2);c.fill();c.fillStyle='#2a1d18';c.beginPath();c.moveTo(6.4,-3.5);c.lineTo(8.8,-2.6);c.lineTo(6.4,-2);c.fill();c.beginPath();c.arc(5,-3.6,.55,0,TAU);c.fill();
+  c.fillStyle='rgba(96,66,48,.95)';c.beginPath();if(fly){const w=calm?-6:Math.sin(T*26)*8;c.moveTo(2,-1);c.quadraticCurveTo(-2,w-3,-6,w);c.quadraticCurveTo(-4,0,-2,1.5)}else c.ellipse(-1.4,.2,3.6,1.9,.12,0,TAU);c.fill();c.restore()}
 
 // ---- drawing
 function glow(x,y,r,col,a){if(a<=.003||r<=0)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.25,`rgba(${col},${a*.42})`);g.addColorStop(.6,`rgba(${col},${a*.1})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
@@ -145,6 +163,7 @@ function draw(){
   for(const f of P.flowers){if(!seen(f.x))continue;const x=X(f.x),y=Y(ground(f.x)),h=13*f.g*z;if(e<.6){c.strokeStyle='rgba(150,175,170,.6)';c.lineWidth=1;c.beginPath();c.moveTo(x,y+1);c.lineTo(x,y-h);c.stroke();c.fillStyle='#eef2ff';for(let i=0;i<5;i++){const a=i*TAU/5-1.57;c.beginPath();c.arc(x+Math.cos(a)*2.4*f.g*z,y-h+Math.sin(a)*2.4*f.g*z,1.7*f.g*z,0,TAU);c.fill()}}glow(x,y-h,26*Math.max(z,.6),SILVER,.5*f.g)}
   if(P.comp)person(qx,qy,z*1.08,P.mode==='come'?P.t*3:P.mode==='led'?P.step+.6:0,SILVER,P.cl,P.mode==='come'||P.mode==='kindle'?-1:1);
   person(px,py,z,P.step+(P.mode==='out'&&held?Math.sin(T*5)*.25:0),GOLD,P.L*fl,1);
+  if(P.b)drawSparrow(X,Y,z,mx,my);
   if(P.mode!=='end')for(const[x,i,s]of front){const sx=(x-P.x)*1.55*z+W*.4;if(sx>-700*z&&sx<W+700*z)c.drawImage(TREES[i],sx-340*s*z,H+60*z-560*s*z,680*s*z,560*s*z)}
   if(P.mode==='led'||P.mode==='end'){const a=P.mode==='led'?sm(0,8,P.t):1-e*.7;for(const[u,v,ph,s]of motes)glow(((u*W-P.x*.4+Math.sin(T*.3+ph)*30)%W+W)%W,H*(.3+.45*v)+Math.sin(T*.5+ph)*14,7+5*s,s>.5?GOLD:SILVER,a*(.35+.3*Math.sin(T+ph)))}
   if(e>.3){const at=[...P.flowers.map(f=>[f.x,SILVER]),[520,GOLD],[DARKEST-8,GOLD],[DARKEST+60,SILVER],[4900,GOLD],[END-14,GOLD],[END+30,SILVER]];for(const[x,col]of at){const o=sm(4+(END-x)/520,8+(END-x)/520,P.t);glow(X(x),Y(ground(x))-4,24,col,o*.95);c.fillStyle=`rgba(255,252,244,${o})`;c.beginPath();c.arc(X(x),Y(ground(x))-4,1.5,0,TAU);c.fill()}}

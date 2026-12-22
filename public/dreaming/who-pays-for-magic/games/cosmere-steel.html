@@ -13,8 +13,21 @@
 .b{min-height:48px;padding:8px 22px;border-radius:99px;border:1px solid #7fe0ff;background:#1a1524;color:#7fe0ff;font:600 17px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer}.b:hover{background:#2a2340}.b:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #ae90ff;outline-offset:3px}#cv:focus-visible{outline:0}
 .door{display:inline-flex;align-items:center;gap:10px;border-color:#ffc98a;color:#ffc98a;box-shadow:0 0 26px #ffc98a40}
-</style></head><body>
-<div id="top"><a id="back" href="../notes.html#enforce">Back to the notes</a><span id="info"></span></div>
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="cosmere-steel" data-own="../notes.html#enforce"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#others">Who else pays</a><a href="dresden-thirteen.html">Thirteen tables</a></nav></template>
+<div id="top"><a id="back" href="../notes.html#enforce">Back to the notebook</a><span id="info"></span></div>
 <canvas id="cv" tabindex="0" aria-label="Rooftops at night. Press and hold to push off metal, or to throw a coin and push off that. With a keyboard, hold Space, and an arrow key to lean."></canvas>
 <p id="say" role="status" aria-live="polite"></p><div id="cover"></div>
 <script>
@@ -68,7 +81,7 @@ const step=dt=>{
 };
 const arrive=()=>{say('Every line you’ve got is pointing at her. Her ring. Her lantern. You’ve only the one trick, and you know what it does.',0);setTimeout(()=>{const b=document.createElement('button');b.className='b';b.id='let';b.textContent='Let the metal go out';b.style.cssText='position:fixed;left:50%;bottom:12vh;transform:translateX(-50%);z-index:3';b.onclick=()=>{b.remove();walk=1;say('No lines. You just walk over, like anybody.',0);setTimeout(end,RM?1800:4200)};document.body.append(b);b.focus({preventScroll:true})},RM?200:1500)};
 const NUM=n=>['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty'][n]||'A great many';
-const end=()=>{say('',1);cover('“You’re late,” she says.',[`<p><em>You sit down. She’s kept you some soup.</em></p>`,`<p>${used===0?'You didn’t drop one coin the whole way. There’ll be nothing in the street in the morning but the street.':`${NUM(used)} ${used===1?'coin':'coins'} in the street behind you. A boy who’s up early is going to think it’s his birthday.`}</p>`,...(loose.filter(l=>l.told&&l.m<1).length?['<p class="q">Somebody’s going to want to talk to you about a kettle.</p>']:[])],'Go out again',()=>{fresh();run=true;cv.focus()});$('#cover').append(door())};
+const end=()=>{say('',1);cover('“You’re late,” she says.',[`<p><em>You sit down. She’s kept you some soup.</em></p>`,`<p>${used===0?'You didn’t drop one coin the whole way. There’ll be nothing in the street in the morning but the street.':`${NUM(used)} ${used===1?'coin':'coins'} in the street behind you. A boy who’s up early is going to think it’s his birthday.`}</p>`,...(loose.filter(l=>l.told&&l.m<1).length?['<p class="q">Somebody’s going to want to talk to you about a kettle.</p>']:[])],'Go out again',()=>{fresh();run=true;cv.focus()});$('#cover').append(door());window.weave?.($('#cover'),used)};
 const line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
 const stars=Array.from({length:90},(_,i)=>[rnd(i),rnd(i+200)*.6,rnd(i+400)]);
 const draw=()=>{g.setTransform(D,0,0,D,0,0);const k=g.createLinearGradient(0,0,0,H);k.addColorStop(0,'#0d0b16');k.addColorStop(1,'#2a2140');g.fillStyle=k;g.fillRect(0,0,W,H);

@@ -19,7 +19,20 @@
 input{min-height:48px;width:min(300px,80vw);padding:0 16px;text-align:center;border:0;border-bottom:1px solid #6a5e86;background:#110e18aa;color:#ffdcae;font:italic 25px/1 "Fanwood Text",Georgia,serif;border-radius:4px 4px 0 0}
 label{flex:0 0 100%;text-align:center;font:italic 20px/1.3 "Fanwood Text",Georgia,serif;color:#cfc7de}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-</style></head><body>
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="play-hill" data-own="../notes.html#play-hill"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#play-light">The light that set out when you did</a><a href="old-road.html">The way there and back</a></nav></template>
 <h1 class="vh">The last hill</h1>
 <canvas id="cv" tabindex="0" role="img" aria-label="Someone carrying a small flame up a long dark hill. Hold the right arrow to walk. Let go to cup the flame. Press space beside something dark to share the flame."></canvas>
 <div id="top"><a id="back" href="#">leave</a><button id="snd" aria-pressed="false">let me hear it</button></div>
@@ -45,7 +58,7 @@ function ask(list){const a=$('#ask');a.innerHTML='';for(const[t,f,off]of list){c
 function askText(label,btn,f,max=18){const a=$('#ask');a.innerHTML='<label for="nm"></label><input id="nm" autocomplete="off" spellcheck="false"><button class="b"></button>';a.children[0].textContent=label;a.children[1].maxLength=max;a.children[2].textContent=btn;const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}a.innerHTML='';cv.focus();f(v)};a.children[2].onclick=go;$('#nm').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()};$('#nm').focus()}
 // what the notebook's last page can read. Adds one field, keeps the rest
 const mark=(k,v)=>{try{let o=null;try{o=JSON.parse(localStorage.getItem('play-done'))}catch(e){}localStorage.setItem('play-done',JSON.stringify({...(o&&typeof o==='object'&&!Array.isArray(o)?o:{}),[k]:v}))}catch(e){}};
-function ending(){const a=$('#ask');a.innerHTML='';for(const[t,f]of[['again',()=>location.reload()],['back to the notebook',()=>$('#back').click()]]){const b=document.createElement('button');b.className='quiet';b.textContent=t;b.onclick=f;a.append(b)}}
+function ending(){const a=$('#ask');a.innerHTML='';for(const[t,f]of[['again',()=>location.reload()],['back to the notebook',()=>$('#back').click()]]){const b=document.createElement('button');b.className='quiet';b.textContent=t;b.onclick=f;a.append(b)}window.weave?.(a)}
 $('#back').onclick=e=>{e.preventDefault();if(history.length>1&&document.referrer)history.back();else location.href='../notes.html#play-hill'};
 // keys and pointer
 const K={},P={x:-1,y:-1,down:false,on:false,touch:false};let onDown=()=>{},onKey=()=>{};
@@ -64,14 +77,14 @@ const start=f=>{fit();FRAME=f;requestAnimationFrame(loop)};
 <script>
 const L=5600,S={x:70,f:1,step:0,dir:1,mode:'walk',z:1,cx:0,cy:0,gust:0,cup:0,t0:0,told:{}};
 const h0=x=>{const u=clamp(x/L);return 60+u*u*900+34*Math.sin(x/310)*(1-u*.6)+12*Math.sin(x/97+1)},CR=L-120,h=x=>x<=CR?h0(x):h0(CR)-Math.pow(x-CR,1.25)*.12; // height, up is plus
-const top_=L-260;
+const top_=L-260,BIRD=window.weave?.seen('cast-sparrow')!=null; // if you've been the sparrow, there's one on the first lamp
 // what's out here in the dark
 const LAMPS=[{x:560,k:'post',n:'a lamp post',s:'It took a little of yours.'},{x:1180,k:'house',n:'a dark house'},{x:1840,k:'sit',n:'somebody sitting down'},{x:2480,k:'boat',n:'an empty boat'},{x:3120,k:'shrine',n:'a very small god'},{x:3760,k:'house2',n:'the last house'},{x:4330,k:'child',n:'a child'}].map((l,i)=>({...l,i,lit:0,on:false,px:l.x}));
 const R=rng(5),GR=Array.from({length:1500},()=>({x:R()*(L+2400)-900,h:5+R()*13,p:R()*TAU,d:R()*16-3})),TREE=Array.from({length:46},()=>({x:R()*(L+1800)-700,s:.6+R()*.9,b:R()})).sort((a,b)=>a.b-b.b);
 let leaves=[];const sx=x=>(x-S.cx)*S.z+W/2,sy=y=>H*.72-(y-S.cy)*S.z;
 function tree(x,y,s,col){c.strokeStyle=col;c.lineCap='round';const br=(x,y,a,l,n)=>{const X=x+Math.cos(a)*l,Y=y-Math.sin(a)*l;c.lineWidth=Math.max(.6,n*1.15*s);c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();if(n>1){br(X,Y,a+.42+S.gust*.05,l*.72,n-1);br(X,Y,a-.36+S.gust*.05,l*.76,n-1)}};br(x,y,1.57,34*s,5)}
 function thing(l){const x=sx(l.x),y=sy(h(l.x)),z=S.z,a=l.lit;if(x<-250||x>W+250||crowd.length&&l.on&&(l.k==='sit'||l.k==='child'))return;c.save();c.translate(x,y);c.scale(z,z);const ink='#07060d',warm=`rgba(255,201,138,${a})`;c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=4;c.lineCap='round';let fx=0,fy=0;
- if(l.k==='post'){c.beginPath();c.moveTo(0,4);c.lineTo(0,-74);c.lineTo(15,-74);c.stroke();c.fillRect(8,-70,14,18);c.fillStyle=warm;c.fillRect(10.5,-67,9,12);fx=15;fy=-60}
+ if(l.k==='post'){c.beginPath();c.moveTo(0,4);c.lineTo(0,-74);c.lineTo(15,-74);c.stroke();c.fillRect(8,-70,14,18);c.fillStyle=warm;c.fillRect(10.5,-67,9,12);fx=15;fy=-60;if(BIRD){c.fillStyle=ink;c.beginPath();c.ellipse(1,-81,7.5,5.4,-.35,0,TAU);c.fill();c.beginPath();c.arc(6.5,-86,4,0,TAU);c.fill();c.beginPath();c.moveTo(10,-87.5);c.lineTo(14,-85.5);c.lineTo(10,-84.5);c.fill();c.lineWidth=2.6;c.beginPath();c.moveTo(-5,-79);c.lineTo(-13,-76);c.stroke();c.fillStyle=`rgba(255,201,138,${.35+.65*a})`;c.beginPath();c.arc(7.6,-86.8,1.1,0,TAU);c.fill()}}
  else if(l.k==='house'||l.k==='house2'){const q=l.k==='house2'?1.15:1;c.scale(q,q);c.beginPath();c.moveTo(-46,6);c.lineTo(-46,-40);c.lineTo(-56,-38);c.lineTo(-2,-78);c.lineTo(52,-38);c.lineTo(42,-40);c.lineTo(42,6);c.fill();c.fillRect(18,-80,10,24);c.fillStyle=a?warm:'#1b1728';c.fillRect(-26,-32,18,18);c.fillStyle=ink;c.fillRect(-18,-32,2,18);c.fillRect(-26,-24,18,2);fx=-17;fy=-23}
  else if(l.k==='sit'){c.beginPath();c.moveTo(-14,3);c.quadraticCurveTo(-13,-20,-4,-25);c.quadraticCurveTo(-7,-37,2,-37);c.quadraticCurveTo(9,-36,6,-25);c.quadraticCurveTo(16,-14,20,3);c.fill();c.fillRect(22,-9,8,12);c.fillStyle=warm;c.fillRect(24,-7,4,7);fx=26;fy=-5}
  else if(l.k==='boat'){c.fillStyle='#141026';c.beginPath();c.ellipse(20,8,96,7,0,0,TAU);c.fill();c.fillStyle=ink;c.beginPath();c.moveTo(-40,-10);c.quadraticCurveTo(0,14,50,-14);c.quadraticCurveTo(38,8,20,9);c.lineTo(-24,9);c.closePath();c.fill();c.beginPath();c.moveTo(-26,-4);c.lineTo(-30,-42);c.lineTo(-20,-42);c.stroke();c.fillRect(-25,-40,10,13);c.fillStyle=warm;c.fillRect(-23,-38,6,9);fx=-20;fy=-34}

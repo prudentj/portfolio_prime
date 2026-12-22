@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Same Night, With Less in It</title>
+<meta name="description" content="You run. The night starts over, and each time there's less of it. You've two hands.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&display=swap">
+<style>
+/* Layout: one wet road, seen from the side. The night runs left to right above; the same night runs as a paragraph below, and its words can be held. */
+:root{color-scheme:dark}
+html,body{height:100%;margin:0;background:#070a14;overflow:hidden}
+body,button{font-family:"Fanwood Text",Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
+#low{position:fixed;left:0;right:0;bottom:max(2.4vh,14px);padding:0 20px;text-align:center;color:#e9edf7;pointer-events:none}
+#say{margin:0 auto 4px;max-width:25em;min-height:1.4em;font-size:clamp(21px,2.6vw,28px);line-height:1.3;color:#fff;opacity:0;transition:opacity .5s;text-shadow:0 0 12px #070a14,0 0 4px #070a14;text-wrap:balance}#say.on{opacity:1}
+#para{margin:0 auto;max-width:35em;font-size:clamp(20px,2.1vw,24px);line-height:1.85;text-wrap:pretty}
+#para i{font-style:normal;white-space:nowrap}#para span{opacity:.5;transition:opacity .7s}#para span.now{opacity:1}#para span.out{opacity:0}
+#para button{pointer-events:auto;font:inherit;line-height:1.2;color:#fff;background:none;border:0;border-bottom:2px dotted #8fa3cf;padding:5px 3px 0;margin:0 -2px;cursor:pointer;transition:opacity 1.2s,color .3s,background .3s;border-radius:6px 6px 0 0}
+#para button:hover{background:#ffffff1c}#para button[aria-pressed=true]{color:#1c1304;background:#ffc98a;border-bottom:2px solid #ffc98a;border-radius:6px}
+#para button:disabled{color:transparent;border-color:#33405e;border-bottom-style:solid;cursor:default;background:none}
+#pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}#pick:empty{display:none}
+#pick button,#go{pointer-events:auto;min-height:48px;padding:4px 24px 7px;border:0;border-radius:24px;background:#ffc98a;color:#1c1304;font-size:20px;cursor:pointer}#pick button:hover,#go:hover{background:#ffe0b8}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#front{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;background:radial-gradient(ellipse at 50% 45%,rgba(7,10,20,.88),rgba(7,10,20,.45));color:#eef1fa;transition:opacity .8s;z-index:1}#front.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+h1{margin:0 0 12px;font:400 clamp(40px,6.6vw,72px)/1.03 "Fanwood Text",Georgia,serif;text-wrap:balance;max-width:11em}
+#front p{margin:0 0 24px;font-size:clamp(20px,2.4vw,25px);line-height:1.35;max-width:23em;text-wrap:balance}#front small{margin-top:26px;font-size:16px;line-height:1.45;color:#c3cbe0;max-width:30em;text-wrap:balance}#go{font-size:23px;padding:4px 34px 8px}
+#snd{position:fixed;right:6px;top:4px;min-height:44px;padding:0 14px;border:0;background:none;color:#eef1fa;font-size:17px;cursor:pointer;text-shadow:0 0 8px #070a14,0 0 3px #070a14;z-index:2}
+#by{font-size:16px;line-height:1.4;margin:14px auto 0;max-width:46em;color:#c9d1e6;text-wrap:balance}#by a{color:#ffc98a;pointer-events:auto}#by[hidden],#para[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="chap-less" data-own="../notes.html#left"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#cosmere-breath">What’s left when you give it away</a><a href="play-hill.html">The last hill</a></nav></template><a class="wv-out" href="../notes.html#left">leave</a>
+<canvas id="c" role="img" aria-label="A wet road at night. Somebody small is running along it. Everything in the picture is also a word below."></canvas>
+<div id="low"><p id="say" aria-live="polite"></p><p id="para"></p><div id="pick"></div>
+<p id="by" hidden>After a chapter of Wildbow’s <a href="https://palewebserial.wordpress.com/2021/04/27/one-after-another-10-z/">Pale, 10.z</a>. The road, the things on it and the words here are mine. The night that comes back with less in it is his, and so are the candles.</p></div>
+<div id="front"><h1>The Same Night, With Less in It</h1><p>You’re running. When you get to the end, it’ll start over, and some of it won’t be there.</p><button id="go">run</button><small>Comes out of Pale, Arc 10. It gives away that somebody runs from home, and that the night comes round again.</small></div>
+<button id="snd" aria-pressed="false">sound off</button>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('c'),c=cv.getContext('2d'),TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+let seed=5;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],t))).join()})`;
+
+/* ---------- what's in the night. Listed in the order it goes: the nice things first, your name last ---------- */
+// x,y: where it is on the road (y up is minus). miss: what you notice next time round. next: what it does for whoever comes after you
+const ALL={
+  kite:{the:'the kite',x:71,y:-37,miss:'There was something in that tree.',next:'The next one along looks up.'},
+  song:{the:'the song',x:169,y:-32,miss:'It’s very quiet.',next:'The next one along knows the words.'},
+  loaf:{the:'the loaf',x:147,y:-12.5,miss:'You’re hungry. You weren’t, before.',next:'The next one along has something to eat.'},
+  moon:{the:'the moon',x:247,y:-62,miss:'It’s darker than you remember.',next:'The next one along can see where the road goes.'},
+  coat:{the:'the coat',x:34,y:-9,miss:'You’re cold.',next:'The next one along is warm.'},
+  dog:{the:'the dog',x:206,y:-5,miss:'You keep looking down, as if there’s somebody there.',next:'The next one along isn’t alone.'},
+  name:{the:'your name',x:110,y:-8.5,miss:'Somebody’s shouting. It could be for you.',next:'The next one along has something to answer to.'}};
+const ORDER=Object.keys(ALL),WORLD=380,END=292;
+const PARA=[['','You run.'],['coat','You’ve a *red coat* on.'],['kite','There’s a *kite* in a tree.'],['name','Your *name*’s on a wall, in chalk.'],['loaf','You take a *loaf* off a sill.'],['song','Somebody’s playing a *song*.'],['dog','A *dog* comes along.'],['moon','The *moon*’s up.'],['candle','And there’s a candle, by the road.']];
+const read=()=>{try{return localStorage.getItem('chap-less')}catch{}},save=v=>{try{localStorage.setItem('chap-less',v)}catch{}};
+
+let W,H,U,GY,cam=0,T=0,last=0,mode='front',lap=0,held=[],here,vis={},bg=1,dark=0,left=null,leftA=0,waits=[];
+let run={x:14,go:0,ph:0,coat:1,hue:'#d8434a',sit:0},dog={x:206,up:0};
+const reset=()=>{here=new Set(ORDER);held=[];for(const k of ORDER)vis[k]=1;lap=0;bg=1;left=null;leftA=0};reset();
+const until=f=>new Promise(r=>waits.push([f,r])),wait=s=>{const e=T+s;return until(()=>T>=e)};
+const say=s=>{const e=$('say');e.classList.toggle('on',!!s);if(s)e.textContent=s};
+const pick=o=>new Promise(r=>{$('pick').innerHTML='';for(const[l,v]of o){const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('pick').innerHTML='';r(v)};$('pick').append(b)}$('pick').firstChild.focus({preventScroll:true})});
+const words=(p=PARA)=>{$('para').innerHTML=p.map(([k,s])=>`<span data-k="${k}">${s.replace(/\*(.+?)\*(\S*)/,`<i><button data-h="${k}" aria-pressed="false">$1</button>$2</i>`)}</span>`).join(' ');for(const b of $('para').querySelectorAll('button'))b.onclick=()=>hold(b.dataset.h)};
+const mark=()=>{for(const b of $('para').querySelectorAll('button')){b.setAttribute('aria-pressed',held.includes(b.dataset.h));b.disabled=!here.has(b.dataset.h)}};
+function hold(k){if(mode!=='run'||!here.has(k)||lap>2)return;
+  if(held.includes(k))held=held.filter(h=>h!==k);
+  else{held.push(k);bell(520+80*held.length,.09);if(held.length>2){const o=held.shift();say(`You’ve only two hands. You let go of ${ALL[o].the}.`)}else if(lap===0&&held.length===2)say('That’s both hands.')}mark()}
+
+/* ---------- drawing. World units: the scene is about 100 tall, the road is at 0, up is minus ---------- */
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const l=$('low');l.style.minHeight='';const ph=$('para').hidden;$('para').hidden=false;const h=l.offsetHeight;$('para').hidden=ph;l.style.minHeight=h+'px';GY=H-h-Math.max(30,H*.045);U=GY/88};
+function glow(x,y,s,rgb,a){if(a<.004)return;const g=c.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(.35,`rgba(${rgb},${a*.4})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(x-s,y-s,s*2,s*2)}
+const path=(...p)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))},poly=(col,...p)=>{c.fillStyle=col;path(...p);c.closePath();c.fill()},line=(col,w,...p)=>{c.strokeStyle=col;c.lineWidth=w;path(...p);c.stroke()},oval=(col,x,y,a,b,r=0)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()};
+const sway=(k=1)=>calm?0:Math.sin(T*1.3*k+k);
+const SHOW={ // each thing, drawn about its own middle
+  kite(){c.save();c.rotate(.35+sway()*.06);poly('#e9b04a',[0,-6],[4.4,0],[0,0]);poly('#3f9fb0',[0,-6],[-4.4,0],[0,0]);poly('#d8584e',[-4.4,0],[0,7],[0,0]);poly('#f3dba6',[4.4,0],[0,7],[0,0]);c.strokeStyle='#e8e2d0';c.lineWidth=.35;c.beginPath();c.moveTo(0,7);c.bezierCurveTo(4,10+sway(),-3,13,1+sway(1.4)*1.5,17);c.stroke();for(const[x,y]of[[1.2,9.8],[-.3,13]]){poly('#e9b04a',[x-1.3,y-.8],[x+1.3,y+.8],[x+1.3,y-.8],[x-1.3,y+.8])}c.restore()},
+  song(){c.fillStyle='#7c4a35';c.beginPath();c.roundRect(-4,-2.6,8,5.2,.8);c.fill();oval('#2a1a18',-1.6,.2,1.7,1.7);oval('#c9986a',-1.6,.2,.7,.7);c.fillStyle='#ffe2a0';c.fillRect(.9,-1.4,2.3,1.1);oval('#e8d0a0',2,1.2,.5,.5);line('#c8c8d0',.3,[2.8,-2.6],[5.4,-7]);
+    for(let i=0;i<4;i++){const q=calm?.2+i*.2:(T*.16+i*.25)%1,x=2+q*13+Math.sin(q*8+i)*1.6,y=-5-q*12;c.save();c.globalAlpha*=Math.sin(q*Math.PI);oval('#ffe2a0',x,y,1,.75,-.4);line('#ffe2a0',.35,[x+.85,y-.2],[x+.85,y-4]);if(i%2)line('#ffe2a0',.6,[x+.85,y-4],[x+2.4,y-3]);c.restore()}},
+  loaf(){oval('#8f5526',0,0,4.6,2.7);oval('#c98540',-.2,-.5,4.2,2);for(const o of[-2,0,2])line('#f3cf94',.55,[o-.6,.4],[o+.7,-1.6]);if(!calm)for(const o of[-1.4,1.2]){c.strokeStyle='rgba(255,240,220,.4)';c.lineWidth=.35;c.beginPath();c.moveTo(o,-3);c.bezierCurveTo(o+1.2,-4.5,o-1.2+sway()*.5,-6,o+.4,-8);c.stroke()}},
+  moon(){oval('#f4efdc',0,0,7.5,7.5);oval('#dcd5bd',-2.4,-1.6,1.9,1.6);oval('#dcd5bd',2,2.4,1.4,1.2);oval('#e3dcc6',2.4,-3,1,.9);oval('#e3dcc6',-2,3.8,.9,.7)},
+  coat(){coat('#d8434a',0,-.4)},
+  dog(){pup(0,0)},
+  name(){c.strokeStyle='#eef2f6';c.lineWidth=.75;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-8,3);c.bezierCurveTo(-8,-5,-5,-5,-5.4,-1);c.bezierCurveTo(-5.4,3,-3.4,3,-2.8,0);c.bezierCurveTo(-2.2,-2.4,-1,-1,-1.2,1);c.bezierCurveTo(-1.4,3,.6,3,1,.2);c.bezierCurveTo(1.6,-7,3,-7,2.4,0);c.bezierCurveTo(2.2,3.4,4,2.6,4.6,.2);c.bezierCurveTo(5.2,-1.6,7,-1.4,6.4,.8);c.bezierCurveTo(6,3,8,2.6,8.6,1.4);c.moveTo(-7,5.4);c.quadraticCurveTo(0,4.2,8,5.6);c.stroke()}};
+function coat(col,flap,y0){c.fillStyle=col;c.beginPath();c.moveTo(-1.7,-8+y0);c.quadraticCurveTo(-3.6-flap,-3,-4-flap*1.7,3+y0);c.quadraticCurveTo(-.5,4+y0,2.9-flap*.5,2.8+y0);c.quadraticCurveTo(2.8,-4,1.7,-8+y0);c.closePath();c.fill();c.fillStyle='rgba(10,8,20,.22)';c.beginPath();c.moveTo(-1.7,-8+y0);c.quadraticCurveTo(-3.6-flap,-3,-4-flap*1.7,3+y0);c.lineTo(-1.6-flap,3.5+y0);c.quadraticCurveTo(-1,-3,-.6,-8+y0);c.fill();for(const y of[-5,-2,1])oval('#f3dba6',1.2-flap*.12,y+y0,.35,.35)}
+function pup(up,ph){const D='#9a6a42',L='#e6cfae',K='#5e3d28';c.lineCap='round';if(up){const b=Math.abs(Math.sin(ph))*.8;c.save();c.translate(0,-b);for(const[x,o]of[[-3,0],[-2.4,2.6],[2.6,1.4],[3.2,4]])line(o>2?K:D,1.1,[x,-1],[x+Math.sin(ph+o)*2.4,4.6+b*.6-Math.max(0,Math.cos(ph+o))*1.4]);oval(D,0,-1.4,4.6,2.1);oval(L,2.6,-.7,1.6,1.4);line(D,1.1,[-4.2,-2],[-6.4,-4.6+Math.sin(ph*2)]);oval(D,5,-4.2,2,1.8);oval(L,6.6,-3.7,1.3,.85,.15);oval('#1c1214',7.6,-4,.42,.4);oval('#1c1214',5.6,-4.8,.32,.36);poly(K,[3.6,-5.4],[4.6,-5.6],[3,-2.2+Math.sin(ph)*.6],[2,-3]);c.restore()}
+  else{line(D,1.1,[-2.6,3.6],[-5,2.4+sway(3)*.8]);oval(D,-1,1.6,3.1,3.4);oval(D,.6,-1,2.1,3.4,.2);oval(L,1.4,.4,1.2,2.5,.1);line(D,1.2,[1.8,1],[2.1,4.6]);line(K,1.1,[.4,2],[.6,4.6]);oval(D,1.6,-5,2.1,1.9);oval(L,3.2,-4.5,1.3,.85,.15);oval('#1c1214',4.2,-4.8,.42,.4);oval('#1c1214',2.2,-5.6,.32,.36);poly(K,[.2,-6.3],[1.2,-6.5],[.2,-3],[-1,-3.6])}}
+function runner(){const r=run,p=r.ph,g=r.go,b=calm?0:Math.abs(Math.sin(p))*1.1*g,lean=.2*g,col=r.coat>.5?r.hue:'#66708c',flap=g*(1.3+(calm?0:Math.sin(p*2)*.35)),skin='#e8c9b4';c.save();c.translate(r.x,-b);
+  c.lineCap='round';c.lineJoin='round';for(const o of[0,Math.PI]){const a=g*Math.sin(p+o)*.95,k=g*(.35+Math.max(0,Math.cos(p+o))*1.25)+.02,hx=0,hy=-6.2,kx=hx+Math.sin(a)*3.3,ky=hy+Math.cos(a)*3.3,fx=kx+Math.sin(a-k)*3.2,fy=ky+Math.cos(a-k)*3.2;line(o?'#1b2136':'#2b3350',1.35,[hx,hy],[kx,ky],[fx,fy]);line('#0c0f1c',1.6,[fx,fy],[fx+1.2,fy-.1*g])}
+  c.translate(0,-7);c.rotate(lean);c.save();const s=Math.sin(p)*g*1.1;line(mix('#000000','#66708c',.7),1.3,[0,-7],[-1.5-s*1.5,-4.4],[.3-s*2.8,-3]);c.restore();coat(r.coat>.5?r.hue:'#66708c',flap,0);line(r.coat>.5?mix(r.hue==='#d8434a'?'#8d2230':'#24507c',r.hue,.5):'#4e5773',1.4,[.2,-6.8],[1.2+s*1.3,-4],[3+s*2.4,-3.6-g]);oval(skin,3.2+s*2.4,-3.8-g,.6,.6);
+  oval(skin,.7,-10,2,2.15);c.fillStyle='#2a1c22';c.beginPath();c.moveTo(1.9,-11.8);c.quadraticCurveTo(-.4,-13.6,-1.7,-10.8);c.quadraticCurveTo(-3-flap*1.6,-9.4,-3.4-flap*2.1,-7.6+(calm?0:Math.sin(p*2+1)*.5));c.quadraticCurveTo(-1.6-flap*.4,-7.6,-.5,-9.2);c.quadraticCurveTo(-.1,-11,1.9,-11.8);c.fill();oval('#1b1420',1.7,-10,.28,.36);c.restore()}
+const hand=()=>[run.x+3.4,-10.6];
+const spot=k=>k==='coat'?[run.x,-10]:k==='dog'?[dog.x,-5]:[ALL[k].x,ALL[k].y];
+// lit and dark windows for everything that isn't yours to keep
+function pane(x,y,w,h,a,col='#ffbf73'){c.fillStyle='#0b1020';c.fillRect(x-.6,y-.6,w+1.2,h+1.2);c.fillStyle=mix('#141b30',col,a);c.fillRect(x,y,w,h);c.fillStyle='#0b1020';c.fillRect(x+w/2-.25,y,.5,h);c.fillRect(x,y+h/2-.25,w,.5)}
+function town(){const wall='#1a233b',edge='#0f1628';
+  // the house you came out of
+  poly(wall,[-14,0],[-14,-34],[20,-34],[20,0]);poly(edge,[-18,-33],[2,-52],[24,-33]);c.fillStyle='#262f4a';c.fillRect(9,-56,4,14);pane(-9,-27,7,9,.95);pane(6,-27,7,9,.1);c.fillStyle='#ffcf8d';c.fillRect(8,-15,7,15);poly('#3b2a30',[15,-15],[20,-17],[20,1.5],[15,0]);poly('rgba(255,200,130,.22)',[8,0],[15,0],[34,5],[14,5]);
+  // tree
+  c.lineCap='round';for(const[w,...p]of[[3.4,[62,0],[63,-14],[62,-24]],[2,[62.5,-17],[70,-29],[74,-41]],[1.8,[62,-22],[55,-34],[50,-39]],[1.3,[66,-24],[77,-31],[84,-33]],[1.3,[62,-24],[63,-38],[60,-48]],[.8,[57,-31],[52,-31],[47,-29]],[.8,[70,-29],[68,-40],[70,-47]],[.7,[73,-39],[79,-45],[80,-50]],[.7,[62.6,-35],[66,-43],[65,-50]]])line('#0d1325',w,...p);
+  // the wall
+  c.fillStyle='#27324f';c.fillRect(92,-17,37,17);c.fillStyle='#3a4666';c.fillRect(91,-18.4,39,1.8);c.fillStyle='#1c2540';for(let r=0;r<5;r++)for(let i=0;i<7;i++)c.fillRect(92+i*5.6+(r%2)*2.6,-16+r*3.3,.35,3.1),c.fillRect(92,-16.2+r*3.3,37,.3);
+  // somebody's kitchen, somebody's radio
+  poly(wall,[135,0],[135,-40],[184,-40],[184,0]);poly(edge,[131,-39],[142,-55],[177,-55],[188,-39]);c.fillStyle='#262f4a';c.fillRect(146,-62,4.5,12);pane(141,-23.5,12,13,.8);c.fillStyle='#46527a';c.fillRect(139,-10,16,1.4);c.fillStyle='#10172a';c.fillRect(170,-17,8,17);pane(162,-37,14,9,.95,'#ffd48a');c.fillStyle='#46527a';c.fillRect(160,-28.6,18,1.3);
+  // lamp, fence, and the last field
+  line('#0d1325',1.2,[214,0],[214,-38],[219,-41]);oval('#ffd9a0',220,-40,1.8,1);for(let x=226;x<286;x+=8){line('#141c32',1.1,[x,0],[x,-8.5])}line('#141c32',.7,[226,-7],[282,-6.4]);line('#141c32',.7,[226,-4],[282,-3.6])}
+function candle(){c.save();c.translate(302,0);poly('#59627c',[-7,.6],[-6.4,-11],[-4,-13],[-1.4,-11.4],[-1,.6]);if(left!=='name'){c.fillStyle='#3e465e';c.fillRect(-5.6,-9,3,.6);c.fillRect(-5.6,-7.4,2.2,.6)}const f=calm?1:1+.1*Math.sin(T*9)+.06*Math.sin(T*23);
+  oval('#7e8aa8',4,.2,2.6,.6);c.fillStyle='#efe4cc';c.beginPath();c.roundRect(2.7,-5.4,2.6,5.6,.5);c.fill();c.globalAlpha=.35;c.fillStyle='#cfe0ff';c.beginPath();c.roundRect(1.6,-9.4,4.8,9.6,.6);c.fill();c.globalAlpha=1;c.save();c.translate(4,-5.5);c.scale(1,f);c.fillStyle='#ffb347';c.beginPath();c.moveTo(0,-3.4);c.quadraticCurveTo(1.4,-1,0,0);c.quadraticCurveTo(-1.4,-1,0,-3.4);c.fill();c.restore();oval('#fff6d8',4,-6.2,.42,.8);c.restore()}
+function things(){for(const k of ORDER){if(k==='coat'||vis[k]<.01)continue;const[x,y]=spot(k);c.save();c.globalAlpha=vis[k];c.translate(x,y);if(k==='dog')pup(dog.up,run.ph*1.1);else SHOW[k]();c.restore()}
+  if(left&&leftA>.01){c.save();c.globalAlpha=leftA;const k=left,s={moon:.62,name:.28}[k]||.9,[x,y]={dog:[311.5,-4.2],name:[298,-8],moon:[313,-5],kite:[317,-40],coat:[298.2,-5],song:[313,-2.4],loaf:[313,-2.2]}[k];if(k==='kite'){c.strokeStyle='#e8e2d0';c.lineWidth=.3;c.beginPath();c.moveTo(298,-11);c.quadraticCurveTo(312,-16,317,-40);c.stroke()}c.translate(x,y);c.scale(s,s);SHOW[k]();c.restore()}}
+const DROPS=[...Array(150)].map(()=>[R(),R(),.6+R()*.8]),FAR=[...Array(26)].map(()=>[R()*300,R(),R()]);
+function draw(){const m=Math.max(vis.moon,left==='moon'?leftA*.8:0),sk=c.createLinearGradient(0,0,0,GY);sk.addColorStop(0,mix('#060914','#101a36',m));sk.addColorStop(.6,mix('#0b1124','#22335c',m));sk.addColorStop(1,mix('#141a30','#40507c',m));c.fillStyle=sk;c.fillRect(0,0,W,H);
+  c.save();c.translate(0,GY);c.scale(U,U);const V=W/U,cx=cam;
+  // far hills and other people's windows
+  if(bg>.02)glow(30-cx*.3,-6,70,'255,150,80',.26*bg);
+  for(const[pl,h,col0,col1,s]of[[.25,24,'#0b1122','#1c2a4c',.05],[.5,13,'#090e1c','#141e38',.09]]){c.fillStyle=mix(col0,col1,m);c.beginPath();c.moveTo(0,2);for(let x=0;x<=V+3;x+=3){const q=(x+cx*pl)*s;c.lineTo(x,-h-Math.sin(q)*5-Math.sin(q*2.3+1)*3)}c.lineTo(V+3,2);c.fill();if(pl===.25)for(const[x,a,b]of FAR){if(b>bg)continue;c.fillStyle=`rgba(255,196,120,${.35+.5*a})`;c.fillRect(x-cx*pl,-7-a*12,.9,1.1)}}
+  c.translate(-cx,0);
+  if(vis.moon>.01){glow(ALL.moon.x,ALL.moon.y,46,'210,222,255',.5*vis.moon)}
+  // the road
+  const world=()=>{c.save();c.globalAlpha=bg;if(bg>.01)town();c.restore();candle();things()};
+  world();c.save();c.beginPath();c.rect(cx,0,V,H/U);c.clip();c.fillStyle=mix('#0a0f1e','#18223d',m);c.fillRect(cx,0,V,60);c.save();c.scale(1,-.62);c.globalAlpha=1;world();runner();c.restore();c.fillStyle=mix('#090d1a','#121a30',m);c.globalAlpha=.7;c.fillRect(cx,0,V,60);c.globalAlpha=1;
+  if(bg>.02){glow(12,2,34,'255,190,110',.35*bg);glow(220,3,32,'255,200,130',.28*bg)}glow(306,2,26,'255,180,90',.5);c.restore();
+  if(bg>.02)glow(220,-39,26,'255,205,140',.5*bg);glow(306,-7,30,'255,186,100',.62);
+  // what you're holding on to
+  for(const k of held){const[x,y]=spot(k);if(k!=='coat'){const[a,b]=hand();glow(x,y,17,'255,201,138',.5*vis[k]);c.strokeStyle='rgba(255,214,150,.8)';c.lineWidth=.4;c.beginPath();c.moveTo(a,b);c.quadraticCurveTo((a+x)/2,Math.max(b,y)+Math.min(14,Math.abs(x-a)*.12)-5+sway(),x,y);c.stroke()}else glow(x,y,17,'255,150,120',.5)}
+  if(held.length){c.save();for(const k of held)if(k!=='coat'){const[x,y]=spot(k);c.save();c.translate(x,y);if(k==='dog')pup(dog.up,run.ph*1.1);else SHOW[k]();c.restore()}c.restore()}
+  runner();c.restore();
+  c.strokeStyle=`rgba(190,208,245,${.2+.12*m})`;c.lineWidth=1.1;c.beginPath();for(const[x,y,s]of DROPS){const q=calm?y:(y+T*1.5*s)%1,X=((x-q*.07-cx*.0025*s)%1+1)%1*W,Y=q*(GY+U*9);c.moveTo(X,Y);c.lineTo(X-3*s,Y+15*s)}c.stroke();
+  if(!calm)for(let i=0;i<16;i++){const q=(T*1.7+i*.37)%1,n=Math.floor(T*1.7+i*.37),x=((i*.618+n*.317)%1)*W,y=GY+U*(1+((i*.41+n*.23)%1)*6);c.strokeStyle=`rgba(190,208,245,${.3*(1-q)})`;c.beginPath();c.ellipse(x,y,q*U*1.6,q*U*.45,0,0,TAU);c.stroke()}
+  const f=c.createLinearGradient(0,GY+U*3,0,GY+U*11);f.addColorStop(0,'rgba(7,10,20,0)');f.addColorStop(1,'rgba(7,10,20,1)');c.fillStyle=f;c.fillRect(0,GY+U*3,W,H);
+  if(dark>.001){c.fillStyle=`rgba(7,10,20,${dark})`;c.fillRect(0,0,W,H)}}
+
+/* ---------- the night ---------- */
+let speed=0,aim=0,dim=0,bgAim=1,step=0;
+function update(dt){speed+=(aim-speed)*(1-Math.exp(-dt*4));run.x+=speed*dt;run.go=clamp(speed/20);const o=run.ph;run.ph+=dt*speed*.42;if(Math.floor(o/Math.PI)!==Math.floor(run.ph/Math.PI)&&speed>3)foot();
+  dark+=(dim-dark)*(1-Math.exp(-dt*3.2));bg+=(bgAim-bg)*(1-Math.exp(-dt*2));for(const k of ORDER){const v=here.has(k)?1:0;vis[k]+=(v-vis[k])*(1-Math.exp(-dt*3))}if(left)leftA+=(1-leftA)*(1-Math.exp(-dt*2));run.coat=here.has('coat')||run.next?1:0;
+  // the dog waits until you're past, then keeps up
+  const chase=run.x>ALL.dog.x+10;dog.up=chase&&speed>4?1:0;if(chase)dog.x=Math.max(dog.x,Math.min(run.x-10,dog.x+speed*1.12*dt));
+  const V=W/U,c2=clamp(run.x-V*.36,-8,Math.max(-8,WORLD-V));cam=calm?Math.max(-8,Math.round(c2/40)*40):cam+(c2-cam)*(1-Math.exp(-dt*5));if(V>WORLD)cam=(WORLD-V)/2;
+  if(mode==='run')for(const s of $('para').children){const k=s.dataset.k,x=k===''?0:k==='candle'?272:k==='coat'?24:ALL[k].x-12;s.classList.toggle('now',run.x>x||held.includes(k))}
+  const w=waits;waits=[];for(const q of w)q[0]()?q[1]():waits.push(q)}
+const start=x=>{run.x=x;speed=0;dog.x=ALL.dog.x;const V=W/U;cam=clamp(x-V*.36,-8,Math.max(-8,WORLD-V))};
+async function over(s=1.3){dim=1;await wait(s)}
+async function night(){const was=ALL[read()]?read():null;reset();$('by').hidden=true;$('para').hidden=false;words();mark();run.hue='#d8434a';run.next=0;bgAim=1;let gone=[];if(was)left=was,leftA=1;
+  for(lap=0;lap<4;lap++){start(14);mode='run';dim=0;aim=0;
+    say(['Some of this won’t be here next time.','It’s the same night.','Again.','And again.'][lap]);await wait(lap?1.1:1.6);aim=[19,24,28,30][lap];
+    let hint=0,k0=T,told=new Set;if(lap===0)until(()=>T>k0+2.4||held.length).then(()=>{if(!held.length&&lap===0)say('You’ve two hands. Hold on to something.')});
+    const g=[...gone];await until(()=>{for(const k of g)if(!told.has(k)&&run.x>ALL[k].x+(k==='coat'?22:4)){told.add(k);say(ALL[k].miss)}return run.x>END-(lap===3?9:0)});
+    if(lap===3)break;
+    aim=6;mode='turn';say('');await wait(.5);const free=ORDER.filter(k=>!held.includes(k)&&here.has(k));gone=lap===2?free:free.slice(0,2);dim=.86;await wait(.5);for(const k of gone)here.delete(k);mark();thump();bgAim=[.72,.36,0][lap];await wait(1.4);dim=1;await wait(.5);
+    if(lap===2)for(const s of $('para').children){const k=s.dataset.k;if(k&&k!=='candle'&&!held.includes(k))s.classList.add('out')}}
+  aim=0;mode='end';bell(660,.1);say('Somebody left this here. It was for somebody else.');await wait(3.2);if(was){say(`And ${ALL[was].the}. That was you, last time.`);await wait(3.2)}
+  $('para').hidden=true;let v='empty';
+  if(held.length){say(held.length>1?'Your hands are full.':'You’ve one hand full.');v=await pick([...held.map(k=>[`leave ${ALL[k].the} by it`,k]),[held.length>1?'keep hold of both':'keep hold','kept']])}
+  save(v);
+  if(ALL[v]){left=v;leftA=0;held=held.filter(k=>k!==v);here.delete(v);bell(880,.1);say('');await wait(2.6);await over();held=[];here.clear();run.hue='#4f8fc4';run.next=1;
+    $('para').innerHTML='<span class="now">Somebody runs.</span> <span>There’s a candle, by the road.</span>'+` <span>And there’s ${{kite:'a kite',song:'a song',loaf:'a loaf',moon:'a moon',coat:'a red coat',dog:'a dog',name:'a name'}[v]}.</span>`;$('para').hidden=false;const s=$('para').children;
+    start(196);dim=0;await wait(1);aim=24;await until(()=>run.x>262);s[1].className='now';await until(()=>run.x>END-9);aim=0;s[2].className='now';bell(990,.09);await wait(1.8);if(v==='coat')run.hue='#d8434a',left=null;$('para').hidden=true;say(ALL[v].next)}
+  else if(v==='kept'){const a=held.map(k=>ALL[k].the).join(', and ');say('');aim=26;await wait(.9);await over();start(150);dim=0;aim=20;say(`Round again, then. You’ve still got ${a}.`);await until(()=>run.x>END-9);aim=0;await wait(1);say('And the candle’s still lit. You haven’t held that once.')}
+  else{say('You’ve nothing to leave by it.');await wait(3);say('It’s lit anyway.')}
+  await wait(1.6);$('by').hidden=false;window.weave?.($('low'));await pick([['run it again',1]]);await over(1)}
+$('go').onclick=async()=>{$('front').classList.add('off');mode='run';size();$('low').style.visibility='';for(;;){const n=night();$('para').querySelector('button').focus({preventScroll:true});await n}};
+
+const near=e=>{const x=(e.clientX/U)+cam,y=(e.clientY-GY)/U;let b=null,d=11;for(const k of here){const[a,z]=spot(k),q=Math.hypot(a-x,z-y);if(q<d)b=k,d=q}return b};
+cv.addEventListener('pointerdown',e=>{const k=mode==='run'&&near(e);if(k)hold(k)});cv.addEventListener('pointermove',e=>{cv.style.cursor=mode==='run'&&lap<3&&near(e)?'pointer':'default'});
+
+/* ---------- sound, only if asked ---------- */
+let ac,out,on=false;
+$('snd').onclick=()=>{on=!on;$('snd').textContent=on?'sound on':'sound off';$('snd').setAttribute('aria-pressed',on);if(on&&!ac){ac=new(window.AudioContext||webkitAudioContext)();out=ac.createGain();out.gain.value=0;out.connect(ac.destination);
+    const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=1100;f.Q.value=.4;g.gain.value=.05;s.connect(f).connect(g).connect(out);s.start();
+    // the song somebody's playing. It's only there while the song is
+    const N=[0,4,7,9,7,4,2,-1,0,4,7,12,9,7,4,7];let i=0;setInterval(()=>{const a=on&&mode!=='front'?Math.max(vis.song*(1-clamp(Math.abs(run.x-169)/150)),left==='song'?leftA*clamp((run.x-200)/80):0,held.includes('song')?.7:0):0,q=N[i++%16];if(a>.03)bell(330*2**(q/12),.07*a,.7)},340)}
+  if(ac){ac.resume();out.gain.setTargetAtTime(on?1:0,ac.currentTime,.1)}};
+function bell(f,g,l=2.2){if(!on||!ac)return;const n=ac.currentTime;for(const[m,a]of[[1,1],[2.01,.3]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f*m;v.gain.setValueAtTime(0,n);v.gain.linearRampToValueAtTime(g*a,n+.01);v.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(v).connect(out);o.start(n);o.stop(n+l)}}
+const foot=()=>bell(85+Math.random()*20,.1,.12),thump=()=>bell(62,.3,1.4);
+
+addEventListener('resize',size);words();for(const s of $('para').children)s.className='';size();document.fonts?.ready.then(size);$('low').style.visibility='hidden';start(60);
+function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;T+=dt;update(dt);draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.__less={get s(){return{mode,lap,held,here:[...here],x:run.x|0,left,saved:read(),say:$('say').textContent}},at:k=>{const[x,y]=spot(k);return[(x-cam)*U,y*U+GY]}};
+}
+</script></body></html>

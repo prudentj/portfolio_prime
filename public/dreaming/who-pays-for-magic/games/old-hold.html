@@ -14,7 +14,20 @@ button:focus-visible,a:focus-visible{outline:2px solid #ae90ff;outline-offset:2p
 h1{font:600 clamp(24px,4vw,38px)/1.2 Cinzel,serif;margin:0 0 8px}
 .src{color:#a79fbb;font-size:15px;margin:12px 0 0}.src a{color:#cbbcf5}
 body{touch-action:none;user-select:none;-webkit-user-select:none}#say h1{text-align:center}
-</style></head><body>
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="old-hold" data-own="../notes.html#old-games"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#old-years">One more dance</a><a href="cast-sparrow.html">Very small, very brave</a></nav></template>
 <canvas id="c" aria-hidden="true"></canvas><div class="top"><a href="../notes.html#old-games">Back to the notebook</a><button id="snd" aria-pressed="false">Hear the bells</button></div>
 <main class="box"><div id="say" role="status" aria-live="polite" tabindex="-1"></div><div id="row"></div></main>
 <script>
@@ -49,7 +62,7 @@ const NEXT={adder:'bear',bear:'lion',lion:'iron',iron:'coal'};
 const bell=(f=880,v=.05)=>{if(!snd)return;[1,2.76,5.4].forEach((m,i)=>{const o=snd.createOscillator(),g=snd.createGain(),t=snd.currentTime;o.frequency.value=f*m;g.gain.setValueAtTime(v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.6/(i+1));o.connect(g);g.connect(snd.destination);o.start();o.stop(t+1.7)})};
 const go=p=>{ph=p;t0=performance.now();li=-1;if(LINES[p]){shape=p;shake=1;bell(140,.12)}};
 const intro=()=>{shape='man';well=2;cloak=0;pain=0;lost='';go('intro');say('<span><h1>Hold on</h1>They took him seven years ago. Tonight they’ll ride past here. He told you which horse, and he told you what they’d do. He said don’t let go.</span>',1);btns([['Wait at the crossroads',()=>{go('ride');say('Bells, a long way off. He’s on the white horse. When it’s right in front of you, press and hold. The space bar will do.');btns([])}]])};
-const lose=t=>{ph='lost';held=0;shape='man';say(t,1);btns([['Wait seven years',intro]])};
+let years=0;const lose=t=>{years+=7;ph='lost';held=0;shape='man';say(t,1);btns([['Wait seven years',intro]])};
 const down=()=>{if(held)return;held=1;const t=performance.now();if(ph==='ride'){const k=near();if(k==='white'){go('adder');btns([])}else if(k)lose(`That was the ${k} horse. He looks down at you with somebody else’s eyes. They ride on. The bells are a long way off already.`)}
  else if(let0&&LINES[ph]){let0=0}else if(ph==='water'){go('cloak');say('He’s so cold. Keep it round him.')}};
 const up=()=>{if(!held)return;held=0;if(ph==='coal'){if(Math.abs(well)<.22){go('water');shape='man';shake=1;bell(520,.1);say('He goes in with a scream, and it isn’t the coal screaming. And then there’s a man in the well, with no clothes on. Quick. Put your green cloak round him. Hold it there.');return}let0=performance.now()}else if(LINES[ph])let0=performance.now()};
@@ -73,7 +86,7 @@ const frame=t=>{const dt=Math.min(60,t-lastT)/1000;lastT=t;const e=(performance.
  const P0=LINES[ph];if(P0){if(let0&&performance.now()-let0>420){const w=ph;let0=0;lose({adder:'It’s in the grass before you’ve finished opening your hand.',bear:'He drops on to all fours. He looks at you. Then the bells ring, and he goes.',lion:'There’s nobody behind you. There’s nobody in front of you either, now.',iron:'It rings when it hits the road. When you look for it, it’s gone. Your hands don’t even hurt.',coal:'It lands on the road and goes out. You were a yard from the water.'}[w])}
   else{const L=P0.slice(1);for(let i=li+1;i<L.length;i++)if(e>=L[i][0]){li=i;say(L[i][1])}if(e>P0[0]&&!let0)go(NEXT[ph])}
   if(ph==='iron')pain=Math.min(1,e/5.4);if(ph==='coal'){pain=Math.max(0,pain-dt*.1);well=e<3?1.6-(e/3)*.6:Math.cos((e-3)*.55)}}
- if(ph==='cloak'){if(held)cloak=Math.min(1,cloak+dt*.42);else cloak=Math.max(0,cloak-dt*.2);if(cloak>=1){ph='won';held=0;bell(660,.08);say('“If I’d known,” the queen says, “I’d have given him eyes made of wood.” She isn’t looking at him. She’s looking at you. Then she turns her horse round. He’s shaking. So are you. It’s three miles home, and it’s starting to get light.',1);btns([['Do it again',intro]])}}
+ if(ph==='cloak'){if(held)cloak=Math.min(1,cloak+dt*.42);else cloak=Math.max(0,cloak-dt*.2);if(cloak>=1){ph='won';held=0;bell(660,.08);say('“If I’d known,” the queen says, “I’d have given him eyes made of wood.” She isn’t looking at him. She’s looking at you. Then she turns her horse round. He’s shaking. So are you. It’s three miles home, and it’s starting to get light.',1);btns([['Do it again',intro]]);window.weave?.($('.box'),years);years=0}}
  // the well
  if(ph==='coal'||ph==='water'||ph==='cloak'){const X=cx+(ph==='coal'?well:0)*W*.38,Y=gy+20;x.fillStyle='#0a1a26';x.strokeStyle='#8a7fa6';x.lineWidth=3;x.beginPath();x.ellipse(X,Y,108*sc,17*sc,0,0,T);x.fill();x.stroke();x.beginPath();x.moveTo(X-108*sc,Y);x.lineTo(X-102*sc,Y+40*sc);x.quadraticCurveTo(X,Y+58*sc,X+102*sc,Y+40*sc);x.lineTo(X+108*sc,Y);x.stroke();const on=ph==='coal'&&Math.abs(well)<.22;x.strokeStyle=on?'#ffc98a':'#3fc6c9';if(on){x.fillStyle='rgba(255,201,138,.45)';x.beginPath();x.ellipse(X,Y,106*sc,16*sc,0,0,T);x.fill()}x.lineWidth=2;x.beginPath();x.ellipse(X,Y,(78+Math.sin(t/300)*5)*sc,8*sc,0,0,T);x.stroke()}
  // him

@@ -25,10 +25,23 @@ h1{margin:0 0 10px;font:400 clamp(42px,7.4vw,78px)/1 "Fanwood Text",Georgia,seri
 #snd{position:fixed;right:6px;top:6px;min-height:44px;padding:0 14px;border:0;background:none;color:#f6efe2;font-size:17px;cursor:pointer;text-shadow:0 0 8px #0d1417,0 0 3px #0d1417;z-index:2}
 #by{font-size:16px;line-height:1.4;margin:12px auto 0;max-width:34em;text-wrap:balance;color:#dcdcd2;text-shadow:0 0 6px #0d1417,0 0 3px #0d1417}#by a{color:#ffcf8d;pointer-events:auto}#by[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#say,#front{transition:none}}
-</style></head><body>
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="chap-mug" data-own="../notes.html#cast-blake"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#left">What’s left when someone goes</a><a href="dnd-long.html">The long evening</a></nav></template><a class="wv-out" href="../notes.html#cast-blake">leave</a>
 <canvas id="c" tabindex="0" role="img" aria-label="A kitchen sink under a window. Rub the mug to wash it, or hold the space bar."></canvas>
 <div id="low"><p id="say" aria-live="polite"></p><div id="pick"></div>
-<p id="by" hidden>After half a page of Wildbow’s <a href="https://pactwebserial.wordpress.com/2014/07/05/histories-arc-7/">Pact</a>. The sink, the guests and the words here are ours. The idea of the extra mug is his.</p></div>
+<p id="by" hidden>After half a page of Wildbow’s <a href="https://pactwebserial.wordpress.com/2014/07/05/histories-arc-7/">Pact</a>. The sink, the guests and the words here are mine. The idea of the extra mug is his.</p></div>
 <div id="front"><h1>One Mug Too Many</h1><p id="lead">You had people round. You were tired, and it’s a bit of a blur. Now there’s the washing-up.</p><button id="go">run the tap</button><small id="sp">Comes out of Pact, Arc 7. It gives away that something is lost there. It doesn’t say what.</small></div>
 <button id="snd" aria-pressed="false">sound off</button>
 <script>
@@ -200,7 +213,7 @@ function update(dt){t+=dt;rub=Math.max(0,rub-dt*5);rubSound(rub);for(const b of 
       if(t>11.5&&!saidK.f){saidK.f=1;say('You must have liked them.');pick([['put it away',()=>end('away')],['leave it out',()=>end('out')],['fill it',()=>end('fill')]]);$('pick').firstChild.focus({preventScroll:true})}}}
   if(mode==='home'&&t>.95){clink(.06);if(i<4){if(i===3&&!saidK.g){saidK.g=1;say('And that’s everybody.');go('rest')}else lift(i+1)}else{go('end')}}
   if(mode==='rest'&&t>2.6)lift(4);
-  if(mode==='end'){rack=Math.min(1,rack+dt/1.6);if(t>5.6&&$('by').hidden){$('by').hidden=false;pick([['wash up again',again]]);say('If you come back, it’ll be where you left it.')}}}
+  if(mode==='end'){rack=Math.min(1,rack+dt/1.6);if(t>5.6&&$('by').hidden){$('by').hidden=false;pick([['wash up again',again]]);window.weave?.($('low'));say('If you come back, it’ll be where you left it.')}}}
 const ENDS={away:'You hang it at the end, where it’s easy to reach. You couldn’t say why.',out:'It stays on the sill all evening. Twice you turn round to ask whose it is.',fill:'You make it black, no sugar. Nobody sits there. Nobody puts a coat on the chair, either.'};
 const BACK={away:'There’s a mug at the near end of the rail. It’s always dry and you always move it carefully.',out:'The red one’s still on the sill. Nobody’s been to ask for it.',fill:'It’s still warm.'};
 function end(k){kept=k;store.set(k);say(ENDS[k]);go('home');if(k==='fill')pour()}

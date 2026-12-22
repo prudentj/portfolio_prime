@@ -21,8 +21,21 @@ body{min-height:100%}main{min-height:100vh;display:grid;align-content:center;jus
 .on{animation:on .7s both}.riv{animation:run 5s linear infinite}.tail{transform-box:fill-box;transform-origin:0 100%;animation:tail 2.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.on,.riv,.tail{animation:none}}
 .door{display:inline-flex;align-items:center;gap:10px;border-color:#ffc98a;color:#ffc98a;box-shadow:0 0 26px #ffc98a40}
-</style></head><body>
-<div id="top"><a id="back" href="../notes.html#notes">Back to the notes</a><span id="info"></span></div>
+</style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;pointer-events:auto;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#b9b0cd;text-shadow:0 0 8px #07060d,0 0 3px #07060d;animation:wvi 1.4s .9s both}
+.wv svg{position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
+.wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv{margin-top:20px;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
+.wv-out{position:fixed;left:6px;top:4px;z-index:3;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;color:#d8d2e4;font:17px/1 "Fanwood Text",Georgia,serif;text-decoration:none;text-shadow:0 0 8px #07060f,0 0 3px #07060f}.wv-out:hover{text-decoration:underline;text-underline-offset:4px}</style><script>// weave(box, value): the game is over. Remembers value, if there is one, and lets the thread down at the end of box.
+{const read=()=>{try{const o=JSON.parse(localStorage.getItem('play-done'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}};
+const T=()=>document.getElementById('wv-t');
+window.weave=(box,val)=>{const t=T();if(val!==undefined)try{localStorage.setItem('play-done',JSON.stringify({...read(),[t.dataset.game]:val}))}catch(e){}
+ document.querySelector('.wv')?.remove();box.append(t.content.cloneNode(true))};
+weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch(e){}};
+// any button but the sound one starts something again, so the thread goes. "Back" means your own note if you came here from another game
+addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
+ if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
+ if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
+</script></head><body><template id="wv-t" data-game="cosmere-ground" data-own="../notes.html#realms"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#claim">Claim: who holds the rights</a><a href="play-map.html">A map of the last minute</a></nav></template>
+<div id="top"><a id="back" href="../notes.html#realms">Back to the notebook</a><span id="info"></span></div>
 <main><svg id="map" viewBox="0 0 700 592" tabindex="0" role="application" aria-label="A map with a grid of dots, seven across and six down. Drag from dot to dot to draw. With a keyboard: arrows move, Enter starts a line and Enter on the next dot finishes it. Space puts down a single dot."></svg><div id="row"></div><p id="key">Drag from dot to dot. Go over a line again to rub it out.</p></main>
 <p id="say" role="status" aria-live="polite"></p><div id="cover"></div>
 <script>
@@ -44,7 +57,7 @@ const N=[
  {f:[RIV2,ROAD,CR],say:'It’s rained since autumn. The river got up one night and lay down somewhere else.',ok:'You had to rub out where it used to be. That was the hard bit. People had names for that bend.',b:'Leave it ten years',hint:'It’s no good adding the new one if you’ve kept the old one.'},
  {f:[RIV2,ROAD,CR,WALL2],wall:1,say:'They pulled the old wall down years ago. There’s nothing there. The sign’s been out since Tuesday, when somebody tidied it.',ok:'There’s no wall. But everybody still walks round it.',b:'Stay a while',hint:'Look where people walk. What are they going round?'},
  {f:[RIV2,ROAD,CR,WALL2],wall:1,dot:HOME,me:1,say:'Now it’s gone out again, and nothing’s moved. You’ve been over every inch of it. The river, the road, the crack, the wall that isn’t there.',ok:'Oh. You live here now.',b:'Start a new town',hint:'What’s here now that wasn’t here at the start? It can be small. It only wants a dot.'}];
-let r=0,S=new Set,dots=new Set,cur=[3,2],from=null,drag=null,lit=false,tries=0,kb=false,T;
+let r=0,S=new Set,dots=new Set,cur=[3,2],from=null,drag=null,lit=false,tries=0,kb=false,T,hints=0;
 const want=()=>new Set(N[r].f.flatMap(segs));
 const pts=p=>p.map(q=>[px(+q[0]),py(+q[1])]);
 const curve=p=>{const a=pts(p);let d=`M${a[0]}`;for(let i=1;i<a.length-1;i++){const t=(q,u)=>{const l=Math.hypot(u[0]-q[0],u[1]-q[1]);return[q[0]+(u[0]-q[0])*34/l,q[1]+(u[1]-q[1])*34/l]};d+=`L${t(a[i],a[i-1])}Q${a[i]} ${t(a[i],a[i+1])}`}return d+`L${a[a.length-1]}`};
@@ -76,8 +89,8 @@ const pic=()=>{const n=N[r],riv=n.f[0];let h=`<defs><radialGradient id="g"><stop
 const row=(h)=>$('#row').innerHTML=h;
 const lights=()=>{const w=want();return w.size===S.size&&[...w].every(k=>S.has(k))&&(N[r].dot?dots.size===1&&dots.has(N[r].dot):true)};
 lights.lines=()=>{const w=want();return w.size===S.size&&[...w].every(k=>S.has(k))};
-const ask=()=>{row('<button class="b" id="hint">I can’t see it</button>');$('#hint').onclick=()=>{if(N[r].dot&&tries>0&&lights.lines())return say(dots.size>1?'It only wants one.':tries++>1?'Look down.':'It isn’t a house. It isn’t the cat.',0);const w=want(),miss=[...w].filter(k=>!S.has(k)).length,ex=[...S].filter(k=>!w.has(k)).length;say(tries++&&!(N[r].dot&&!miss&&!ex)?`${miss?`There ${miss===1?'’s one bit':`are ${miss} bits`} missing`.replace('There ’s','There’s'):'Nothing’s missing'}${ex?`, and ${ex===1?'one line that isn’t':`${ex} lines that aren’t`} true.`:'.'}`:N[r].hint||'Start at the top, where the river comes in. The road goes all the way across.',0)}};
-const check=()=>{if(lit||!lights()){pic();return}lit=true;drag=from=null;pic();say(N[r].ok,0);row(`<button class="b" id="nx">${N[r].b}</button>`);$('#nx').onclick=next;if(r===4)$('#row').prepend(door());setTimeout(()=>$('#nx')&&$('#nx').focus({preventScroll:true}),50)};
+const ask=()=>{row('<button class="b" id="hint">I can’t see it</button>');$('#hint').onclick=()=>{hints++;if(N[r].dot&&tries>0&&lights.lines())return say(dots.size>1?'It only wants one.':tries++>1?'Look down.':'It isn’t a house. It isn’t the cat.',0);const w=want(),miss=[...w].filter(k=>!S.has(k)).length,ex=[...S].filter(k=>!w.has(k)).length;say(tries++&&!(N[r].dot&&!miss&&!ex)?`${miss?`There ${miss===1?'’s one bit':`are ${miss} bits`} missing`.replace('There ’s','There’s'):'Nothing’s missing'}${ex?`, and ${ex===1?'one line that isn’t':`${ex} lines that aren’t`} true.`:'.'}`:N[r].hint||'Start at the top, where the river comes in. The road goes all the way across.',0)}};
+const check=()=>{if(lit||!lights()){pic();return}lit=true;drag=from=null;pic();say(N[r].ok,0);row(`<button class="b" id="nx">${N[r].b}</button>`);$('#nx').onclick=next;if(r===4){$('#row').prepend(door());window.weave?.($('main'),hints);hints=0}setTimeout(()=>$('#nx')&&$('#nx').focus({preventScroll:true}),50)};
 const load=()=>{lit=false;tries=0;dots=new Set;if(r===0)S=new Set;if(r===3)segs(WALL2).forEach(k=>S.delete(k));say(N[r].say,0);ask();pic();map.focus({preventScroll:true});$('#key').textContent=r===4?'Drag to draw. Tap a dot once to fill it in.':'Drag from dot to dot. Go over a line again to rub it out.'};
 const next=()=>{r=(r+1)%N.length;load();if(r===1&&!RM)map.animate([{transform:'translate(0)'},{transform:'translate(-7px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-4px,2px)'},{transform:'translate(0)'}],{duration:500})};
 const tog=(a,b)=>{const k=seg(a,b);S.has(k)?S.delete(k):S.add(k);clearTimeout(T);check()};
