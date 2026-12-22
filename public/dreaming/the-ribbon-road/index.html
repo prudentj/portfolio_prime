@@ -37,7 +37,7 @@ let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,pickOne=a=>a[R
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],t))).join()})`;
 
 // places on the road
-const HARE=300,BASK=1130,DARK=2130,SKULL=2620,AXE=3720,DEER=4120,CLOCK=4560,WOLF=6500,OUT=7350,DET=8300,END=10250;
+const HARE=300,BASK=1130,DARK=2130,SKULL=2620,AXE=3720,DEER=4120,CLOCK=4560,WOLF=6500,OUT=7350,DET=8300,END=11620;
 
 /* ---------- three forests: autumn, grey, red. Every tree is painted in all three and blended ---------- */
 const LOOK=[
@@ -63,7 +63,7 @@ const RIB=[];for(let x=130;x<OUT+500;x+=46+R()*52)if(Math.abs(x-WOLF)>170)RIB.pu
 const LEAVES=Array.from({length:46},()=>({x:R(),y:R(),v:.02+R()*.04,p:R()*9,s:3+R()*4,k:R()*6|0}));
 
 let W=1,H=1,z=1,Y0=1,T=0,cam=0,P,A,HR,DE,WF,run=0;
-const fresh=()=>{T=0;run++;waits=[];IT=AX=GH=null;HANDS=[];P={lostA:0,lost:0,x:0,y:330,yTo:330,loops:0,shake:0,wrap:0,eye:0,gone:-1e4,jolt:-9,jy:0,vy:0,fell:0,keyed:typeof P==='object'&&P&&P.keyed,real:'It',v:0,face:1,step:0,lock:true,back:false,down:0,shut:0,dawn:0,name:'It',fly:0,hang:true,mask:0};HR={x:HARE,flop:0,on:false,ear:0,want:0,held:false,goal:null};DE={x:DEER+90,a:0,want:0,goal:null};WP={a:0,want:0};WF={form:'teeth',lean:0,a:0,want:0,lie:0,bow:0,free:0,x:WOLF+150};RIB.forEach(r=>r.lit=0);cam=0};
+const fresh=()=>{T=0;run++;waits=[];IT=AX=GH=null;HANDS=[];FLY=null;P={stun:-9,mod:null,lostA:0,lost:0,x:0,y:330,yTo:330,loops:0,shake:0,wrap:0,eye:0,gone:-1e4,jolt:-9,jy:0,vy:0,fell:0,keyed:typeof P==='object'&&P&&P.keyed,real:'It',v:0,face:1,step:0,lock:true,back:false,down:0,shut:0,dawn:0,name:'It',fly:0,hang:true,mask:0};HR={x:HARE,flop:0,on:false,ear:0,want:0,held:false,goal:null};DE={x:DEER+90,a:0,want:0,goal:null};WP={a:0,want:0};WF={form:'teeth',lean:0,a:0,want:0,lie:0,bow:0,free:0,x:WOLF+150};RIB.forEach(r=>r.lit=0);cam=0};
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);z=Math.min(H/640,W/500);Y0=H*.77};
 const X=(x,p=1)=>(x-cam*p)*z+W*.42,Y=y=>Y0-y*z;
 // how far the forest has gone: 0 autumn, 1 grey, 2 red. The way out is autumn again
@@ -79,8 +79,8 @@ const FEAR={
   enough:{form:'you',dark:'You’re doing it wrong.',truth:'You did try. That was your best.',run:'Somebody else would have got this right.',greet:'Is that all you’ve brought?',lean:'I know exactly what you could have been.',flinch:'I knew you’d do that.',waited:'I got all of it right, you know. Nobody came.',after:'It’s only you. It looks tired.'},
   teeth:{form:'teeth',dark:'It’s right in front of you.',truth:'It’s been hungry since you tied the first knot.',run:'It only has to be lucky once.',greet:'You did ask.',lean:'You said I might. I’ve been thinking about that.',flinch:'There it is.',waited:'I was only ever hungry. Nobody asked what for.',after:'It puts its chin on the ground.'}};
 /* ---------- the story, told in order ---------- */
-const TOUCH=matchMedia('(hover:none)').matches,GAPS=[[640,64,480],[SKULL+440,64,SKULL+330],[AXE+190,64,AXE+90],...[560,780,1000,1240,1480].map(d=>[CLOCK+d,58,0]),...[520,800,1090,1350,1600].map(d=>[DET+d,58,0])].map(([x,w,back])=>({x,w,back}));
-let waits=[],IT=null,HANDS=[],AX=null,GH=null;
+const TOUCH=matchMedia('(hover:none)').matches,GAPS=[[640,64,480],[SKULL+440,64,SKULL+330],[AXE+190,64,AXE+90],...[560,780,1000,1240,1480].map(d=>[CLOCK+d,58,0]),...[520,800,1090,1350,1600,1880,2130,2400,2640,2900].map(d=>[DET+d,58,0])].map(([x,w,back])=>({x,w,back}));
+let FLY=null,waits=[],IT=null,HANDS=[],AX=null,GH=null;
 const until=f=>new Promise(ok=>waits.push([f,ok])),wait=s=>{const t=T+s;return until(()=>T>=t)},reach=x=>until(()=>P.x>=x);
 let sayId=0;
 function say(text,who='',hold=0){const e=$('say'),id=++sayId;e.className='';const go=()=>{if(id!==sayId)return;e.textContent=text;e.className='on '+who};calm||!e.textContent?go():setTimeout(go,130);
@@ -162,19 +162,23 @@ async function story(){
     if(!off()){say('“'+F.run+'”','man',1.8);await ok(1.9)}
     if(!off()){bang();hare('What are you waiting for?',0,1.6);await ok(1.7)}
     if(!off()){[0,.35,.7].forEach(d=>ding(3,.12,d));while(!off()){if(!P.lock)hare('Stay there. Don’t move.',1,99);await ok(3.5)}break}
-    if(IT?.t){say('You take the time with you.');break}HANDS=[];await again(CLOCK-150,'You were right on time.')}
+    if(IT?.t)break;HANDS=[];await again(CLOCK-150,'You were right on time.')}
   if(IT&&!IT.t)IT=null;
-  for(;;){P.gone=P.x-300;P.chase=true;HANDS=[450,680,890,1120,1370].map((d,i)=>({x:CLOCK+d,y:[60,150,90,170,60][i],on:0,off:0}));bang();say('The road’s coming apart behind you.','',2);ding(0,.1);
+  if(P.carry!==4){P.slow=true;HANDS=[450,890,1370].map((d,i)=>({x:CLOCK+d,y:[60,90,70][i],on:0,off:0}));say('The road holds.','',1.6);
+    await reach(CLOCK+340);say('Nothing is chasing you.','',1.8);await reach(CLOCK+660);bang(.6);say('A board comes up, behind you. You don’t look.','',2.4);
+    await reach(CLOCK+1080);hare('I’m not scared.',0,1.8);await reach(CLOCK+1330);growl(.8);say('You can smell it from here.','',2);await reach(WOLF-160);P.slow=false}
+  else for(;;){P.gone=P.x-300;P.chase=true;HANDS=[450,680,890,1120,1370].map((d,i)=>({x:CLOCK+d,y:[60,150,90,170,60][i],on:0,off:0}));bang();say('You took the time. Now the road hasn’t got any.','',2.4);ding(0,.1);
     let c=0;await until(()=>{if(P.x>CLOCK+800&&!c){c=1;hare('Slow down! Slow down!',0,1.6)}return P.x<P.gone+6||P.fell===2||P.x>WOLF-160});if(P.x>WOLF-160)break;P.gone=-1e4;P.chase=false;await again(CLOCK-20,'That was fast.')}
   P.chase=false;HANDS=[];rule(5);
   // the wolf
   await reach(WOLF-70);P.lock=true;WF.want=1;growl();P.gone=-1e4;await wait(1.5);
-  if(P.carry!=null){await wolf('What did you bring me?');P.gift=P.carry;P.carry=null;ding(4,.1);await say(GIFT[P.gift])}
   await wolf(F.greet);
   // it comes right up to you. Moving is the only wrong answer
   for(;;){WF.leanTo=1;growl(1.4);const s0=T;let bad=0;say('Don’t move.','',1);wait(1.1).then(()=>bad||wolf(F.lean));await until(()=>{if(T>s0+.9&&(hold||keys.l||keys.r||keys.d))bad=1;return bad||T>s0+4.2});if(!bad)break;bang(1.3);P.shutTo=1;await wolf(F.flinch);P.shutTo=0;await until(()=>!(hold||keys.l||keys.r||keys.d))}
   WF.leanTo=0;await wait(.5);await wolf('There are two of you. One goes on. One stays with me.');
-  if(P.gift==null){say('Your hands are empty. Past the wolf there’s one branch with no ribbon.','',99);if(!await choose(['run for the bare branch','face the wolf']))return detour(me)}
+  {const k=P.carry;say(k==null?'Your hands are empty. Past the wolf there’s one branch with no ribbon.':'Past the wolf there’s one branch with no ribbon. You can’t reach it with your hand full.','',99);
+    if(!await choose(k==null?['run for the bare branch','face the wolf']:['drop the '+WHAT[k]+' and run','stay and bargain'])){P.mod=k;P.carry=null;return detour(me)}}
+  if(P.carry!=null){await wolf('What did you bring me?');P.gift=P.carry;P.carry=null;ding(4,.1);await say(GIFT[P.gift])}
   HR.held=false;HR.goal=WF.x-62;await hare('I want to stay.',0);await wolf('Then the road is yours.');
   hare('Don’t come back for me.',0);await wait(1.6);
   P.free=true;P.lock=false;$('rules').className='';say('The way out is right there.','',3);
@@ -197,14 +201,20 @@ async function story(){
   await reach(OUT);P.lock=true;P.all=true;RIB.forEach((r,i)=>setTimeout(()=>{if(run===me)r.lit=r.lit||T},i*25));
   await say('There’s a road behind you now.');await say('Somebody else could run it.','',3.5);
   say('','',.1);await choose(['walk it again']);restart()}
-// past the branch, where there isn't any forest
+// past the branch, where there isn't any forest. The thing you dropped is the thing it has: basket blinds, skull chases, axe harms, coin bargains, clock keeps you
+const HAS=['It throws the basket after you. Everything keeps going dark.','It’s wearing the skull. It’s faster now.','It’s got the axe. Jump!','It’s got the coin. It wants to bargain.','It’s got the clock. Your legs keep slowing down.'];
 async function detour(me){
   P.det=true;$('rules').className='';WF.want=0;WF.a=0;await again(DET);WF.hunt=true;WF.want=WF.a=1;let c=0;
-  for(;;){P.gone=P.x-300;P.chase=true;IT={k:5,x:END,y:92,t:0};growl(1.3);if(!c)say('It’s coming after you.','',1.6);
-    await until(()=>{const d=P.x-DET;if(!c&&d>270){c=1;say('The branch is still in your hand. Whisper what you want.','',99);choose(WISH.map((w,i)=>(TOUCH?'':i+1+'. ')+w)).then(i=>{P.wish=i;say('It heard you.','',1.3)})}
-      if(c===1&&d>1050){c=2;say('“'+P.F.run+'”','man',2)}if(c===2&&d>1480){c=3;hare('Don’t follow the deer!',0,2);DE.x=END+75;DE.want=1}
-      return IT?.t||P.x<P.gone+6||P.fell===2||P.x>END+140});
-    if(IT?.t)break;P.chase=false;P.gone=-1e4;await again(DET+(c>1?700:0),'It’s not even close.');if(P.wish==null&&c>1)c=0}
+  for(;;){P.gone=P.x-(P.mod===1?240:300);P.chase=true;FLY=P.mod===2?{x:-1e4,t:T}:null;IT={k:5,x:END,y:92,t:0};growl(1.3);if(!c)say(P.mod==null?'It’s coming after you.':HAS[P.mod],'',2.2);let stop=0;
+    await until(()=>{const d=P.x-DET,at=(n,x)=>c===n&&d>x&&(c=n+1);
+      if(at(0,430)){say('The branch is still in your hand. Whisper what you want.','',99);choose(WISH.map((w,i)=>(TOUCH?'':i+1+'. ')+w)).then(i=>{P.wish=i;say('It heard you.','',1.3)})}
+      if(at(1,1250))say('“'+P.F.run+'”','man',2);
+      if(at(2,1720)){if(P.mod===3&&P.wish!=null){wolf('Stop, and I’ll give back everything you ever lost.');choose(['stop and listen']).then(()=>stop=1);wait(3).then(()=>P.chase&&c<5&&!stop&&clear())}else hare('Slow down! It only wants to talk!',0,2)}
+      if(at(3,2280)){growl(1.4);bang(.6);wolf(P.F.flinch)}
+      if(at(4,END-DET-620)){hare('Don’t follow the deer!',0,2);DE.x=END+75;DE.want=1}
+      return IT?.t||stop||P.x<P.gone+6||P.fell===2||P.x>END+140});
+    if(IT?.t)break;const x=P.x-DET;P.chase=false;P.gone=-1e4;FLY=null;if(stop)await wolf('There’s nothing in my hand.');await again(DET+(x>1800?1700:x>900?900:0),'It’s not even close.');if(P.wish==null&&c>0){c=0;if(x>900)P.x=cam=DET+440}}
+  FLY=null;P.mod=null;
   clear();P.chase=false;P.gone=-1e4;P.lock=true;WF.hunt=false;WF.want=WF.a=DE.want=0;await wait(.4);await again(OUT-40);P.det=false;IT=null;P.lock=true;
   await say('The ladder takes you both up, and out.');if(P.wish!=null)await say(WISHED[P.wish]);
   await hare('I’m leaving, the first chance I get.',1);await say('Back there, the wolf still has a ribbon round its neck.');say('','',.1);await choose(['walk it again']);restart()}
@@ -253,8 +263,8 @@ function update(dt){
   if(dir<0&&!P.free&&!P.backOk){if(!P.noback){P.noback=1;HR.held?hare('Let’s go back.',0):say('Don’t go back.')}dir=0}
   if(dir<0&&P.free&&!P.turned){P.turned=true;P.fly=T;say('Don’t go back, the road said.','',3.4);[9,7,4,2].forEach((n,i)=>ding(n,.06,i*.22))}
   if(P.home&&dir<0)dir=0;
-  hazards(dt);if(P.grab){dir=0;P.v=0}
-  P.v=lerp(P.v,dir*(P.home?100:P.shut>.5?128:P.chase?158:168),1-Math.exp(-dt*8));if(Math.abs(P.v)<.4)P.v=0;
+  hazards(dt);if(P.grab||T<P.stun){dir=0;P.v=0}
+  P.v=lerp(P.v,dir*(P.home?100:P.shut>.5?128:P.slow?138:P.chase?(P.mod===4&&T%2.6<.75?96:158):168),1-Math.exp(-dt*8));if(Math.abs(P.v)<.4)P.v=0;
   P.x=clamp(P.x+P.v*dt,0,P.det?END+200:OUT+6);if(P.backOk)P.bk=P.v<-5?(P.bk||0)-P.v*dt:P.v>5?0:P.bk;if(dir)P.face=dir;if(P.turned&&!P.home)P.x=Math.max(P.x,WF.x+245);
   const s0=Math.floor(P.step);P.step+=Math.abs(P.v)*dt/36;if(Math.floor(P.step)>s0&&!calm)foot();
   ease(P,'shut',P.shutTo||0,2.2,dt);P.dawn=clamp(P.dawn+(P.dawnTo?dt/6:0));
@@ -273,7 +283,9 @@ let axSay='';function hazards(dt){
   if(P.fell){P.vy-=dt*900;P.jy+=P.vy*dt;if(P.jy<-230&&P.fell===1){P.fell=2;if(!P.chase)again(P.pit.back,'You’re good at that.')}}
   else{if(P.jy>0||P.vy>0){P.vy-=dt*980;P.jy=Math.max(0,P.jy+P.vy*dt);if(!P.jy){P.vy=0;foot()}}if(P.jy<=0&&!P.lock){const g=GAPS.find(g=>P.x>g.x+9&&P.x<g.x+g.w-9);if(g){P.fell=1;P.pit=g;P.vy=0;P.lock=true;low(150,.3,.7)}}}
   for(const h of HANDS){if(!h.on&&!P.lock&&P.x>h.x-215)h.on=T;if(h.on&&!h.off&&!P.grab&&!P.lock&&T-h.on>.3&&Math.abs(h.x-P.x)<14&&P.jy<26){P.grab=h;P.shake=.4;low(80,.3,.3);if(!P.grabbed){P.grabbed=1;hare('Oh good. Stay there.',0)}}}
-  if(P.chase)P.gone=Math.max(P.gone+dt*(P.det?132:139),P.x-(P.det?Math.min(330,W/z*.42+20):330));
+  // the axe comes along the ground. Jump it, or it takes your legs out
+  if(FLY&&P.chase){if(FLY.x<P.gone-100||FLY.x>P.x+500){if(T-FLY.t>1.5&&!GAPS.some(g=>g.x>P.x+20&&g.x<P.x+230)){FLY.x=P.gone;FLY.t=T;FLY.hit=0;low(240,.2,.3)}}else{FLY.t=T;FLY.x+=dt*430;if(!FLY.hit&&Math.abs(FLY.x-P.x)<14&&P.jy<24&&!P.fell){FLY.hit=1;P.stun=T+.6;bang(.8)}}}
+  if(P.chase)P.gone=Math.max(P.gone+dt*(P.det?(P.mod===1?141:132):139),P.x-(P.det?Math.min(330,W/z*.42+20):330));
   if(AX&&AX.p!=='none'&&!P.pastAx&&!AX.hit&&P.x>AX.x-300){AX.t+=dt;const d=AX.x-P.x,go=(p,s)=>{AX.p=p;AX.t=0;if(p==='fall')low(200,.2,.2);if(p==='stuck')bang(.8);if(s)hare(s,p==='stuck'?1:0,1.2)};
     if(AX.p==='up'){if(AX.t>.05&&axSay!==AX){axSay=AX;hare('Go! Go now!',0,1.3)}if(AX.t>1.1)go('fall')}else if(AX.p==='fall'){if(AX.t>.16)go('stuck','No! Wait! Wait!')}else if(AX.p==='stuck'){if(AX.t>1.15)go('lift')}else if(AX.t>.45)go('up','Go! Go now!');
     if(d>38&&d<122&&AX.p==='fall'&&AX.t>.1)AX.hit=1;if(d>=36&&(AX.p==='up'||AX.p==='fall'))P.x=Math.min(P.x,AX.x-46)}
@@ -347,6 +359,9 @@ function glyph(k,held){
   if(k===5){c.strokeStyle='#e8c98a';c.lineWidth=3;for(const o of[-13,13]){c.beginPath();c.moveTo(o,-600);c.lineTo(o,30);c.stroke()}c.strokeStyle='#b98a4a';c.lineWidth=4.5;for(let y=20;y>-600;y-=24){c.beginPath();c.moveTo(-15,y);c.lineTo(15,y);c.stroke()}}
 }
 function carried(){const k=P.carry;if(k==null||IT&&IT.k===k&&T-IT.t<.45)return;const s=z*.72;c.save();c.translate(X(P.x+(k===1?25:-15)*P.face),Y(P.jy+(k===1?62:k===2?30:36)));c.scale(s*P.face,s);c.lineCap='round';if(k===1)glow(0,0,60,'#ffe2a0',.45);glyph(k,1);c.restore()}
+function flung(){if(!FLY||FLY.x<P.gone-50)return;c.save();c.translate(X(FLY.x),Y(20));c.rotate(T*13);c.scale(z,z);c.translate(-6,22);c.lineCap='round';glow(0,-20,50,'#ff6a4a',.5);glyph(2,1);c.restore()}
+// how much the basket is over your eyes just now
+const dim=()=>P.det&&P.chase&&P.mod===0?sm(.1,.7,Math.sin(T*2.1)):0;
 // nothing at all, and what's drifting in it
 function nowhere(){if(!P.det)return;c.fillStyle='#fff';for(let i=0;i<90;i++){const x=((i*173.3-cam*(.1+i%4*.05)*z)%(W+40)+W+40)%(W+40)-20;c.globalAlpha=.2+(i%5)*.14;c.fillRect(x,(i*97%100)/100*Y0,(1+i%3*.6)*z,(1+i%3*.6)*z)}for(let i=0;i<7;i++){const x=((i*331-cam*.4*z)%(W+400)+W+400)%(W+400)-200;c.save();c.globalAlpha=.4;c.translate(x,Y(120+i*67%210));c.rotate((calm?0:T*.3)*(i%2?1:-1)+i);c.scale(z*1.1,z*1.1);c.lineCap='round';glyph([0,4,1,3][i%4],1);c.restore()}c.globalAlpha=1}
 function sorry(){if(!AX)return;const x=X(AX.x);if(x<-250*z||x>W+250*z)return;const d=AX.p==='stuck'?1:AX.p==='fall'?clamp(AX.t/.16):AX.p==='lift'?1-clamp(AX.t/.45):0,r=AX.p==='none'?1.1:lerp(-2.5,-.02,d*d);c.save();c.translate(x,Y(0));c.scale(-z*1.15,z*1.15);glow(0,-80,150,'#ff6a4a',AX.p==='up'?.12+.3*clamp(AX.t/.95):.2);const lean=d*.42;c.fillStyle='#141019';poly([[-13,0],[-5,0],[-3,-62],[-13,-62]]);poly([[5,0],[14,0],[11,-62],[1,-62]]);c.translate(0,-58);c.rotate(lean);c.fillStyle='#5a4a52';poly([[-17,8],[16,8],[14,-56],[7,-66],[-8,-66],[-15,-56]]);c.fillStyle='#463843';poly([[-17,8],[-3,8],[-3,-64],[-8,-66],[-15,-56]]);c.fillStyle='#e9d9c8';poly([[-2,-66],[6,-66],[2,-40]]);
@@ -384,6 +399,8 @@ function figure(){const fm=WF.form,f=WF.with||WF.turn||WF.hunt?-1:1,L=WF.free||0
     c.save();c.translate(0,-238+br+low*12);const T2=L>.5;c.fillStyle=T2?'#f0d2b8':'#1b1419';c.beginPath();c.ellipse(0,0,22,26,0,0,TAU);c.fill();if(T2){c.fillStyle='#2a1c22';for(const e of[-12,2]){c.beginPath();c.arc(e,-1,2.6,0,TAU);c.fill()}c.strokeStyle='#2a1c22';c.lineWidth=2;c.beginPath();c.arc(-5,8,7,.3,Math.PI-.3);c.stroke()}c.fillStyle=mix('#0e0a10','#3a2a26',L);c.beginPath();c.ellipse(0,-12,38,8,0,0,TAU);c.fill();poly([[-23,-13],[23,-13],[19,-42],[-19,-42]]);c.restore();
     c.strokeStyle=mix('#2b2433','#6a4a3a',L);c.lineWidth=17;c.beginPath();c.moveTo(36,-190);c.lineTo(52,-96);c.stroke();if(L<.7){c.fillStyle='#5a3a2a';c.fillRect(28,-92,62,46);c.fillStyle='#7a5238';c.fillRect(28,-74,62,5);c.strokeStyle='#2a1a14';c.lineWidth=4;c.beginPath();c.arc(56,-92,9,Math.PI,TAU);c.stroke()}nx=0;ny=-208}
   c.restore();WF.kx=x+(nx+low*-10)*k*f;WF.ky=Y(0)+(ny+low*18+10)*k;ribbon(WF.kx,WF.ky,k*1.5,rib,L)}
+// the skull, if you ran and left it one
+function worn(){if(!P.det||P.mod!==1)return;const o={teeth:[58,-92,2],woman:[42,-50,2.1],blank:[4,-40,1.35],coat:[2,-32,1.25],you:[4,-38,1.5]}[WF.form]||[0,-40,1.4];c.save();c.globalAlpha=WF.a;c.translate(WF.kx+o[0]*z,WF.ky+o[1]*z);glow(0,0,70*z,'#ffb09a',.4);c.scale(z*o[2],z*o[2]);c.lineCap='round';glyph(1,1);c.restore()}
 function ribbon(x,y,s,col,free){const r=1-free;if(r>.02){c.save();c.globalAlpha=WF.a*r;c.strokeStyle=col;c.lineWidth=5*s;c.lineCap='round';c.beginPath();c.moveTo(x-13*s,y-5*s);c.quadraticCurveTo(x,y+3*s,x+13*s,y-5*s);c.stroke();tail(x,y+(1-r)*40*z,s,2,col,0);c.restore()}if(P.untie)glow(x,y+10*z,(60+(calm?0:Math.sin(T*3)*10))*z,'#ffd9b0',.6)}
 // the other possum, held out from the trees by nobody you can see
 let WP={a:0,want:0};function other(){if(WP.a<.01)return;const x=DEER+72,h=HR;c.save();c.globalAlpha=WP.a;glow(X(x),Y(86),150*z,'#dff1ff',.5*WP.a);for(const o of[-9,9])arm(X(x+150),Y(250+o*3),X(x+18+o),Y(58),11*z,'#cfc3bf',.8);HR={x,on:1,ear:1,y:62,mv:0,step:0,face:-1,coat:['#eef4f8','#c8d6e0']};hareKid(0);HR=h;c.restore()}
@@ -415,7 +432,7 @@ function draw(){
     if(r.lit&&orbit>0&&!P.all&&n<44){const i=n++,an=i*2.4+(calm?0:T*.55),rad=(46+(i%7)*17)*z;x=lerp(clamp(x,-900,W+900),X(P.x)+Math.cos(an)*rad*1.25,orbit);y=lerp(y,Y(58)+Math.sin(an)*rad*.8,orbit)}else if(!wl)continue;
     const col=mix(st>1?mixHex('#fffaf0','#c3141b',st-1):'#fffaf0','#ffc65a',a);glow(x,y+12*r.s*z,(34+a*30)*r.s*z,a>.3?'#ffcf73':st>1.4?'#d1141c':'#ffffff',.34+a*.4*(orbit&&r.lit?0:1)-(orbit&&r.lit?.2*orbit:0));tail(x,y,r.s*z*(orbit&&r.lit?.62:.92),r.p,col,s*3)}
   // everyone
-  sorry();thing();theWolf();doe();other();giant(0);traveller(stage(P.x));if(P.x>HARE-330)hareKid(stage(HR.x));carried();if(orbit>0)glow(X(P.x),Y(50),230*z,'#ffcf73',.34*orbit);
+  sorry();thing();theWolf();doe();other();giant(0);traveller(stage(P.x));if(P.x>HARE-330)hareKid(stage(HR.x));worn();carried();flung();if(orbit>0)glow(X(P.x),Y(50),230*z,'#ffcf73',.34*orbit);
   giant(1);hands();
   // near things, over the top
   for(const l of TOPS)for(const o of l.o){const k=o.s*z*(.8+l.p*.35),x=X(o.x,l.p);if(seen(x,215*k)&&o.x/l.p<OUT+150)two(stage(o.x/l.p),i=>c.drawImage(ART[i].l[o.k],x-210*k,-70*k-o.y*z,420*k,240*k))}
@@ -426,7 +443,7 @@ function draw(){
   // eyes shut
   if(P.shut>.01){c.globalAlpha=P.shut*.975;c.fillStyle='#0b0710';c.fillRect(0,0,W,H);c.globalAlpha=1;for(const r of rings){const t=T-r.t;if(t>5)continue;const x=W/2+r.s*W*.36;for(let i=0;i<3;i++){const q=t-i*.45;if(q<0)continue;c.strokeStyle=`rgba(190,170,205,${.34*P.shut*clamp(1-q/3.4)})`;c.lineWidth=2;c.beginPath();c.arc(x,Y0-110*z,q*70*z,0,TAU);c.stroke()}}
     glow(X((P.x+HR.x)/2),Y(32),46*z,'#ffd27a',.5*P.shut*(calm?1:.85+.15*Math.sin(T*2)))}
-  if((WF.lean||0)>.01){const g=c.createRadialGradient(W*.43,H*.42,H*.24,W*.43,H*.42,H*.85);g.addColorStop(0,'rgba(8,3,8,0)');g.addColorStop(1,`rgba(8,3,8,${.95*WF.lean})`);c.fillStyle=g;c.fillRect(0,0,W,H)}lostSky();wrap();if(P.stop){c.fillStyle='rgba(20,11,18,.35)';c.fillRect(0,0,W,H)}
+  if((WF.lean||0)>.01){const g=c.createRadialGradient(W*.43,H*.42,H*.24,W*.43,H*.42,H*.85);g.addColorStop(0,'rgba(8,3,8,0)');g.addColorStop(1,`rgba(8,3,8,${.95*WF.lean})`);c.fillStyle=g;c.fillRect(0,0,W,H)}{const d=dim();if(d>.01){c.fillStyle=`rgba(6,3,8,${.93*d})`;c.fillRect(0,0,W,H)}}lostSky();wrap();if(P.stop){c.fillStyle='rgba(20,11,18,.35)';c.fillRect(0,0,W,H)}
 }
 const mixHex=(a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],clamp(t))).toString(16).padStart(2,'0')).join('');
 
