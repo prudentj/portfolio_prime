@@ -1896,5 +1896,77 @@ tl.addEventListener('click',e=>{if(e.target.closest('.hit a'))setTimeout(()=>{q.
 const b=document.querySelector('.fndb');if(b)b.onclick=e=>{e.stopPropagation();if(tl.hidden)tb.click();q.focus()};
 }}
 </script>
+<style>/* polish: loaded last on both pages. Everything is scoped to the notes (details.fn) or the notebook's own Contents button */
+
+/* phone: Sight and Contents came back over the words when you scrolled up. Now they sit on a strip of ink the text slides under.
+   It fades in over the first screen, so the drawing at the top of the page stays whole */
+@supports(animation-timeline:scroll()){@media(max-width:620px){
+.toc::before{content:"";position:absolute;z-index:-1;top:-12px;right:-12px;width:100vw;height:84px;pointer-events:none;background:linear-gradient(#110e18 76%,#110e1800);animation:inkbar linear both;animation-timeline:scroll(root);animation-range:120px 260px}
+@keyframes inkbar{from{opacity:0}}
+}}
+
+/* desktop: a note whose drawing or toy is narrow hugged the left and left the right half empty. It gets one centred column.
+   Notes with wide tables, dials or maps keep the full width */
+@media(min-width:900px){
+details.fn>.band>.wrap:has(>svg.still,>[class*="-box"],>.oldbox,>.dndb,>.cast-t,>.play-door,>.deal,>.jar,>.fall,>.wt):not(:has(>.scroll,>.dgrid,>.tog,>.ogrid)){max-width:760px;&~.fncw{max-width:760px}}
+details.fn>.band>.wrap:has(>.gap2-box,>.wt){max-width:900px!important;&~.fncw{max-width:900px!important}}
+/* and its one drawing sits in the middle of that column, not off to one side */
+details.fn>.band>.wrap>svg.still{display:block;margin-inline:auto}
+/* a story's own wide map or table still opens to the full width */
+details.fn>.band>.wrap:has(>svg.still)>.inw:has(canvas,table){margin-inline:calc((760px - min(90vw,1240px))/2)}
+}
+
+/* the opening idea was smaller and dimmer than the text after it. It leads now */
+details.fn>.band>.wrap>.lede{font-size:20px;line-height:1.5;color:#efeaf7;margin-bottom:18px;max-width:760px;text-wrap:pretty}
+@media(max-width:620px){details.fn>.band>.wrap>.lede{font-size:18.5px}}
+
+/* the gap under an open title was twice the gap anywhere else in the note */
+details.fn>.band{padding-top:clamp(22px,2.6vw,34px)}
+
+/* tags: 11px was hard to read, and a few were green or violet for no reason a reader could see */
+details.fn .fng{font-size:12px;letter-spacing:.08em;border-color:#4a4060;color:#b9b0cb}
+
+/* outlines on quiet buttons were almost the colour of the page */
+details.fn .fnc,.fnall{border-color:#6a5e86;color:#cbbcf5}
+</style><style>
+/* tonight, outside: the real moon, the hour's light, and somebody's silver lantern */
+.lv{position:absolute;pointer-events:none;transition:opacity 1.2s,visibility 1.2s}#night.go~.lv{opacity:0;visibility:hidden}
+.hero.top>.wrap{position:relative;z-index:1}
+.lvl{inset:34% 0 0;opacity:.3;mix-blend-mode:screen;-webkit-mask:linear-gradient(transparent,#000 45%,transparent 82%);mask:linear-gradient(transparent,#000 45%,transparent 82%)}
+.lvm{top:112px;right:max(7vw,64px);width:190px;margin:0;text-align:center;color:#cfc7de;font:italic 19px/1.3 "Fanwood Text",Georgia,serif}
+.lvm svg{display:block;width:74px;height:74px;margin:0 auto 12px;overflow:visible}
+.lvs{width:5px;height:5px;margin:-2px;border-radius:50%;background:#eef0ff;box-shadow:0 0 6px 1px #cfd6ff,0 0 20px 5px rgba(207,214,255,.32);transition:left 14s ease-in-out,top 14s ease-in-out,opacity 1.2s,visibility 1.2s}
+@media(max-width:1000px){.lvm{top:60px;left:20px;right:20px;width:auto;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;line-height:1.15}.lvm svg{flex:none;width:34px;height:34px;margin:0}}
+@media(min-width:621px) and (max-width:1000px){.lvm{top:12px;left:200px;right:290px}}
+@media(prefers-reduced-motion:reduce){.lv{transition:none}}
+</style>
+<script>
+{ // nothing here can be pressed. It's just what it's like out
+const top=document.getElementById('top'),night=document.getElementById('night'),now=new Date(),S=x=>Math.sin(x*Math.PI/180);
+// how far the moon has got round from the sun, in degrees: 0 new, 90 first quarter, 180 full (Meeus, short form)
+const moon=t=>{const d=t/864e5-10957.5,D=297.8502+12.19074912*d,M=357.5291+.98560028*d,A=134.9634+13.06499295*d;
+ return((D+6.289*S(A)-2.1*S(M)+1.274*S(2*D-A)+.658*S(2*D)+.214*S(2*A)+.11*S(D))%360+360)%360};
+// two eclipses, so the sun and moon really were in line
+console.assert(Math.abs(moon(Date.UTC(2024,3,8,18,21))-180)>178&&Math.abs(moon(Date.UTC(2025,2,14,6,55))-180)<2,'moon is wrong');
+// shortcut: south is guessed from summer clocks, so Brisbane sees a northern moon. Ask for a place if it ever matters
+const off=m=>new Date(now.getFullYear(),m,1).getTimezoneOffset(),south=off(0)<off(6);
+const e=moon(+now),say=[[9,'No moon tonight. Bring your own light.'],[80,'A thin moon, but growing. Start small.'],[100,'Half a moon. It’s owed the rest.'],[150,'The moon’s filling up. So is somebody’s bill.'],[173,'It’s nearly full. Mind what you promise.'],[187,'The moon’s full. Everyone can see you.'],[215,'Just past full. Something’s been paid.'],[260,'The moon’s wearing thin. Don’t lend tonight.'],[280,'Half a moon left. Spend it well.'],[351,'The last thin bit of moon. Finish what you started.'],[361,'No moon tonight. Bring your own light.']].find(r=>e<r[0])[1];
+const k=Math.cos(e*Math.PI/180),wax=e<180,lit=`M0-30A30 30 0 0 1 0 30A${Math.abs(30*k)} 30 0 0 ${k>0?0:1} 0-30Z`;
+const add=(tag,cls,html='')=>{const n=document.createElement(tag);n.className='lv '+cls;n.innerHTML=html;night.parentNode.insertBefore(n,top.querySelector('.wrap'));return n};
+// the light: the hour, and how long the day is at this end of the year
+const doy=(now-new Date(now.getFullYear(),0,1))/864e5,half=6+2.7*S((doy-80)*.9856)*(south?-1:1),h=now.getHours()+now.getMinutes()/60;
+const near=x=>Math.max(0,1-Math.abs(h-x)/1.6),dawn=near(12-half),dusk=near(12+half),day=Math.abs(h-12)<half;
+const glow=dawn>dusk?['#3fc6c9',dawn,18]:dusk?['#ffc98a',dusk,82]:day?['#efeaf7',.35,50]:['#ae90ff',.4,50];
+const L=add('div','lvl');L.setAttribute('aria-hidden','true');L.style.background=`radial-gradient(70% 60% at ${glow[2]}% 62%,${glow[0]},transparent)`;L.style.opacity=.07+.16*glow[1];
+add('p','lvm',`<svg viewBox="-32 -32 64 64" aria-hidden="true"><defs><radialGradient id="lvg"><stop offset=".45" stop-color="#efeaf7" stop-opacity=".2"/><stop offset="1" stop-color="#efeaf7" stop-opacity="0"/></radialGradient><clipPath id="lvc"><path d="${lit}"/></clipPath></defs><circle r="58" fill="url(#lvg)" opacity="${(1-k)/2}"/><g transform="${south?'rotate(180) ':''}rotate(12)"><circle r="30" fill="#1d1828" stroke="#4a4060" stroke-width=".7"/><g transform="scale(${wax?1:-1} 1)"><path d="${lit}" fill="#efeaf7"/></g><g clip-path="url(#lvc)" ${wax?'':'transform="scale(-1 1)"'}><g ${wax?'':'transform="scale(-1 1)"'} fill="#b9b1c9" opacity=".5"><ellipse cx="-11" cy="-10" rx="9" ry="8"/><ellipse cx="7" cy="-11" rx="6" ry="5"/><ellipse cx="13" cy="-2" rx="6" ry="5"/><ellipse cx="-17" cy="4" rx="6" ry="10"/><ellipse cx="-6" cy="13" rx="6" ry="4"/><ellipse cx="21" cy="-10" rx="3" ry="4"/></g></g></g></svg><span>${say}</span>`);
+// the silver lantern comes a little nearer each night you do. It never gets all the way
+let v={};try{v=JSON.parse(localStorage.getItem('old-silver'))||{}}catch(x){}
+const was=Math.min(6,Math.max(0,+v.n||0)),moved=v.t&&now-v.t>216e5&&was<6,n=was+(moved?1:0);
+if(!v.t||now-v.t>216e5)try{localStorage.setItem('old-silver',JSON.stringify({n,t:+now}))}catch(x){}
+const s=add('div','lvs'),put=i=>{const w=innerWidth<700;s.style.left=(w?7:20)+i*(w?4.6:5.6)+'%';s.style.top=(w?76:75)+i*(w?.75:.9)+'%'};
+s.setAttribute('role','img');s.setAttribute('aria-label','A small silver light, a long way off.'+(moved?' It’s nearer than it was.':''));
+put(was);if(moved)setTimeout(()=>put(n),matchMedia('(prefers-reduced-motion:reduce)').matches?0:4000);
+}
+</script>
 </body>
 </html>

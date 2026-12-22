@@ -36,6 +36,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:10px 
 #card .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute)}.pn{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}.pn button{min-height:44px;border:0;background:none;padding:0 4px;font-style:italic;color:#d9ccff}
 footer{padding:14px 20px 30px;color:var(--mute);font-size:16px;max-width:90ch}
 .win{animation:fl 5s ease-in-out infinite}@keyframes fl{50%{opacity:.72}}
+.arm{transform-box:fill-box;transform-origin:0 0;animation:arm 1.6s ease-in-out infinite alternate}@keyframes arm{to{transform:rotate(-14deg)}}
 .smk{animation:smk 9s linear infinite}@keyframes smk{from{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.5}to{transform:translate(90px,-170px) scale(2.4);opacity:0}}
 .deb{animation:deb 12s ease-in-out infinite alternate}@keyframes deb{to{transform:translate(-16px,-22px) rotate(40deg)}}
 .fire{transform-box:fill-box;transform-origin:50% 100%;animation:fire 1.1s ease-in-out infinite alternate}@keyframes fire{to{transform:scale(1.07,.86) skewX(5deg)}}
@@ -64,7 +65,7 @@ footer{padding:14px 20px 30px;color:var(--mute);font-size:16px;max-width:90ch}
 </div>
 <section id="card" role="region" aria-labelledby="ch" hidden></section>
 </main>
-<footer>Kennet belongs to Wildbow, and to <a href="https://palewebserial.wordpress.com/">Pale</a>. The words and drawings here are mine, and every card links to the chapters it came from. The story says who’s near what, but it doesn’t give a full map. So the street plan is partly a guess. The seven little gods on the round, and whatever you see moving while you wait, are made up here. They aren’t in the story. <a href="/dreaming/the-files/">The files on everybody</a> are next door.</footer>
+<footer>Kennet belongs to Wildbow, and to <a href="https://palewebserial.wordpress.com/">Pale</a>. The words and drawings here are mine, and every card links to the chapters it came from. The story says who’s near what, but it doesn’t give a full map. So the street plan is partly a guess. The seven little gods on the round aren’t in the story. I made them up. Some of who you’ll see about is from the story, but what they get up to while you wait is mine. <a href="/dreaming/the-files/">The files on everybody</a> are next door.</footer>
 <script>
 // [id, name, x, y, kind p|r, arc, hidden(1 = needs the Sight), {what,who,want,rule}, later:[[arc,text]], sources]
 const W='https://palewebserial.wordpress.com/',SRC={
@@ -166,11 +167,12 @@ function draw(k){const P=PAL[k],F=k==='found',B=k==='below',r=rng(77),G=560,up=F
  a(`<path d="M1424 470 L1452 420 L1440 380 L1484 330 L1500 ${318-up*.4}" fill="none" stroke="${B?'#5a2b20':F?'#7f90c8':'#6a6283'}" stroke-width="4" stroke-dasharray="3 3"/><circle cx="1500" cy="${306-up*.4}" r="46" fill="url(#gl)"/><path d="M1482 ${314-up*.4} v-14 h36 v14 Z M1478 ${298-up*.4} h44 v-4 h-44 Z" fill="${P.w}" opacity="${B?.3:.9}"/>`);
  a(`<rect y="${G}" width="1600" height="140" fill="${P.g}"/>`);
  a(`<path d="M664 ${G} H762 C748 600 790 640 740 690 H610 C660 640 640 600 664 ${G} Z" fill="${P.r}"/>${[588,612,640,664].map((y,i)=>`<path d="M${662-i*6} ${y} h${52+i*8}" stroke="${P.w}" stroke-width="1.6" opacity=".28"/>`).join('')}`);
- const bld=(x,w,h,i,roof)=>{let s='',y=G-h-up;const lean=B?(r()-.5)*7:0;
+ const bld=(x,w,h,i,roof)=>{let s='',y=G-h-up;const on=k==='above'&&arc>=15&&i>8&&i<13?P.on*.4:P.on;// people keep leaving downtown
+  const lean=B?(r()-.5)*7:0;
   if(F)s+=`<path d="M${x+7} ${G} V${G-up} M${x+w-7} ${G} V${G-up} M${x+7} ${G} L${x+w-7} ${G-up}" stroke="#0b1030" stroke-width="5"/>`;
   s+=`<g transform="rotate(${lean.toFixed(1)} ${x+w/2} ${G})"><path d="M${x} ${G-up} V${y} ${roof?`L${x+w/2} ${y-22} L${x+w} ${y}`:`H${x+w}`} V${G-up} Z" fill="${P.b}" stroke="${B?'#4a1f16':F?'#3a4c8e':'#2b2540'}"/>`;
   if(F)s+=`<path d="M${x+5} ${y-(roof?10:0)} v-34 h${w-10} v34" fill="#10163c" stroke="#3a4c8e"/>`;
-  for(let yy=y+12;yy<G-up-14;yy+=20)for(let xx=x+8;xx<x+w-12;xx+=15)if(r()<P.on)s+=`<rect class="win" style="animation-delay:${(-r()*5).toFixed(1)}s" x="${xx}" y="${yy}" width="7" height="9" fill="${P.w}"/>`;else r();
+  for(let yy=y+12;yy<G-up-14;yy+=20)for(let xx=x+8;xx<x+w-12;xx+=15)if(r()<on)s+=`<rect class="win" style="animation-delay:${(-r()*5).toFixed(1)}s" x="${xx}" y="${yy}" width="7" height="9" fill="${P.w}"/>`;else r();
   if(F)s+=`<rect class="win" x="${x+w/2-4}" y="${y-(roof?34:24)}" width="8" height="10" fill="${P.w}"/>`;
   if(B&&r()<.6)s+=`<path d="M${x+6} ${y+h*.55} q${w*.2} -18 ${w*.36} 0 t${w*.36} -4" fill="none" stroke="${['#3f7dff','#ffd23c','#ff4f6d','#44d39a'][i%4]}" stroke-width="4" stroke-linecap="round" opacity=".85"/>`;
   return rise(i*.07,s+'</g>')};
@@ -196,10 +198,12 @@ function draw(k){const P=PAL[k],F=k==='found',B=k==='below',r=rng(77),G=560,up=F
   [[46,150],[8,118],[1566,150],[1596,110]].forEach(([x,h],i)=>a(rise(i*.12,`<path d="M${x-17} 560 V${560-h} L${x} ${526-h} L${x+17} ${560-h} V560 Z" fill="#0a0e2a" stroke="#6f82cc"/><rect class="win" x="${x-4}" y="${574-h}" width="8" height="13" fill="#ffd9a0"/>`)))}
  else if(arc>=13&&(k==='above'||arc>=17))[[36,540],[8,532],[1572,540]].forEach(([x,y])=>a(`<g class="hid"><path d="M${x-12} ${y+18} v-18 l12 -12 l12 12 v18" fill="${P.b}" stroke="#ffc98a"/><circle cx="${x}" cy="${y+8}" r="3" fill="#ffc98a"/></g>`));
  if(!F)a(`<path d="M1026 ${G} v-15 h13 v15 Z" fill="#1a1626" stroke="${B?'#5a2b20':'#5d5476'}"/><path id="lid" d="M1024 ${G-16} h17" stroke="${B?'#7a3a2a':'#7d7398'}" stroke-width="3"/>`);
+ // John's back porch, for anyone with the Sight. From arc 13 there's only the guitar
+ if(k==='above')a(`<g class="hid" transform="translate(466 592)">${arc<13?'<circle cy="-8" r="36" fill="url(#gl)"/>':''}<path d="M-26 12 H26 M-22 12 v6 M22 12 v6" stroke="#6d6288" stroke-width="3"/><path d="M-9 12 V-10 M-9 1 H6 V12" fill="none" stroke="#8d80ab" stroke-width="2.4"/>${arc<13?'<circle cx="-2" cy="-19" r="4.6" fill="#d9b48c"/><path d="M-3 -13 L-4 0 H8 L10 11" fill="none" stroke="#8a9470" stroke-width="6" stroke-linejoin="round"/><path d="M4 -5 L23 -14" stroke="#e0a764" stroke-width="2.2"/><ellipse cx="3" cy="-4" rx="6.5" ry="5" fill="#b87738"/><path class="arm" d="M-3 -11 L-6 -4 L3 -4" fill="none" stroke="#d9b48c" stroke-width="2.2"/>':'<path d="M12 4 L6 -17" stroke="#e0a764" stroke-width="2.2"/><ellipse cx="13" cy="6" rx="5" ry="6" fill="#b87738"/>'}</g>`);
  // near trees, river bank, the clearing and the cave
  for(let i=0;i<40;i++){const x=i<20?r()*250:1460+r()*150,h=34+r()*64,y=690+r()*10;if(Math.abs(x-95)<36)continue;a(`<path d="M${x.toFixed()} ${(y-h).toFixed()} l${(-h*.24).toFixed(1)} ${h.toFixed()} h${(h*.48).toFixed(1)} Z" fill="${B?'#050202':F?'#050718':'#06050c'}"/>`)}
  if(B)for(let i=0;i<46;i++)a(`<path d="M${(r()*1600).toFixed()} ${(566+r()*110).toFixed()} l4 -3 l3 4 l-4 4 Z" fill="#8a1f1c" opacity=".7"/>`);
- if(k==='above')a('<ellipse cx="95" cy="640" rx="42" ry="9" fill="#1d1830"/><path d="M1500 690 C1500 634 1520 624 1538 624 C1560 624 1572 640 1572 690 Z" fill="#17122a"/><path d="M1520 690 C1520 654 1530 648 1538 648 C1548 648 1554 656 1554 690 Z" fill="#030206"/><path d="M1500 690 C1512 660 1530 640 1550 618 M1576 690 C1566 660 1548 638 1526 616" stroke="#cfc7de" stroke-width="3" fill="none"/>');
+ if(k==='above')a('<ellipse cx="95" cy="640" rx="42" ry="9" fill="#1d1830"/><path d="M1500 690 C1500 634 1520 624 1538 624 C1560 624 1572 640 1572 690 Z" fill="#17122a"/>'+(arc>1?'<path class="hid" d="M1520 690 C1520 654 1530 648 1538 648 C1548 648 1554 656 1554 690 Z" fill="#030206"/>':'')+'<path d="M1500 690 C1512 660 1530 640 1550 618 M1576 690 C1566 660 1548 638 1526 616" stroke="#cfc7de" stroke-width="3" fill="none"/>');
  return o}
 // ---- three girls, three towns ----
 function eyes(v){if(!eye)return'';const r=rng(eye.length*91),T=v.map(s=>[s[2],s[3]*1+6]);let o='<g class="vl">';
@@ -228,7 +232,7 @@ const hint=()=>{const n=TOWN[L].filter(s=>s[5]<=arc&&s[6]).length;return eye||!n
 const HELLO={above:'It’s late, and it’s quiet. Touch any light.',below:'It’s the same town. Don’t look like you’re lost.',found:'Everything’s gone up a floor. Have you got a mask?'};
 let busy=0;
 function go(l){if(l===L||busy)return;if(arc<NEED[l]){say(`That’s from arc ${NEED[l]}. If you’ve read that far, say so and it’ll open.`);$('#arc').querySelector(l==='below'?'[data-a="16"]':'[data-a="18"]').focus();return}
- const flip=l==='below'||L==='below',st=$('#stage');shut(false);const swap=()=>{const c=l==='found'?'go':L==='found'&&!flip?'sink':'';L=l;lf.innerHTML='';show(c);say(HELLO[L]+hint());tone()};
+ const flip=l==='below'||L==='below',st=$('#stage');shut(false);const swap=()=>{const c=l==='found'?'go':L==='found'&&!flip?'sink':'';L=l;lf.innerHTML='';show(c);say(HELLO[L]+hint());tone();dusk()};
  if(calm||!flip)return swap();busy=1;st.classList.remove('land');st.classList.add('over');setTimeout(()=>{swap();st.classList.replace('over','under');st.getBoundingClientRect();st.classList.replace('under','land');busy=0},620)}
 const NB='/dreaming/who-pays-for-magic/notes.html#',RR='/dreaming/the-ribbon-road/',THR={
 shrines:[NB+'shrines','There’s a page of small gods in the notebook.'],bshrines:[NB+'shrines','There’s a page of small gods in the notebook.'],towers:[NB+'shrines','They used to be this small.'],
@@ -251,9 +255,9 @@ $('#card').onclick=e=>{if(e.target.closest('[data-rd]'))return round();if(e.targ
 addEventListener('keydown',e=>{if(!open){if(e.key==='Escape'&&R)home();return}if(e.key==='Escape')shut();if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}if(e.key==='ArrowRight'){step(1);e.preventDefault()}});
 $('#lay').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.l)};
 const LOOK={'':'Just a town again.',lucy:'The colour runs. There’s red in the walls, and blades in nearly everyone.',avery:'There are handprints on everything anyone ever cared about. And lines, between all of them.',verona:'There’s a skin over it all, and wet threads. The sky looks like the roof of a cave.'};
-$('#eye').onclick=e=>{const b=e.target.closest('button');if(!b)return;eye=b.dataset.e;const id=open;show();if(id&&!vis().some(s=>s[0]===id))shut(false);say(LOOK[eye])};
-$('#arc').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const was=arc;arc=+b.dataset.a;try{localStorage.setItem('kennet',JSON.stringify({arc}));localStorage.setItem('cast-far',JSON.stringify({pact:2,...JSON.parse(localStorage.getItem('cast-far')||'{}'),pale:Math.min(arc,25)}))}catch(x){}shut(false);if(arc<NEED[L]){L='above';tone()}show();b.focus();
- say(arc>=17&&was<17?'There are three of them now.':arc>=14&&was<14?'Something’s opened, underneath.':arc===99?'Nothing’s hidden from you now.':'The rest stays dark.')};
+$('#eye').onclick=e=>{const b=e.target.closest('button');if(!b)return;eye=b.dataset.e;clear();const id=open;show();if(id&&!vis().some(s=>s[0]===id))shut(false);say(LOOK[eye])};
+$('#arc').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const was=arc;arc=+b.dataset.a;clear();try{localStorage.setItem('kennet',JSON.stringify({arc}));localStorage.setItem('cast-far',JSON.stringify({pact:2,...JSON.parse(localStorage.getItem('cast-far')||'{}'),pale:Math.min(arc,25)}))}catch(x){}shut(false);if(arc<NEED[L]){L='above';tone()}show();b.focus();
+ say(arc>=17&&was<17?'There are three of them now.':arc>=14&&was<14?'Something’s opened, underneath.':arc===99?'That’s all of it. Nothing’s held back now.':'The rest stays dark.')};
 // ---- sound: a low chord for each town, and a bell where you touch ----
 let out,osc=[];const CH={above:[110,164.8,220],below:[55,58.3,82.4],found:[220,277.2,415.3]};
 const tone=()=>{if(!snd||!A)return;const t=A.currentTime;osc.forEach((o,i)=>o.frequency.setTargetAtTime(CH[L][i],t,.7));bell(CH[L][2]*2)};
@@ -262,14 +266,22 @@ const ping=x=>bell(CH[L][2]*[1,1.125,1.5,1.6875,2][x/40%5|0]*(L==='below'?2:1),x
 $('#snd').onclick=()=>{snd=!snd;$('#snd').textContent=snd?'sound on':'sound off';$('#snd').setAttribute('aria-pressed',snd);
  if(snd&&!A){A=new(window.AudioContext||webkitAudioContext)();out=A.createGain();out.connect(A.destination);const f=A.createBiquadFilter();f.type='lowpass';f.frequency.value=520;f.connect(out);osc=CH[L].map((h,i)=>{const o=A.createOscillator(),g=A.createGain();o.type=i?'sine':'triangle';o.frequency.value=h;o.detune.value=i*4;g.gain.value=[.05,.03,.02][i];o.connect(g).connect(f);o.start();return o})}
  if(snd){A.resume();out.gain.setTargetAtTime(.7,A.currentTime,.6);tone()}else{out.gain.setTargetAtTime(0,A.currentTime,.15);setTimeout(()=>snd||A.suspend(),900)}};
-document.addEventListener('visibilitychange',()=>{if(A&&snd)document.hidden?A.suspend():A.resume()});
-// ---- small things that happen while you wait. All of them are made up here ----
+let held=[];document.addEventListener('visibilitychange',()=>{if(document.hidden){held=document.getAnimations().filter(a=>a.playState==='running');held.forEach(a=>a.pause())}else{held.forEach(a=>a.play());held=[]}
+ if(A&&snd)document.hidden?A.suspend():A.resume()});
+// ---- small things that happen while you wait. Who's about, and from which arc, is the story's. The rest is made up here ----
 const lf=$('#life'),NS='http://www.w3.org/2000/svg',pick=a=>a[Math.random()*a.length|0],wins=()=>[...document.querySelectorAll('#art .win')];
 const put=(html,frames,ms,o={})=>{const g=document.createElementNS(NS,'g');g.innerHTML=html;g.classList.add('tmp');lf.append(g);const a=g.animate(frames,{duration:ms,fill:'both',...o});a.onfinish=()=>g.remove();return g};
 const EY=(c='#f4e6a8')=>`<circle cx="-4" r="2.3" fill="${c}"/><circle cx="4" r="2.3" fill="${c}"/>`;
 const at=(x,y,o=1,s='')=>({transform:`translate(${x}px,${y}px) ${s}`,opacity:o});
 const dim=(w,ms,d=0)=>w.animate([{opacity:.9},{opacity:.05,offset:.06},{opacity:.05,offset:.92},{opacity:.9}],{duration:ms,delay:d});
+// people get in, and put a light on. West to east, a few seconds in all
+const dusk=()=>{if(calm)return;wins().sort((a,b)=>a.getAttribute('x')-b.getAttribute('x')).forEach((w,i,n)=>w.getAttribute('fill')==='#fff0cf'||w.animate([{opacity:.04},{opacity:.04,offset:.85},{opacity:.95}],{duration:900+i/n.length*6000+Math.random()*900}))};
+// whoever was crossing belongs to the old arc, or the old eyes
+const clear=()=>lf.querySelectorAll('.tmp').forEach(g=>g.remove());
 const LIFE={
+ // Alpeana's rounds: out of the cave, over the roofs, a while at somebody's window, and home. By the end of the book she's moved away
+ rounds:()=>{const w=pick(wins().filter(w=>+w.getAttribute('x')<630));if(!w)return;const x=+w.getAttribute('x')+4,y=+w.getAttribute('y')-5,D=26000;
+  put('<path d="M0 -12 C7 -12 8 -5 8 0 C9 8 12 13 14 22 L9 18 L8 25 L4 19 L1 27 L-2 19 L-6 25 L-7 18 L-13 23 C-11 13 -9 8 -8 0 C-8 -5 -7 -12 0 -12 Z" fill="#050308" stroke="#8f82ad" stroke-width="1.3"/><path d="M-4 -5 C-1 -6 1 -8 2 -9 C4 -7 4.6 -5 4.4 -2 C4 2 1.5 3.6 0 3.6 C-2 3.6 -4.4 1 -4 -5 Z" fill="#a99fba"/><circle cx="-1.9" cy="-3.4" r="1.4" fill="#050308"/><circle cx="1.9" cy="-3.4" r="1.4" fill="#050308"/>',[at(1532,668,0),{...at(1524,640),offset:.05},{...at(1392,470),offset:.14},{...at(1160,392),offset:.24},{...at(900,440),offset:.33},{...at(x,y),offset:.46},{...at(x,y),offset:.62},{...at(900,452),offset:.74},{...at(1392,476),offset:.9},at(1532,660,0)],D,{easing:'linear'});dim(w,D*.2,D*.45)},
  window:()=>{const w=pick(wins());w&&dim(w,14000)},
  // two eyes go over the bridge, and stop halfway to look at you
  bridge:()=>{const f=[],d=Math.random()<.5;for(let i=0;i<=20;i++){const t=d?i/20:1-i/20,y=562-72*t*(1-t)-9;f.push(at(646+134*t,y,i%20?1:0));if(i===10)f.push(at(713,y,1),at(713,y,1,'scale(1,.08)'),at(713,y,1),at(713,y,1),at(713,y,1),at(713,y,1))}put(EY(L==='below'?'#ff9a6a':undefined),f,13000)},
@@ -283,8 +295,10 @@ const LIFE={
  watch:()=>{const x=pick([330,455,600,1190,1500]);put(EY('#ff9a6a'),[at(x,574,0),{...at(x,570),offset:.2},{...at(x,570,1,'scale(1,.1)'),offset:.45},{...at(x,570),offset:.48},{...at(x,570),offset:.8},at(x,576,0)],7000)},
  breath:()=>document.querySelectorAll('#art .fire').forEach((f,i)=>f.animate([{transform:'scale(1,1)'},{transform:'scale(.86,.58)',offset:.35},{transform:'scale(1.14,1.34)',offset:.62},{transform:'scale(1,1)'}],{duration:7000,delay:i*70,easing:'ease-in-out'})),
  paper:()=>{const y=260+Math.random()*170,f=[];for(let i=0;i<=14;i++)f.push(at(-40+i*122,y+Math.sin(i*1.1)*34-i*4,.95,`rotate(${i*47}deg) scale(1,${(.35+.65*Math.abs(Math.cos(i*.9))).toFixed(2)})`));put('<path d="M-9 -12 H6 L10 -8 V12 H-9 Z" fill="#dfe6fb"/><path d="M-5 -5 H5 M-5 0 H6 M-5 5 H3" stroke="#6f82cc" stroke-width="1.4"/>',f,15000)},
- lantern:()=>{const P=[[340,446],[404,436],[468,450],[536,440],[650,466],[840,438],[970,408],[1064,392],[1110,356]],f=[];P.forEach(([x,y],i)=>{const n=P[i+1];f.push(at(x,y-7,i&&n?1:0));if(n)f.push(at((x+n[0])/2,(y+n[1])/4+(Math.min(y,n[1])-20)/2-7))});put('<circle r="13" fill="#3fc6c9" opacity=".2"/><circle r="3.2" fill="#8fe3e4"/>',Math.random()<.5?f:f.reverse(),24000)}};
-const WAIT={above:['window','bridge','bin','star','car','window'],below:['ash','flare','watch','bin','bridge','ash','breath'],found:['paper','lantern','window','bridge','paper']};
+ // Luna Hare, out with the letters. She isn't at her usual spot till she's done
+ lantern:()=>{const P=[[340,446],[404,436],[468,450],[536,440],[650,466],[840,438],[970,408],[1064,392],[1110,356]],f=[];P.forEach(([x,y],i)=>{const n=P[i+1];f.push(at(x,y-7,i&&n?1:0));if(n)f.push(at((x+n[0])/2,(y+n[1])/4+(Math.min(y,n[1])-20)/2-7))});put('<circle r="15" fill="#d8e4ff" opacity=".2"/><path d="M-3 2 L-5 -10 L0 -3 L5 -10 L3 2 Z" fill="#fff"/><path d="M-4 4 H4 V9 H-4 Z M-4 4 L0 7 L4 4" fill="#c9a06a" stroke="#6a4f30"/>',Math.random()<.5?f:f.reverse(),24000);
+  document.querySelector('[data-id="luna"] i')?.animate([{opacity:1},{opacity:.12,offset:.05},{opacity:.12,offset:.95},{opacity:1}],24000)}};
+const WAIT={above:['window','bridge','bin','star','car','rounds','rounds'],below:['ash','flare','watch','bin','bridge','ash','breath'],found:['paper','lantern','window','bridge','paper']};
 // wait a whole minute and the town forgets you're there
 const RARE={above:()=>{wins().sort((a,b)=>a.getAttribute('x')-b.getAttribute('x')).forEach((w,i)=>w.getAttribute('fill')==='#fff0cf'||dim(w,9000,i*110));return'Every light in town went out just then. Only the arena stayed on.'},
  below:()=>{[330,455,560,620,820,905,1000,1190,1420,1500].forEach((x,i)=>put(EY('#ff9a6a'),[at(x,572,0),{...at(x,569),offset:.1},{...at(x,569),offset:.55},{...at(x,569,1,'scale(1,.1)'),offset:.58},{...at(x,569),offset:.61},{...at(x,569),offset:.9},at(x,572,0)],8000,{delay:i*160}));return'You’ve stood still too long. They’ve noticed.'},
@@ -292,7 +306,7 @@ const RARE={above:()=>{wins().sort((a,b)=>a.getAttribute('x')-b.getAttribute('x'
 let idle=0,last='',rare={},R=null;['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>idle=Date.now()));
 const tick=()=>{setTimeout(tick,6500+Math.random()*5500);if(calm||document.hidden||busy||R)return;
  if(!open&&!rare[L]&&Date.now()-idle>55000){rare[L]=1;say(RARE[L]());return}
- const k=pick(WAIT[L].filter(q=>q!==last&&(q!=='breath'||arc>=18)));last=k;LIFE[k]();if(L==='above'&&arc<13&&Math.random()<.5)strum()};
+ const k=pick(WAIT[L].filter(q=>q!==last&&(q!=='breath'||arc>=18)&&(q!=='bin'||arc>=3)&&(q!=='rounds'||eye&&arc>=3&&arc<99)));last=k;LIFE[k]();if(L==='above'&&arc<13&&Math.random()<.5)strum()};
 // a guitar on somebody's back porch, a long way off. The tune's made up as it goes
 const strum=()=>{if(!snd||!A)return;const N=[146.8,174.6,196,220,261.6,293.7];let i=2,t=A.currentTime+.1;for(let k=0;k<7;k++){i=Math.max(0,Math.min(5,i+pick([-2,-1,1,1,2])));const o=A.createOscillator(),g=A.createGain(),f=A.createBiquadFilter(),p=A.createStereoPanner();o.type='sawtooth';o.frequency.value=N[i];f.type='lowpass';f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(240,t+.5);p.pan.value=-.45;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.006);g.gain.exponentialRampToValueAtTime(.0003,t+1.7);o.connect(f).connect(g).connect(p).connect(out);o.start(t);o.stop(t+1.8);t+=pick([.32,.32,.48,.8])}};
 
@@ -313,8 +327,7 @@ function paint(){GODS.forEach((g,i)=>{for(const f of lf.querySelectorAll(`[data-
  $('#dots').innerHTML=R.over?'':GODS.map((g,i)=>`<button class="sp g ${R.life[i]<=0?'out':''}" data-w="${i}" style="left:${g[2]/16}%;top:${g[3]/6.9}%" aria-label="${g[0]}, ${GL(R.life[i])}${R.done[i]?', visited':''}"><i></i><span>${g[0]}</span></button>`).join('');
  const s=$('#scr');if(s.scrollWidth>s.clientWidth+4)s.scrollTo({left:GODS[R.at][2]/1600*s.scrollWidth-s.clientWidth/2,behavior:calm?'auto':'smooth'})}
 const page=(t,b,bs)=>{const p=$('#round');p.innerHTML=`<h2 tabindex="-1">${t}</h2>${b}<div>${bs.map(([k,s])=>`<button class="ln" data-k="${k}">${s}</button>`).join('')}</div>`;p.querySelector('h2').focus({preventScroll:true});p.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})};
-function round(){shut(false);R={at:0,life:GODS.map(g=>g[4]),done:{},bag:BAG.map((_,i)=>i),over:0};document.body.classList.add('rd');$('#round').hidden=false;lf.querySelectorAll('.tmp').forEach(g=>g.remove());
- lf.innerHTML=`<rect id="dawn" width="1600" height="690" fill="#c79aa6" opacity="0"/><path d="M${GODS.map(g=>g[2]+' '+(g[3]+16)).join(' L')} Z" fill="none" stroke="#ffc98a" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".45"/>`+GODS.map((g,i)=>`<g class="sh" data-g="${i}" transform="translate(${g[2]} ${g[3]})"><circle class="fl" r="34" fill="url(#gl)"/><path d="M-15 14 V-5 L0 -20 L15 -5 V14 Z" fill="#0e0b18" stroke="#b9a58c" stroke-width="1.6"/><path d="M-20 -3 L0 -23 L20 -3" fill="none" stroke="#b9a58c" stroke-width="2.4"/><path class="fl" d="M0 9 C-7 1 5 0 0 -10 C9 -2 7 4 0 9 Z" fill="#ffc98a"/></g>`).join('')+'<g id="lamp"><circle r="12" fill="#ffc98a" opacity=".2"/><circle r="3.4" fill="#ffc98a"/></g>';
+function round(){shut(false);R={at:0,life:GODS.map(g=>g[4]),done:{},bag:BAG.map((_,i)=>i),over:0};document.body.classList.add('rd');$('#round').hidden=false;lf.innerHTML=`<rect id="dawn" width="1600" height="690" fill="#c79aa6" opacity="0"/><path d="M${GODS.map(g=>g[2]+' '+(g[3]+16)).join(' L')} Z" fill="none" stroke="#ffc98a" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" opacity=".45"/>`+GODS.map((g,i)=>`<g class="sh" data-g="${i}" transform="translate(${g[2]} ${g[3]})"><circle class="fl" r="34" fill="url(#gl)"/><path d="M-15 14 V-5 L0 -20 L15 -5 V14 Z" fill="#0e0b18" stroke="#b9a58c" stroke-width="1.6"/><path d="M-20 -3 L0 -23 L20 -3" fill="none" stroke="#b9a58c" stroke-width="2.4"/><path class="fl" d="M0 9 C-7 1 5 0 0 -10 C9 -2 7 4 0 9 Z" fill="#ffc98a"/></g>`).join('')+'<g id="lamp"><circle r="12" fill="#ffc98a" opacity=".2"/><circle r="3.4" fill="#ffc98a"/></g>';
  paint();page('The round','<p>The town has little gods all round its edge. If nobody calls, they go out. Each walk between them takes an hour, and the rest burn down while you’re gone.</p><p class="q">These seven are made up. So’s what they do. The story never says what a shrine likes to be given, so I can’t tell you either.</p>',[['start','Get your coat'],['stay','Stay in tonight'],['home','Back to town']])}
 function stop(){const g=GODS[R.at],dry=R.life[R.at]<=0;
  page(g[0],`<p>Looks after ${g[1]}. ${dry?'It’s gone out. There’s still a smell of smoke.':'It’s '+GL(R.life[R.at])+'.'}</p><p class="q">What do you leave?</p>`,[...R.bag.map(i=>['b'+i,BAG[i][0]]),['sit','nothing, just sit a minute']])}
@@ -337,5 +350,5 @@ $('#go').onclick=round;
 $('#round').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;if(k==='home')return home();if(k==='again')return round();if(k==='start'){R.go=1;return stop()}if(k==='stay'||k==='bed')return end();if(k[0]==='w')return walk(+k.slice(1));leave(k)};
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!R)return;if(!R.go){R.go=1;if(+b.dataset.w===0)return stop()}const i=+b.dataset.w;walk(i)});
 
-show();$('#stage').classList.add('first');say(eye?`You still have ${eye[0].toUpperCase()+eye.slice(1)}’s eyes. ${LOOK[eye]}`:HELLO.above+hint());idle=Date.now();setTimeout(tick,7000);$('#scr').scrollLeft=($('#scr').scrollWidth-$('#scr').clientWidth)/2-50;
+show();$('#stage').classList.add('first');dusk();say(eye?`You still have ${eye[0].toUpperCase()+eye.slice(1)}’s eyes. ${LOOK[eye]}`:HELLO.above+hint());idle=Date.now();setTimeout(tick,7000);$('#scr').scrollLeft=($('#scr').scrollWidth-$('#scr').clientWidth)/2-50;
 </script></body></html>

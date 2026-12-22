@@ -50,7 +50,7 @@ const seg=(a,b)=>[a,b].sort().join('|'),segs=p=>p.slice(1).map((q,i)=>seg(p[i],q
 const RIV=P('10 11 22 23 33 44 45'),RIV2=P('10 11 22 32 43 44 45'),ROAD=P('03 13 23 34 44 54 63'),HILL=P('41 50 61 52 41'),CR=P('02 12 13 24 25'),WALL=P('31 32'),HOME='53';
 const WALL2=P('30 31');
 const N=[
- {f:[RIV,ROAD],say:'It’s a new town, and it needs a sign to keep the lamps lit. Draw the river and the road.',ok:'There. That’s all it is. It’s a drawing of here, and here’s pleased.',b:'Go to bed'},
+ {f:[RIV,ROAD],say:'It’s a new town, and it needs a sign to keep the lamps lit. Draw the river and the road.',ok:'There. That’s all it is. It’s a drawing of this place, and the place is pleased.',b:'Go to bed'},
  {f:[RIV,ROAD,CR],say:'You felt it in the night. All the plates came down. The sign’s the same as it was yesterday, and it’s gone out.',ok:'It wasn’t broken. It was just out of date.',b:'Let it rain all winter',hint:'The sign’s fine. Look at the ground.'},
  {f:[RIV2,ROAD,CR],say:'It’s rained since autumn. The river got up one night and lay down somewhere else.',ok:'You had to rub out where it used to be. That was the hard bit. People had names for that bend.',b:'Leave it ten years',hint:'It’s no good adding the new one if you’ve kept the old one.'},
  {f:[RIV2,ROAD,CR,WALL2],wall:1,say:'They pulled the old wall down years ago. There’s nothing there. The sign’s been out since Tuesday, when somebody tidied it.',ok:'There’s no wall. But everybody still walks round it.',b:'Stay a while',hint:'Look where people walk. What are they going round?'},
