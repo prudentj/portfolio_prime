@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Three Kennets</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><title>Kennet, after dark</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fanwood+Text:ital@0;1&display=swap');
 :root{color-scheme:dark;--ink:#efeaf7;--mute:#a79fbb;--line:#3b3252;--c:#ffc98a}
@@ -50,7 +50,7 @@ footer{padding:14px 20px 30px;color:var(--mute);font-size:16px;max-width:90ch}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <a id="door" href="/dreaming/who-pays-for-magic/notes.html#notes" aria-label="Back to the notebook"><svg viewBox="0 0 34 40" width="34" height="40" aria-hidden="true"><path d="M8 37 V5 H26 V37 Z" fill="#ffc98a"/><path d="M8 37 V5 L18 9 V40 Z" fill="#2a2135" stroke="#8a6a48"/><circle cx="15.4" cy="24" r="1.2" fill="#ffc98a"/><path d="M4 37.5 H8 M26 37.5 H31" stroke="#8a6a48"/></svg></a>
-<header><h1>Three Kennets</h1><p>One small town. It’s been folded more than once.</p><nav><a href="/dreaming/who-pays-for-magic/">Who pays for magic</a><a href="/dreaming/the-ribbon-road/">The Ribbon Road</a></nav></header>
+<header><h1>Kennet, after dark</h1><p>One small town, and who’s awake in it.</p><nav><a href="/dreaming/who-pays-for-magic/">Who pays for magic</a><a href="/dreaming/the-ribbon-road/">The Ribbon Road</a></nav></header>
 <main>
 <fieldset class="grp" id="lay"><legend class="vh">Which one</legend><button data-l="found"></button><button data-l="above"></button><button data-l="below"></button></fieldset>
 <div class="scr" id="scr" tabindex="-1"><div class="stage" id="stage"><div id="art" style="display:contents"></div><svg id="life" viewBox="0 0 1600 690" aria-hidden="true"></svg><div id="dots" style="display:contents"></div></div></div>
@@ -143,7 +143,7 @@ let L='above',eye='',arc=1,open=null,snd=false,A=null;// one answer for the whol
 try{const g=k=>JSON.parse(localStorage.getItem(k)||'{}')||{},a=+g('cast-far').pale||+g('kennet').arc||1;arc=a>24?99:[1,3,8,13,16,18].filter(n=>n<=a).pop()||1}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('who-pays')||'{}').see;if(['lucy','avery','verona'].includes(s))eye=s}catch(e){}
 const FILE={miss:'miss',john:'john',charles:'charles',matthew:'matthew',ken:'ken',rook:'rook',ghouls:'nibble',montague:'montague',tashlit:'tashlit',louise:'louise',goblins:'toadswallow',cave:'guilherme',bschool:'vice-principal',bitter:'witch',mal:'mallory',south:'family-man',miss2:'miss',castle:'sootsleeves',luna:'luna'};
-const NEED={above:0,below:14,found:17},NAME={above:'Kennet above',below:'Kennet below',found:'Kennet found'},DARK={below:'Something under it',found:'Something over it'};
+const NEED={above:0,below:14,found:17},NAME={above:'Kennet above',below:'Kennet below',found:'Kennet found'},DARK={below:'Somewhere else',found:'Somewhere else'};
 const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/2**32;
 // ---- the same town, three times ----
 const PAL={above:{s:['#0d0b1a','#1c1830','#2c2540'],h:'#171327',b:'#0e0b18',w:'#ffc27a',g:'#0b0913',r:'#27304a',on:.24},below:{s:['#140a0b','#3a1713','#8a4420'],h:'#1e0d0d',b:'#0b0506',w:'#ff7a3c',g:'#080304',r:'#3a1a16',on:.1},found:{s:['#0a0f2c','#1b2a63','#51619e'],h:'#141d48',b:'#0b1030',w:'#d8e4ff',g:'#080b22',r:'#33457f',on:.36}};
