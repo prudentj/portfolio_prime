@@ -20,10 +20,10 @@ button:focus-visible{outline:3px solid #ffcf8d;outline-offset:3px}
 #front{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px;background:radial-gradient(ellipse at 50% 45%,rgba(13,20,23,.86),rgba(13,20,23,.5));color:#f6efe2;transition:opacity .8s}
 #front.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
 h1{margin:0 0 10px;font:400 clamp(42px,7.4vw,78px)/1 "Fanwood Text",Georgia,serif}
-#front p{margin:0 0 24px;font-size:clamp(20px,2.4vw,25px);line-height:1.35;max-width:24em;text-wrap:balance}#front small{display:block;margin-top:26px;font-size:16px;line-height:1.45;color:#cfd3cf;max-width:30em}
+#front p{margin:0 0 24px;font-size:clamp(20px,2.4vw,25px);line-height:1.35;max-width:24em;text-wrap:balance}#front small{display:block;margin-top:26px;font-size:16px;line-height:1.45;color:#cfd3cf;max-width:30em;text-wrap:balance}
 #go{min-height:50px;padding:4px 34px 8px;border:0;border-radius:25px;background:#ffcf8d;color:#2a1d10;font-size:23px;cursor:pointer}
 #snd{position:fixed;right:6px;top:6px;min-height:44px;padding:0 14px;border:0;background:none;color:#f6efe2;font-size:17px;cursor:pointer;text-shadow:0 0 8px #0d1417,0 0 3px #0d1417;z-index:2}
-#by{font-size:16px;line-height:1.4;margin:12px auto 0;max-width:34em;color:#dcdcd2;text-shadow:0 0 6px #0d1417,0 0 3px #0d1417}#by a{color:#ffcf8d;pointer-events:auto}#by[hidden]{display:none}
+#by{font-size:16px;line-height:1.4;margin:12px auto 0;max-width:34em;text-wrap:balance;color:#dcdcd2;text-shadow:0 0 6px #0d1417,0 0 3px #0d1417}#by a{color:#ffcf8d;pointer-events:auto}#by[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#say,#front{transition:none}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A kitchen sink under a window. Rub the mug to wash it, or hold the space bar."></canvas>
@@ -86,10 +86,10 @@ const LINES=[
 const FOAM=[0,1,2].map(k=>sheet(260,120,g=>{seed=40+k*9;for(let i=0;i<120;i++){const u=R()*2-1,x=130+u*112,h=(1-u*u)*66*Math.sqrt(R()),r=4+R()*13;const e=g.createRadialGradient(x-r*.3,104-h-r*.3,1,x,104-h,r);e.addColorStop(0,'rgba(255,255,255,.95)');e.addColorStop(.7,'rgba(222,232,236,.72)');e.addColorStop(1,'rgba(176,196,206,.3)');g.fillStyle=e;g.beginPath();g.arc(x,104-h,r,0,TAU);g.fill()}}));
 
 /* ---------- state ---------- */
-let W,H,S,WX,WY,WW,WH,SILL,WL,MX,MY,T=0,last=0,mode='front',i=0,t=0,rub=0,held=null,key=false,D=0,over=0,saidK={},kept=null,seen=[0,0,0,0,0],turn=0,hint=1;
+let W,H,S,WX,WY,WW,WH,SILL,WL,MX,MY,T=0,last=0,mode='front',i=0,t=0,rub=0,held=null,key=false,D=0,over=0,saidK={},kept=null,alone=0,seen=[0,0,0,0,0],turn=0,hint=1;
 let dirt=MUGS.map(m=>m.fresh()),left=MUGS.map(m=>new Set(m.need.map((_,j)=>j))),clean=[0,0,0,0,0],pos=[0,0,0,0,0],bub=[],drips=[];
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
-  WW=Math.min(W*.9,H*1.12,1000);WX=(W-WW)/2;WY=H*.035;SILL=H*.475;WH=SILL-WY;WL=H*.63;S=Math.min(W*.66,H*.44);MX=W/2;MY=H*.665;back()};
+  WW=Math.min(W*.9,H*1.12,1000);WX=(W-WW)/2;WY=W<700?Math.max(H*.035,54):H*.035;SILL=H*.475;WH=SILL-WY;WL=H*.63;S=Math.min(W*.66,H*.44);MX=W/2;MY=H*.665;back()};
 const say=(s,quiet)=>{const e=$('say');if(!s){e.classList.remove('on');return}e.textContent=s;e.classList.add('on')};
 const pick=o=>{$('pick').innerHTML='';for(const[l,f]of o){const b=document.createElement('button');b.textContent=l;b.onclick=()=>{$('pick').innerHTML='';f()};$('pick').append(b)}};
 const go=(m)=>{mode=m;t=0};
@@ -174,7 +174,7 @@ function draw(){glass();c.drawImage(wall,0,0,W,H);
     if(mode==='wash'&&i===0&&hint>.02&&!key){const q=T*2.1,hx=MX+(calm?0:Math.sin(q)*S*.15),hy=MY-S*.02+(calm?0:Math.sin(q*2)*S*.05);c.globalAlpha=hint*.85;c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(hx,hy,S*.05,0,TAU);c.stroke();c.globalAlpha=1}}
   for(const b of bub){c.globalAlpha=clamp(b.a);c.strokeStyle='rgba(255,255,255,.9)';c.fillStyle='rgba(236,246,250,.45)';c.lineWidth=1;c.beginPath();c.arc(b.x,b.y,b.r,0,TAU);c.fill();c.stroke()}c.globalAlpha=1;
   // the words sit on dark water
-  g=c.createLinearGradient(0,H*.8,0,H);g.addColorStop(0,'rgba(10,17,20,0)');g.addColorStop(.45,'rgba(10,17,20,.62)');g.addColorStop(1,'rgba(10,17,20,.8)');c.fillStyle=g;c.fillRect(0,H*.8,W,H*.2)}
+  g=c.createLinearGradient(0,H*.73,0,H);g.addColorStop(0,'rgba(10,17,20,0)');g.addColorStop(.45,'rgba(10,17,20,.62)');g.addColorStop(1,'rgba(10,17,20,.8)');c.fillStyle=g;c.fillRect(0,H*.73,W,H*.27)}
 
 /* ---------- washing ---------- */
 function scrub(x,y){ // screen point
@@ -188,7 +188,7 @@ const once=(k,s)=>{if(!saidK[k]){saidK[k]=1;say(s)}};
 function finish(){clean[i]=1;go('done');note(i);over=0;if(i<4){say(LINES[i])}else say('It comes up clean. That’s all it does.')}
 function update(dt){t+=dt;rub=Math.max(0,rub-dt*5);rubSound(rub);for(const b of bub){b.y-=b.v*dt;b.a-=dt*(calm?.9:.75)}bub=bub.filter(b=>b.a>0);
   const n=clean.reduce((a,b)=>a+b),want=mode==='front'&&!kept?0:[0,.3,.55,.78,.92,1][n];D+=(want-D)*(1-Math.exp(-dt*.9));
-  for(let k=0;k<4;k++)if(clean[k])seen[k]=Math.min(1,seen[k]+dt/2.2);
+  for(let k=0;k<4;k++)if(clean[k]&&!alone)seen[k]=Math.min(1,seen[k]+dt/2.2);
   if(key&&(mode==='wash'||mode==='done'&&i===4)){const y0=MUGS[i].y,h=BASE-30-y0,q=T*7,x=MX+Math.sin(q)*S*.25,y=MY+((y0+24+h*(.5+.5*Math.sin(q*.13)))-200)/400*S;scrub(x,y);scrub(MX+Math.sin(q+.25)*S*.25,y)}
   if(mode==='lift'&&t>.95){go('wash');if(i===0)say(matchMedia('(pointer:coarse)').matches?'Rub it till it’s clean.':'Rub it till it’s clean. Or hold the space bar.');if(i===4){/* nothing yet */}}
   if(mode==='wash'){const f=1-left[i].size/MUGS[i].need.length;if(i===4){if(f>.22)once('a','It’s the good mug. You don’t give it to just anyone.');if(f>.62)once('b','Black. No sugar. You can tell that much.')}if(f>.9)finish()}
@@ -204,7 +204,7 @@ function update(dt){t+=dt;rub=Math.max(0,rub-dt*5);rubSound(rub);for(const b of 
 const ENDS={away:'You hang it at the end, where it’s easy to reach. You couldn’t say why.',out:'It stays on the sill all evening. Twice you turn round to ask whose it is.',fill:'You make it black, no sugar. Nobody sits there. Nobody puts a coat on the chair, either.'};
 const BACK={away:'There’s a mug at the near end of the rail. It’s always dry and you always move it carefully.',out:'The red one’s still on the sill. Nobody’s been to ask for it.',fill:'It’s still warm.'};
 function end(k){kept=k;store.set(k);say(ENDS[k]);go('home');if(k==='fill')pour()}
-function again(){dirt=MUGS.map(m=>m.fresh());MUGS.forEach(m=>m.need.forEach(n=>n.h=0));left=MUGS.map(m=>new Set(m.need.map((_,j)=>j)));clean=[0,0,0,0,0];seen=[0,0,0,0,0];kept=null;rack=turn=D=0;saidK={};$('by').hidden=true;$('pick').innerHTML='';say('');lift(0);cv.focus({preventScroll:true})}
+function again(){dirt=MUGS.map(m=>m.fresh());MUGS.forEach(m=>m.need.forEach(n=>n.h=0));left=MUGS.map(m=>new Set(m.need.map((_,j)=>j)));clean=[0,0,0,0,0];seen=[0,0,0,0,0];kept=null;alone=rack=turn=D=0;saidK={};$('by').hidden=true;$('pick').innerHTML='';say('');lift(0);cv.focus({preventScroll:true})}
 
 /* ---------- hands ---------- */
 const at=e=>[e.clientX,e.clientY];let lastP=null;
@@ -225,7 +225,7 @@ function note(k){if(k<4)for(let j=0;j<=k;j++){tone(N[j],.09,j*.16);tone(N[j]*2,.
 function pour(){if(rg){const n=ac.currentTime;rg.gain.setTargetAtTime(.05,n+.4,.2);rg.gain.setTargetAtTime(0,n+2.4,.3)}for(let k=0;k<4;k++)tone(N[k]/2,.07,1+k*.3,5)}
 
 kept=store.get();if(!BACK[kept])kept=null;
-if(kept){clean=[1,1,1,1,1];seen=[1,1,1,1,1];rack=1;turn=1;D=1;$('lead').textContent='You’ve washed up here before. It was all put straight, except you left one thing.';$('go').textContent='go in'}
+if(kept){clean=[1,1,1,1,1];alone=1;rack=1;turn=1;D=1;$('lead').textContent='You’ve washed up here before. It was all put straight, except you left one thing.';$('go').textContent='go in'}
 addEventListener('resize',size);size();
 function frame(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;T+=dt;update(dt);draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 window.__mug={get s(){return{mode,i,t,left:left[i].size,kept,D,saidK}}};

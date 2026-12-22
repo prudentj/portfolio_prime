@@ -19,7 +19,7 @@
 input{min-height:48px;width:min(300px,80vw);padding:0 16px;text-align:center;border:0;border-bottom:1px solid #6a5e86;background:#110e18aa;color:#ffdcae;font:italic 25px/1 "Fanwood Text",Georgia,serif;border-radius:4px 4px 0 0}
 label{flex:0 0 100%;text-align:center;font:italic 20px/1.3 "Fanwood Text",Georgia,serif;color:#cfc7de}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#say{top:auto;bottom:4.5vh}#ask{bottom:1vh}</style></head><body>
+#say{top:auto;bottom:62px;width:min(940px,90vw)}#ask{bottom:10px}</style></head><body>
 <h1 class="vh">Nine candles</h1>
 <canvas id="cv" tabindex="0" role="img" aria-label="A dark window with nine lit candles on the sill. Left and right arrows choose a candle. Space puts it out or lights it."></canvas>
 <div id="top"><a id="back" href="#">leave</a><button id="snd" aria-pressed="false">let me hear it</button></div>
@@ -41,8 +41,10 @@ const STARS=Array.from({length:170},((r)=>()=>[r(),r(),r()*1.2+.3,r()*TAU])(rng(
 function stars(a,h=1){for(const[x,y,r,p]of STARS){c.fillStyle=`rgba(224,218,255,${a*(RM?.7:.6+.4*Math.sin(T*.8+p))})`;c.beginPath();c.arc(x*W,y*h*H,r,0,TAU);c.fill()}}
 function sky(a,b,m){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);if(m)g.addColorStop(.6,m);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
 let sayN=0;function say(t,hold=0){const n=++sayN,e=$('#say');const put=()=>{if(n!==sayN)return;e.textContent=t;e.classList.toggle('on',!!t);if(hold)setTimeout(()=>{if(n===sayN)e.classList.remove('on')},hold*1000)};if(e.classList.contains('on')){e.classList.remove('on');setTimeout(put,700)}else put()}
-function ask(list){const a=$('#ask');a.innerHTML='';for(const[t,f,off]of list){const b=document.createElement('button');b.className='b';b.textContent=t;b.disabled=!!off;b.onclick=()=>{a.innerHTML='';f()};a.append(b)}const f=a.querySelector('button:not(:disabled)');if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
+function ask(list){const a=$('#ask');a.innerHTML='';for(const[t,f,off]of list){const b=document.createElement('button');b.className='b';b.textContent=t;b.disabled=!!off;b.onclick=()=>{a.innerHTML='';f()};a.append(b)}const f=a.querySelector('button:not(:disabled)');if(f&&[document.body,cv].includes(document.activeElement))f.focus({preventScroll:true})}
 function askText(label,btn,f,max=18){const a=$('#ask');a.innerHTML='<label for="nm"></label><input id="nm" autocomplete="off" spellcheck="false"><button class="b"></button>';a.children[0].textContent=label;a.children[1].maxLength=max;a.children[2].textContent=btn;const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}a.innerHTML='';cv.focus();f(v)};a.children[2].onclick=go;$('#nm').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()};$('#nm').focus()}
+// what the notebook's last page can read. Adds one field, keeps the rest
+const mark=(k,v)=>{try{let o=null;try{o=JSON.parse(localStorage.getItem('play-done'))}catch(e){}localStorage.setItem('play-done',JSON.stringify({...(o&&typeof o==='object'&&!Array.isArray(o)?o:{}),[k]:v}))}catch(e){}};
 function ending(){const a=$('#ask');a.innerHTML='';for(const[t,f]of[['again',()=>location.reload()],['back to the notebook',()=>$('#back').click()]]){const b=document.createElement('button');b.className='quiet';b.textContent=t;b.onclick=f;a.append(b)}}
 $('#back').onclick=e=>{e.preventDefault();if(history.length>1&&document.referrer)history.back();else location.href='../notes.html#play-window'};
 // keys and pointer
@@ -60,22 +62,22 @@ let FRAME=()=>{},last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000||0)
 const start=f=>{fit();FRAME=f;requestAnimationFrame(loop)};
 </script>
 <script>
-const C=Array.from({length:9},(_,i)=>({lit:true,a:1,h:.62+.38*(((i*37)%10)/10),smoke:[]}));let D=0,shown=-1,sel=-1,phase='in',turn=0,down=0,calm=0,lockT=0,relit=false;
+const C=Array.from({length:9},(_,i)=>({lit:true,a:1,h:.62+.38*(((i*37)%10)/10),smoke:[]}));let D=0,shown=-1,sel=-1,phase='in',turn=0,down=0,calm=0,lockT=0,oneT=0;
 const LINES=['There’s something out there, so you’ve lit all nine.','With the lights on, a window’s mostly you.','It’s snowing. You couldn’t see that before.','The gate’s open. You shut it.','There. At the edge of the trees.','There are more of them than there were.','That drift under the window wasn’t there yesterday.','It’s breathing.','It’s got its back to you.','It’s been lying there all winter, between you and them.'];
 let X,Y,WW,HH,SY;fits.push(()=>{WW=Math.min(W*.92,980);HH=Math.min(H*.62,WW*(W<600?1.25:.62));X=(W-WW)/2;Y=Math.max(46,H*.075);SY=Y+HH+Math.min(74,H*.1)});
 const cx=i=>X+WW*(.06+.88*i/8);
 const R=rng(3),SN=Array.from({length:150},()=>[R(),R(),R()]),TR=Array.from({length:34},()=>({x:R()*1.1-.05,h:.16+R()*.24,w:.5+R()*.6,d:R()})).sort((a,b)=>a.d-b.d),EYES=Array.from({length:13},(_,i)=>({x:[.13,.22,.47,.06,.55,.31,.93,.4,.18,.63,.02,.97,.5][i],y:.5+R()*.05,s:.6+R()*.8,at:.4+i*.026,p:R()*9}));
 const G=(x,m,s)=>Math.exp(-(((x-m)/s)**2)),back=(x,b)=>.86-.17*G(x,.33,.25)*(1+b*.055)-.13*G(x,.6,.13)*(1+b*.04)-(.2-down*.09)*Math.exp(-(((x-.79)/.083)**4))-turn*.1*G(x,.875,.045)*(1-down*.3);
 const FUR=Array.from({length:900},()=>[R(),R(),R()]);
-function toggle(i){if(phase==='end'||i<0||i>8)return;const k=C[i];if(phase==='one'){if(k.lit)return;k.lit=true;phase='end';finish();return}if(phase==='turn')return;k.lit=!k.lit;if(!k.lit){ding(i,.09,2);for(let j=0;j<5;j++)k.smoke.push({t:-j*.13,p:Math.random()*6})}else{ding(8,.05,1);if(shown>2){say('And it’s only you in the glass again.',4)}shown=Math.min(shown,C.filter(k=>!k.lit).length)}}
+function toggle(i){if(phase==='shut'||i<0||i>8)return;const k=C[i];if(phase==='one'||phase==='end'){if(k.lit)return;k.lit=true;ding(8,.05,1);if(phase==='one'){phase='end';finish()}return}if(phase==='turn')return;k.lit=!k.lit;if(!k.lit){ding(i,.09,2);for(let j=0;j<5;j++)k.smoke.push({t:-j*.13,p:Math.random()*6})}else{ding(8,.05,1);if(shown>2){say('And it’s only you in the glass again.',4)}shown=Math.min(shown,C.filter(k=>!k.lit).length)}}
 onDown=(x,y)=>{if(y<Y+HH*.72&&phase!=='one')return;let b=0;for(let i=1;i<9;i++)if(Math.abs(cx(i)-x)<Math.abs(cx(b)-x))b=i;toggle(b)};
 onKey=k=>{if(k==='ArrowRight')sel=(sel+1)%9;if(k==='ArrowLeft')sel=(sel+8+(sel<0?1:0))%9;if(k===' '||k==='Enter')toggle(sel<0?(sel=0):sel)};
-async function finish(){ding(4,.14,4);say('');await wait(2.2);calm=1;await wait(2.4);say('It puts its head down.',6);await wait(7);say('You can both get some sleep.');ding(0,.1,5);await wait(4);ending()}
+async function finish(){ding(4,.14,4);say('');await wait(2.2);calm=1;await wait(2.4);const n=C.filter(k=>k.lit).length;say(n?n>3?'It puts its head down, and its tail over its eyes.':'It puts its head down.':'It knew anyway. It puts its head down.',6);await wait(7);phase='shut';mark('window',C.filter(k=>k.lit).length);say('You can both get some sleep.');ding(0,.1,5);await wait(4);ending()}
 async function lastBit(){phase='turn';await wait(6.5);ding(110,.2,5);calm=0;turning=1;await wait(4.5);say('You could leave one lit. So it knows somebody’s in.');phase='one'}
 let turning=0;
 start(dt=>{
- const out=C.filter(k=>!k.lit).length,goal=phase==='end'?.93:out/9;D+=clamp(goal-D,-dt*1.3,dt/9/2.9);turn=lerp(turn,turning&&!calm?1:0,dt*1.1);down=lerp(down,calm,dt*.7);wind(.1+.25*D+.1*Math.sin(T*.5));
- const lv=Math.floor(D*9+.03);if(phase==='in'&&lv>shown){shown=lv;say(LINES[lv]+(lv===0?(P.touch?' Pinch one out.':' Pinch one out.'):''));if(lv===9)lastBit()}
+ const out=C.filter(k=>!k.lit).length,goal=phase==='end'||phase==='shut'?Math.min(.93,.93-(8-out)*.1):out/9;if(phase==='one'&&(oneT+=dt)>16){phase='end';finish()}D+=clamp(goal-D,-dt*1.3,dt/9/2.9);turn=lerp(turn,turning&&!calm?1:0,dt*1.1);down=lerp(down,calm,dt*.7);wind(.1+.25*D+.1*Math.sin(T*.5));
+ const lv=Math.floor(D*9+.03);if(phase==='in'&&lv>shown&&lv<=out){shown=lv;say(LINES[lv]+(lv===0?' Pinch one out.':''));if(lv===9)lastBit()}
  const L=C.reduce((s,k)=>s+k.a,0)/9,V=Math.pow(D,1.35),b=RM?0:Math.sin(T*1.15);
  // the room
  sky('#0a0812','#07060c');glow(W/2,SY-20,Math.max(W,H)*.8,GOLD,.34*L);

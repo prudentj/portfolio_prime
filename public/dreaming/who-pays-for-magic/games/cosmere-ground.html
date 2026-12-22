@@ -17,15 +17,19 @@ body{min-height:100%}main{min-height:100vh;display:grid;align-content:center;jus
 #say{position:static;transform:none;min-height:2.75em}
 #map{width:min(96vw,calc((100vh - 270px)*1.18),860px);min-width:min(96vw,330px);aspect-ratio:700/592;touch-action:none;cursor:crosshair;border-radius:14px;display:block;background:#151b22}#map:focus-visible{outline:3px solid #ae90ff}
 #row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:48px;align-items:center}#key{margin:0;color:#b9aed2;font-size:15px;text-align:center}
-.wn{transition:fill 1s}@media(prefers-reduced-motion:reduce){.wn{transition:none}}
+@keyframes on{from{opacity:0}}@keyframes run{to{stroke-dashoffset:-84}}@keyframes tail{50%{transform:rotate(14deg)}}
+.on{animation:on .7s both}.riv{animation:run 5s linear infinite}.tail{transform-box:fill-box;transform-origin:0 100%;animation:tail 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.on,.riv,.tail{animation:none}}
+.door{display:inline-flex;align-items:center;gap:10px;border-color:#ffc98a;color:#ffc98a;box-shadow:0 0 26px #ffc98a40}
 </style></head><body>
-<div id="top"><a id="back" href="../notes.html#realms">Back to the notes</a><span id="info"></span></div>
+<div id="top"><a id="back" href="../notes.html#notes">Back to the notes</a><span id="info"></span></div>
 <main><svg id="map" viewBox="0 0 700 592" tabindex="0" role="application" aria-label="A map with a grid of dots, seven across and six down. Drag from dot to dot to draw. With a keyboard: arrows move, Enter starts a line and Enter on the next dot finishes it. Space puts down a single dot."></svg><div id="row"></div><p id="key">Drag from dot to dot. Go over a line again to rub it out.</p></main>
 <p id="say" role="status" aria-live="polite"></p><div id="cover"></div>
 <script>
 const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,TAU=Math.PI*2,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lp=(a,b,t)=>a+(b-a)*t,rnd=s=>{const x=Math.sin(s*127.1+3)*43758.5;return x-Math.floor(x)};
 $('#back').onclick=e=>{if(history.length>1&&document.referrer){e.preventDefault();history.back()}};
 const say=(t,ms=5000)=>{const e=$('#say');e.textContent=t;e.style.opacity=1;clearTimeout(say.t);if(ms)say.t=setTimeout(()=>e.style.opacity=0,ms)};
+const door=()=>{const b=document.createElement('button');b.className='b door';b.innerHTML='<svg width="18" height="26" viewBox="0 0 18 26" aria-hidden="true"><path d="M1 25V9a8 8 0 0 1 16 0v16z" fill="#ffc98a"/><circle cx="13" cy="16" r="1.4" fill="#110e18"/></svg>In by the lit door';b.onclick=()=>$('#back').click();return b};
 const cover=(h,ps,btn,fn)=>{const c=$('#cover');c.innerHTML=`<h1>${h}</h1>${ps.join('')}<button class="b">${btn}</button>`;c.hidden=false;const b=$('#cover button');b.onclick=()=>{c.hidden=true;fn()};b.focus()};
 
 document.querySelector('main').prepend($('#say'));
@@ -45,19 +49,21 @@ const want=()=>new Set(N[r].f.flatMap(segs));
 const pts=p=>p.map(q=>[px(+q[0]),py(+q[1])]);
 const curve=p=>{const a=pts(p);let d=`M${a[0]}`;for(let i=1;i<a.length-1;i++){const t=(q,u)=>{const l=Math.hypot(u[0]-q[0],u[1]-q[1]);return[q[0]+(u[0]-q[0])*34/l,q[1]+(u[1]-q[1])*34/l]};d+=`L${t(a[i],a[i-1])}Q${a[i]} ${t(a[i],a[i+1])}`}return d+`L${a[a.length-1]}`};
 const straight=p=>'M'+pts(p).join('L');
-const house=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 14 V-6 L0 -20 L17 -6 V14Z" fill="#2b2540" stroke="#a79fbb" stroke-width="2.4"/><rect class="wn" x="-6" y="-4" width="12" height="11" fill="${lit?'#ffd08a':'#1a1528'}"/>${lit?`<circle r="42" fill="#ffc98a" opacity=".13"/>`:''}</g>`;
+const house=(x,y,s,k)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17 14 V-6 L0 -20 L17 -6 V14Z" fill="#2b2540" stroke="#a79fbb" stroke-width="2.4"/><rect x="-6" y="-4" width="12" height="11" fill="#1a1528"/>${lit?`<g class="on" style="animation-delay:${k*.22+.2}s"><rect x="-6" y="-4" width="12" height="11" fill="#ffd08a"/><circle r="42" fill="#ffc98a" opacity=".16"/></g>`:''}</g>`;
 const tree=(x,y)=>`<path d="M${x} ${y} v-9 M${x-8} ${y-8} L${x} ${y-27} L${x+8} ${y-8}Z" fill="#234236" stroke="#4c8068" stroke-width="2"/>`;
 const HS=[[205,112,1],[208,296,1],[118,392,.9],[322,296,1.05],[540,400,1],[596,268,.9],[400,505,.9],[556,150,.8],[520,492,.95]];
 const TR=[[610,100],[632,120],[586,128],[655,96],[40,520],[64,540],[90,516],[640,520],[610,540],[30,90],[60,70],[560,60],[250,520],[280,545]];
 const pic=()=>{const n=N[r],riv=n.f[0];let h=`<defs><radialGradient id="g"><stop offset="0" stop-color="#26352f"/><stop offset="1" stop-color="#141a20"/></radialGradient><filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="700" height="592" fill="url(#g)"/>`;
  h+=`<path d="M430 0 Q520 70 700 60 V0Z M0 592 V470 Q110 470 190 592Z" fill="#1d2c27"/>`;
  if(r>=2)h+=`<path d="${curve(RIV)}" stroke="#3a4a44" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 11"/>`;
- h+=`<path d="M150 -10 V46" stroke="#2e6f93" stroke-width="28"/><path d="${curve(riv)} V610" stroke="#2e6f93" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${curve(riv)} V610" stroke="#6fc3e6" stroke-width="3" fill="none" stroke-dasharray="16 26" opacity=".8"/>`;
+ h+=`<path d="M150 -10 V46" stroke="#2e6f93" stroke-width="28"/><path d="${curve(riv)} V610" stroke="#2e6f93" stroke-width="28" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${curve(riv)} V610" stroke="#6fc3e6" stroke-width="3" fill="none" stroke-dasharray="16 26" opacity=".8" class="riv" style="animation-delay:-${performance.now()%5000|0}ms"/>`;
  h+=`<path d="M-10 346 H50 M650 346 H710" stroke="#8d7551" stroke-width="13"/><path d="${curve(ROAD)}" stroke="#8d7551" stroke-width="13" fill="none" stroke-linecap="round"/>`;
  if(r>=1){h+=`<path d="M-8 238 L22 252 ${straight(CR).replace('M','L')} L240 600" stroke="#07060b" stroke-width="15" fill="none" stroke-linejoin="bevel"/><path d="M-8 238 L22 252 ${straight(CR).replace('M','L')} L240 600" stroke="#ff8f7d" stroke-width="2.5" fill="none" transform="translate(5 -6)" stroke-linejoin="bevel" opacity=".8"/>`}
  if(n.wall){const a=pts(WALL2);h+=`<path d="M${a[0]}L${a[1]}" stroke="#4f6a5c" stroke-width="20" stroke-dasharray="3 9" opacity=".6"/>`;const st=[];for(const[y0,dir] of[[74,1],[112,-1]])for(let t=0;t<=1.001;t+=.045){const X=232+t*250,b=Math.exp(-(((X-350)/42)**2)),Y=y0+b*(168-y0+(dir>0?0:14));st.push(`<ellipse cx="${X}" cy="${Y+(Math.round(t/.045)%2?4:-4)}" rx="4.6" ry="2.6" fill="#d8c8a0" opacity=".85"/>`)}h+=st.join('')}
- h+=TR.map(t=>tree(...t)).join('')+HS.slice(0,r===0?5:r===1?6:9).map(a=>house(...a)).join('');
- if(n.me){const[x,y]=[px(+HOME[0]),py(+HOME[1])];h+=`<g stroke="#efeaf7" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="${x+22}" cy="${y-34}" r="7"/><path d="M${x+22} ${y-27} V${y-8} L${x+16} ${y+6} M${x+22} ${y-8} L${x+28} ${y+6} M${x+14} ${y-14} L${x+22} ${y-22} L${x+31} ${y-15}"/></g>`}
+ h+=TR.map(t=>tree(...t)).join('')+HS.slice(0,r===0?5:r===1?6:9).map((a,i)=>house(...a,i)).join('');
+ // the cat's at a different house every night, and then it's at yours
+ {const[x,y]=[[232,122],[92,404],[352,308],[566,414],[600,340]][r];h+=`<g transform="translate(${x} ${y})" fill="#0b0913" stroke="#cfc7e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path class="tail" style="animation-delay:-${performance.now()%2600|0}ms" d="M6 2 q9 0 7 -11" fill="none"/><path d="M-6 3 C-8 -6 -4 -9 -3 -11 L-5 -18 L-1 -15.5 L2 -15.5 L5 -18 L4 -10 C9 -6 8 0 7 3Z"/></g>`}
+ if(n.me){const[x,y]=[px(+HOME[0]),py(+HOME[1])];h+=`<g stroke="#ffc98a" stroke-width="3" fill="none" stroke-linecap="round"><circle cx="${x+22}" cy="${y-34}" r="7"/><path d="M${x+22} ${y-27} V${y-8} L${x+16} ${y+6} M${x+22} ${y-8} L${x+28} ${y+6} M${x+14} ${y-14} L${x+22} ${y-22} L${x+31} ${y-15}"/></g>`}
  // the sign
  const col=lit?'#fff0cf':'#ffc98a',L=[...S].map(k=>{const[a,b]=k.split('|');return`M${px(+a[0])} ${py(+a[1])}L${px(+b[0])} ${py(+b[1])}`}).join('');
  if(lit)h+=`<path d="${L}" stroke="#ffb75e" stroke-width="20" fill="none" stroke-linecap="round" filter="url(#bl)" opacity=".85"/>`;
@@ -69,9 +75,10 @@ const pic=()=>{const n=N[r],riv=n.f[0];let h=`<defs><radialGradient id="g"><stop
  map.innerHTML=h};
 const row=(h)=>$('#row').innerHTML=h;
 const lights=()=>{const w=want();return w.size===S.size&&[...w].every(k=>S.has(k))&&(N[r].dot?dots.size===1&&dots.has(N[r].dot):true)};
-const ask=()=>{row('<button class="b" id="hint">I can’t see it</button>');$('#hint').onclick=()=>{const w=want(),miss=[...w].filter(k=>!S.has(k)).length,ex=[...S].filter(k=>!w.has(k)).length;say(tries++&&!(N[r].dot&&!miss&&!ex)?`${miss?`There ${miss===1?'’s one bit':`are ${miss} bits`} missing`.replace('There ’s','There’s'):'Nothing’s missing'}${ex?`, and ${ex===1?'one line that isn’t':`${ex} lines that aren’t`} true.`:'.'}`:N[r].hint||'Start at the top, where the river comes in. The road goes all the way across.',0)}};
-const check=()=>{if(lit||!lights()){pic();return}lit=true;drag=from=null;pic();say(N[r].ok,0);row(`<button class="b" id="nx">${N[r].b}</button>`);$('#nx').onclick=next;setTimeout(()=>$('#nx')&&$('#nx').focus({preventScroll:true}),50)};
-const load=()=>{lit=false;tries=0;if(r===0){S=new Set;dots=new Set}if(r===3)segs(WALL2).forEach(k=>S.delete(k));say(N[r].say,0);ask();pic();map.focus({preventScroll:true});$('#key').textContent=r===4?'Drag to draw. Tap a dot once to fill it in.':'Drag from dot to dot. Go over a line again to rub it out.'};
+lights.lines=()=>{const w=want();return w.size===S.size&&[...w].every(k=>S.has(k))};
+const ask=()=>{row('<button class="b" id="hint">I can’t see it</button>');$('#hint').onclick=()=>{if(N[r].dot&&tries>0&&lights.lines())return say(dots.size>1?'It only wants one.':tries++>1?'Look down.':'It isn’t a house. It isn’t the cat.',0);const w=want(),miss=[...w].filter(k=>!S.has(k)).length,ex=[...S].filter(k=>!w.has(k)).length;say(tries++&&!(N[r].dot&&!miss&&!ex)?`${miss?`There ${miss===1?'’s one bit':`are ${miss} bits`} missing`.replace('There ’s','There’s'):'Nothing’s missing'}${ex?`, and ${ex===1?'one line that isn’t':`${ex} lines that aren’t`} true.`:'.'}`:N[r].hint||'Start at the top, where the river comes in. The road goes all the way across.',0)}};
+const check=()=>{if(lit||!lights()){pic();return}lit=true;drag=from=null;pic();say(N[r].ok,0);row(`<button class="b" id="nx">${N[r].b}</button>`);$('#nx').onclick=next;if(r===4)$('#row').prepend(door());setTimeout(()=>$('#nx')&&$('#nx').focus({preventScroll:true}),50)};
+const load=()=>{lit=false;tries=0;dots=new Set;if(r===0)S=new Set;if(r===3)segs(WALL2).forEach(k=>S.delete(k));say(N[r].say,0);ask();pic();map.focus({preventScroll:true});$('#key').textContent=r===4?'Drag to draw. Tap a dot once to fill it in.':'Drag from dot to dot. Go over a line again to rub it out.'};
 const next=()=>{r=(r+1)%N.length;load();if(r===1&&!RM)map.animate([{transform:'translate(0)'},{transform:'translate(-7px,3px)'},{transform:'translate(6px,-3px)'},{transform:'translate(-4px,2px)'},{transform:'translate(0)'}],{duration:500})};
 const tog=(a,b)=>{const k=seg(a,b);S.has(k)?S.delete(k):S.add(k);clearTimeout(T);check()};
 const near=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))===1;

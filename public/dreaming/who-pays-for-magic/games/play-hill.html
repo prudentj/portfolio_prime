@@ -41,8 +41,10 @@ const STARS=Array.from({length:170},((r)=>()=>[r(),r(),r()*1.2+.3,r()*TAU])(rng(
 function stars(a,h=1){for(const[x,y,r,p]of STARS){c.fillStyle=`rgba(224,218,255,${a*(RM?.7:.6+.4*Math.sin(T*.8+p))})`;c.beginPath();c.arc(x*W,y*h*H,r,0,TAU);c.fill()}}
 function sky(a,b,m){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);if(m)g.addColorStop(.6,m);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H)}
 let sayN=0;function say(t,hold=0){const n=++sayN,e=$('#say');const put=()=>{if(n!==sayN)return;e.textContent=t;e.classList.toggle('on',!!t);if(hold)setTimeout(()=>{if(n===sayN)e.classList.remove('on')},hold*1000)};if(e.classList.contains('on')){e.classList.remove('on');setTimeout(put,700)}else put()}
-function ask(list){const a=$('#ask');a.innerHTML='';for(const[t,f,off]of list){const b=document.createElement('button');b.className='b';b.textContent=t;b.disabled=!!off;b.onclick=()=>{a.innerHTML='';f()};a.append(b)}const f=a.querySelector('button:not(:disabled)');if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
+function ask(list){const a=$('#ask');a.innerHTML='';for(const[t,f,off]of list){const b=document.createElement('button');b.className='b';b.textContent=t;b.disabled=!!off;b.onclick=()=>{a.innerHTML='';f()};a.append(b)}const f=a.querySelector('button:not(:disabled)');if(f&&[document.body,cv].includes(document.activeElement))f.focus({preventScroll:true})}
 function askText(label,btn,f,max=18){const a=$('#ask');a.innerHTML='<label for="nm"></label><input id="nm" autocomplete="off" spellcheck="false"><button class="b"></button>';a.children[0].textContent=label;a.children[1].maxLength=max;a.children[2].textContent=btn;const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();return}a.innerHTML='';cv.focus();f(v)};a.children[2].onclick=go;$('#nm').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')go()};$('#nm').focus()}
+// what the notebook's last page can read. Adds one field, keeps the rest
+const mark=(k,v)=>{try{let o=null;try{o=JSON.parse(localStorage.getItem('play-done'))}catch(e){}localStorage.setItem('play-done',JSON.stringify({...(o&&typeof o==='object'&&!Array.isArray(o)?o:{}),[k]:v}))}catch(e){}};
 function ending(){const a=$('#ask');a.innerHTML='';for(const[t,f]of[['again',()=>location.reload()],['back to the notebook',()=>$('#back').click()]]){const b=document.createElement('button');b.className='quiet';b.textContent=t;b.onclick=f;a.append(b)}}
 $('#back').onclick=e=>{e.preventDefault();if(history.length>1&&document.referrer)history.back();else location.href='../notes.html#play-hill'};
 // keys and pointer
@@ -64,11 +66,11 @@ const L=5600,S={x:70,f:1,step:0,dir:1,mode:'walk',z:1,cx:0,cy:0,gust:0,cup:0,t0:
 const h0=x=>{const u=clamp(x/L);return 60+u*u*900+34*Math.sin(x/310)*(1-u*.6)+12*Math.sin(x/97+1)},CR=L-120,h=x=>x<=CR?h0(x):h0(CR)-Math.pow(x-CR,1.25)*.12; // height, up is plus
 const top_=L-260;
 // what's out here in the dark
-const LAMPS=[{x:560,k:'post',s:'It took a little of yours.'},{x:1180,k:'house'},{x:1840,k:'sit'},{x:2480,k:'boat'},{x:3120,k:'shrine'},{x:3760,k:'house2'},{x:4330,k:'child'}].map((l,i)=>({...l,i,lit:0,on:false,px:l.x}));
+const LAMPS=[{x:560,k:'post',n:'a lamp post',s:'It took a little of yours.'},{x:1180,k:'house',n:'a dark house'},{x:1840,k:'sit',n:'somebody sitting down'},{x:2480,k:'boat',n:'an empty boat'},{x:3120,k:'shrine',n:'a very small god'},{x:3760,k:'house2',n:'the last house'},{x:4330,k:'child',n:'a child'}].map((l,i)=>({...l,i,lit:0,on:false,px:l.x}));
 const R=rng(5),GR=Array.from({length:1500},()=>({x:R()*(L+2400)-900,h:5+R()*13,p:R()*TAU,d:R()*16-3})),TREE=Array.from({length:46},()=>({x:R()*(L+1800)-700,s:.6+R()*.9,b:R()})).sort((a,b)=>a.b-b.b);
 let leaves=[];const sx=x=>(x-S.cx)*S.z+W/2,sy=y=>H*.72-(y-S.cy)*S.z;
 function tree(x,y,s,col){c.strokeStyle=col;c.lineCap='round';const br=(x,y,a,l,n)=>{const X=x+Math.cos(a)*l,Y=y-Math.sin(a)*l;c.lineWidth=Math.max(.6,n*1.15*s);c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke();if(n>1){br(X,Y,a+.42+S.gust*.05,l*.72,n-1);br(X,Y,a-.36+S.gust*.05,l*.76,n-1)}};br(x,y,1.57,34*s,5)}
-function thing(l){const x=sx(l.x),y=sy(h(l.x)),z=S.z,a=l.lit;if(x<-250||x>W+250)return;c.save();c.translate(x,y);c.scale(z,z);const ink='#07060d',warm=`rgba(255,201,138,${a})`;c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=4;c.lineCap='round';let fx=0,fy=0;
+function thing(l){const x=sx(l.x),y=sy(h(l.x)),z=S.z,a=l.lit;if(x<-250||x>W+250||crowd.length&&l.on&&(l.k==='sit'||l.k==='child'))return;c.save();c.translate(x,y);c.scale(z,z);const ink='#07060d',warm=`rgba(255,201,138,${a})`;c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=4;c.lineCap='round';let fx=0,fy=0;
  if(l.k==='post'){c.beginPath();c.moveTo(0,4);c.lineTo(0,-74);c.lineTo(15,-74);c.stroke();c.fillRect(8,-70,14,18);c.fillStyle=warm;c.fillRect(10.5,-67,9,12);fx=15;fy=-60}
  else if(l.k==='house'||l.k==='house2'){const q=l.k==='house2'?1.15:1;c.scale(q,q);c.beginPath();c.moveTo(-46,6);c.lineTo(-46,-40);c.lineTo(-56,-38);c.lineTo(-2,-78);c.lineTo(52,-38);c.lineTo(42,-40);c.lineTo(42,6);c.fill();c.fillRect(18,-80,10,24);c.fillStyle=a?warm:'#1b1728';c.fillRect(-26,-32,18,18);c.fillStyle=ink;c.fillRect(-18,-32,2,18);c.fillRect(-26,-24,18,2);fx=-17;fy=-23}
  else if(l.k==='sit'){c.beginPath();c.moveTo(-14,3);c.quadraticCurveTo(-13,-20,-4,-25);c.quadraticCurveTo(-7,-37,2,-37);c.quadraticCurveTo(9,-36,6,-25);c.quadraticCurveTo(16,-14,20,3);c.fill();c.fillRect(22,-9,8,12);c.fillStyle=warm;c.fillRect(24,-7,4,7);fx=26;fy=-5}
@@ -85,7 +87,7 @@ let crowd=[];async function dark(){S.mode='dark';S.f=0;ding(98,.2,4);say('');awa
  const list=lit.length?lit:[{x:60,i:0,lone:true}];crowd=list.map((l,i)=>({x:l.x,to:S.x-44-(list.length-1-i)*46,i,s:l.k==='child'?.68:.9+.12*((i*7)%3)/2,step:i,sp:0,l}));S.mode='come';
  say(lit.length>1?'Look.':lit.length?'Look. Just there.':'Somebody saw you leave.',4);}
 async function arrive(){S.mode='share';await wait(1.2);S.f=.01;S.up=1;ding(7,.16,4);await wait(2.2);say(S.n?(S.n>1?'You gave it away '+['','once','twice','three times','four times','five times','six times','seven times'][S.n]+'. Here it is.':'You gave it away once. Here it is.'):'You left the door open. They’ve been walking ever since.',5);await wait(5.6);S.mode='over'}
-let endT=0,done=0;
+let endT=0,done=0;const MO={x:S.x-60,y:h(S.x)+70};
 const intro=()=>{say(matchMedia('(pointer:coarse)').matches?'Hold the right side to walk. Let go when the wind comes.':'Hold → to walk. Let go when the wind comes.',7)};
 start(dt=>{
  // wind: slow gusts, all of them from ahead
@@ -96,9 +98,9 @@ start(dt=>{
  for(const l of LAMPS)l.lit=lerp(l.lit,l.on?1:0,dt*2.4);
  if(S.mode==='come'||S.mode==='share'){let all=true;for(const p of crowd){const d=p.to-p.x;if(d>2){all=false;p.sp=lerp(p.sp,Math.max(60,Math.min(760,d*.42)),dt*1.2);p.x=Math.min(p.to,p.x+p.sp*dt);p.step+=dt*8}}if(all&&crowd.length&&S.mode==='come'){S.dir=-1;arrive()}}
  if(S.up)S.f=lerp(S.f,1.15,dt*1.4);
- if(S.mode==='over'){S.dir=1;endT+=dt;const v=Math.min(1,endT/2)*72;if(endT<13){S.x+=v*dt;S.step+=dt*7;for(const p of crowd){p.x+=v*dt;p.step+=dt*7}}if(endT>8.2&&!done){done=1;say('You only had to get it this far.');ding(4);ding(7);ding(9);setTimeout(ending,5200)}}
+ if(S.mode==='over'){S.dir=1;endT+=dt;const v=Math.min(1,endT/2)*72;if(endT<13){S.x+=v*dt;S.step+=dt*7;for(const p of crowd){p.x+=v*dt;p.step+=dt*7}}if(endT>8.2&&!done){done=1;say('You only had to get it this far.');ding(4);ding(7);ding(9);{const g=LAMPS.filter(l=>l.on);mark('hill',g.length===7?'everyone':g.at(-1)?.n||1)}setTimeout(ending,5200)}}
  // camera
- const small=W<600?.78:1;let z=1.05*small,cx=S.x+W*.12/z,cy=h(S.x)+10;if(S.mode==='look'||S.mode==='come'){const back=crowd.length?Math.min(...crowd.map(p=>p.x)):LAMPS.find(l=>l.on)?.x??60;const span=Math.max(520,S.x-back+260);z=clamp(W*.86/span,.17,1*small);cx=S.x-span*.42;cy=(h(S.x)+h(back))/2+40/z*.2}
+ const small=W<600?.78:1;let z=1.05*small,cx=S.x+W*.12/z,cy=h(S.x)+10;if(S.mode==='look'||S.mode==='come'){const back=crowd.length?Math.min(...crowd.map(p=>p.x)):LAMPS.find(l=>l.on)?.x??60;const span=Math.max(520,S.x-back+260);z=clamp(W*.86/span,.07,1*small);cx=S.x-span*.42;cy=(h(S.x)+h(back))/2+40/z*.2}
  if(S.mode==='share'){cx=S.x-90;z=1.1*small}if(S.mode==='over'){z=lerp(1.05,.62,sm(2,10,endT))*small;cx=S.x+W*.2*sm(1,9,endT)/z;cy=h(S.x)-30*sm(3,10,endT)}
  const q=1-Math.exp(-dt*(S.mode==='walk'?3:1.1));S.z=lerp(S.z,z,q);S.cx=lerp(S.cx||cx,cx,q);S.cy=lerp(S.cy||cy,cy,q);
  // the sky gets nearer as you climb
@@ -122,9 +124,10 @@ start(dt=>{
  // people
  for(const p of crowd){const x=sx(p.x),y=sy(h(p.x)),k=S.z*p.s,m=Math.max(1,.5/S.z*.6);glow(x+14*k,y-23*k,(120*S.z+16),GOLD,.55);person(x,y,k,p.step,GOLD,.9,1);flame(x+14*k,y-23*k,.62*k*m)}
  person(wx,wy,S.z,S.step,GOLD,clamp(F*1.2),S.dir);if(F>.02)flame(hx,hy,(.35+.62*F)*S.z);
+ // the moth goes wherever the light went
+ {const l=F>.02?null:crowd.at(-1)||LAMPS.filter(l=>l.on).at(-1),bx=l?l.x+14:S.x+14*S.dir,q=1-Math.exp(-dt*(l&&!crowd.length?.9:2.6));MO.x=lerp(MO.x,bx+(RM?18:Math.cos(T*1.7)*(20+9*Math.sin(T*2.9)))-(l?0:S.gust*16),q);MO.y=lerp(MO.y,h(bx)+(l&&!crowd.length?46:30)+(RM?12:Math.sin(T*2.3)*13),q);const x=sx(MO.x),y=sy(MO.y),k=Math.max(.7,S.z),w=RM?.8:.25+.75*Math.abs(Math.sin(T*16));c.fillStyle='rgba(255,236,208,.92)';for(const o of[-1,1]){c.beginPath();c.ellipse(x+o*2.6*k*w,y-1*k,3.3*k*w,2.5*k,o*.5,0,TAU);c.fill()}}
  if(S.cup>.3&&S.mode==='walk'&&F>0){c.strokeStyle=`rgba(${GOLD},${.75*S.cup})`;c.lineWidth=2;c.beginPath();c.arc(hx+4*S.dir*S.z,hy-3*S.z,11*S.z,S.dir>0?-1.1:Math.PI-1.1,S.dir>0?1.1:Math.PI+1.1);c.stroke()}
 });
 const landY=x=>h((x-W/2)/S.z+S.cx);
 S.cx=S.x;S.cy=h(S.x);setTimeout(intro,900);
-window.__S=S;window.__L=LAMPS;
 </script></body></html>

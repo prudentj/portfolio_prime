@@ -15,7 +15,7 @@ button:hover{color:var(--word)}button:focus-visible{outline:1px solid var(--word
 #snd{right:8px;top:8px}#again{left:8px;top:8px}#again[hidden]{display:none}
 #door{position:fixed;left:50%;bottom:14px;width:72px;height:100px;margin-left:-36px;z-index:5;animation:dopen 3s both}#door[hidden]{display:none}#door svg{width:100%;height:100%}#door .lf{transform-origin:19px 48px;transition:transform .8s}#door:hover .lf,#door:focus-visible .lf{transform:scaleX(.3)}#door:focus-visible{outline:2px solid #ffd27a;border-radius:8px}@keyframes dopen{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#door{animation:none}#door .lf{transition:none}}
-</style></head><body>
+#door{left:auto;right:5vw;margin:0}</style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A small figure with a lantern on a dark path. Hold the mouse, a finger, or the space bar to walk. Let go to rest."></canvas>
 <p id="say" aria-live="polite"></p>
 <a id="door" href="/dreaming/who-pays-for-magic/notes.html#notes" hidden aria-label="A lit door. It goes to the notebook."><svg viewBox="0 0 60 84" aria-hidden="true"><defs><radialGradient id="dgl"><stop offset="0" stop-color="#ffb25c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb25c" stop-opacity="0"/></radialGradient></defs><ellipse cx="30" cy="44" rx="30" ry="40" fill="url(#dgl)"/><path d="M19 76 V20 H41 V76Z" fill="#ffd696"/><path class="lf" d="M19 20 L27 24 V80 L19 76Z" fill="#1a1118"/></svg></a><button id="again" hidden>walk again</button>
