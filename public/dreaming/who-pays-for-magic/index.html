@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js');window.DR={};window.jpDrift=(k,v)=>{window.DR[k]=v;document.dispatchEvent(new Event('drift'))}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fanwood+Text:ital@0;1&family=Kalam:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: curious, a little arcane, clear like a good rulebook sidebar
    IDEA: a summoning circle from a grimoire, used as an economics diagram
@@ -267,13 +267,16 @@ html{scroll-behavior:smooth}
 </nav>
 
 <header class="band hero top" id="top">
-  <svg class="sigbg" viewBox="0 0 100 100" aria-hidden="true"><use href="#sig"/></svg>
-  <a class="cue" href="#v2">the chart starts here<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6 L9 13 L15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="wrap">
+  <div id="night">
+    <canvas id="ntc" role="img" aria-label="A small figure with a lantern on a dark road, under a few stars."></canvas>
+    <p id="nts" aria-live="polite"></p>
+    <button id="ntx">leave</button><button id="ntm" aria-pressed="true">sound on</button><button id="ntr" hidden>read the bill</button>
+  </div>
+  <div class="wrap" style="width:100%">
     <p class="eyebrow">A field guide, kept by a practitioner who has read the fine print</p>
     <h1 id="h1">Who pays for magic?</h1>
-    <p class="lede">Every spell has a bill. This guide asks one question of any magic system, in Pact, in Pale, at your table: <em>who settles it?</em> Scroll, and the answer draws itself.</p>
-    <p class="hint">Anything with a dotted underline carries its own definition — hover it, or tap it on a phone. The bottle in the bottom corner clouds as the choices you make here get more expensive.</p>
+    <p class="lede">Every spell has a bill. Walk a little way in the dark, and see <em>who settles yours</em>.</p>
+    <div class="ntgo"><button id="ntb">Take the lantern</button><a href="#v2">Go straight to the guide</a></div>
   </div>
 </header>
 
@@ -355,6 +358,8 @@ html{scroll-behavior:smooth}
     <span class="v2tag">The whole thing</span>
     <h2>Who pays, in one chart</h2>
     <p class="lede">One circle, built ring by ring. Every field note further down lives somewhere on it, and at the end it becomes a tool: build a practice and read its bill.</p>
+    <p id="walked" tabindex="-1" hidden></p>
+    <p class="hint" style="color:#b9b1c9">Anything with a dotted underline carries its own definition: hover it, or tap it on a phone. The bottle in the bottom corner clouds as the choices you make here get more expensive.</p>
   </div>
   <div class="v2">
     <div class="v2s">
@@ -2778,7 +2783,7 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
   N.forEach(([id,w,t,r,sight])=>{const sec=document.getElementById(id);if(!sec)return;const d=document.createElement('aside');
     d.className='sn'+(sight?' sight-only':'');d.style.setProperty('--r',r+'deg');d.style.setProperty('--c',WHO[w][0]);
     d.innerHTML=(w==='gob'?GOB:'')+`<span class="snt"><span class="who">${WHO[w][1]()}</span>${t}</span>`;
-    (id==='top'||id==='story'||id==='v2'||id==='when')?sec.insertBefore(d,sec.children[1]||null):sec.appendChild(d);
+    (id==='story'||id==='v2'||id==='when')?sec.insertBefore(d,sec.children[1]||null):sec.appendChild(d);
     if(RM)d.classList.add('in');else io.observe(d)});
   /* goblin names re-roll, as goblin names do */
   let ti=0;document.addEventListener('mouseover',e=>{const w=e.target.closest('.sn .who');if(!w||w.closest('.sn').style.getPropertyValue('--c')!=='#62d08f'||w.dataset.busy)return;
@@ -2920,5 +2925,204 @@ aside.sn:not(.sight-only) u{text-decoration:underline;text-decoration-thickness:
 }
 </script>
 
+<style>
+/* the opening: a night road. The guide's own axis, played with one hand: hold to compel, let go to ask. */
+header.top{min-height:100svh;padding-top:clamp(84px,13vh,140px);display:flex;flex-direction:column}
+.top .lede{font-size:clamp(17px,1.6vw,19px)}
+#night{position:absolute;inset:0;background:#07060d}
+#ntc{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+#ntc:focus-visible{box-shadow:inset 0 0 0 2px #6a5e86}
+#nts{position:absolute;left:0;right:0;bottom:max(8vh,34px);margin:0;padding:0 24px;text-align:center;pointer-events:none;max-width:none;color:#e6e1f2;font:italic clamp(21px,3vw,29px)/1.4 "Fanwood Text",Georgia,serif;opacity:0;transition:opacity 1.4s;text-shadow:0 0 14px #07060d,0 0 5px #07060d}
+#nts.on{opacity:1}
+#night>button{display:none;position:absolute;min-height:44px;padding:0 16px;border:0;background:none;color:#a79fbb;font:17px/1 "Fanwood Text",Georgia,serif}
+#night>button:hover{color:#efeaf7}
+#night.go{position:fixed;z-index:1000;height:100dvh}
+#night.go #ntc{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#night.go>button{display:block}#night.go>button[hidden]{display:none}
+#ntx{left:8px;top:8px}#ntm{right:8px;top:8px}
+#night.go>#ntr{left:50%;top:37%;transform:translateX(-50%);min-height:48px;padding:0 24px;border:1px solid #8a7fa6;border-radius:99px;color:#efeaf7;background:rgba(22,18,31,.6);font-size:20px;white-space:nowrap}
+html.walking{overflow:hidden}
+#top>aside.sn{position:relative;top:auto;right:auto;align-self:flex-start;margin:26px 0 0;width:fit-content;max-width:min(34ch,80vw);z-index:1}
+.ntgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px}
+.ntgo button{min-height:48px;padding:0 24px;border-radius:99px;border:1px solid #ffc98a;background:rgba(255,178,92,.12);color:#ffe3c2;font-weight:600}
+.ntgo button:hover{background:rgba(255,178,92,.24)}
+.ntgo button:focus-visible,#night>button:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
+.ntgo a{color:#cfc7de;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:#6a5e86}
+#walked{max-width:64ch;margin:18px 0 0;padding:14px 18px;border-left:2px solid #ffb25c;color:#d8d1e6;font:italic 21px/1.45 "Fanwood Text",Georgia,serif}
+#walked[hidden]{display:none}#walked:focus{outline:none}#walked b{font-weight:400}
+@media(max-width:620px){.ntgo{gap:4px 18px}}
+</style>
+<script>
+/* the walk. One input: hold to compel, let go to ask. It never says which region you landed in until you are back at the chart. */
+{
+const $=i=>document.getElementById(i),box=$('night'),cv=$('ntc'),c=cv.getContext('2d'),TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const rng=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0)>>>0)/4294967296;
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t)))})`;
+const GOLD=[255,178,92],SILVER=[196,206,255],VIOLET=[174,144,255],RED=[255,111,134],TEAL=[150,236,226],DARK=[5,4,9];
+const FIELD=920,HILL=2050,BEAST=2235,BILL=4000,END=5250;
+let W,H,Z0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);Z0=clamp(Math.min(H/620,W/520),.7,1.6)}
+new ResizeObserver(()=>{size();draw()}).observe(box);
+
+const ground=x=>14*Math.sin(x/190)+8*Math.sin(x/71+1)-170*sm(4350,END-60,x);
+function makeTree(seed){const t=document.createElement('canvas');t.width=680;t.height=560;const g=t.getContext('2d'),r=rng(seed);g.strokeStyle='#040308';g.lineCap='round';
+  (function limb(x,y,a,l,w){if(l<7)return;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(lerp(x,X,.5)+(r()-.5)*l*.3,lerp(y,Y,.5),X,Y);g.stroke();
+    const n=r()<.35?3:2;for(let i=0;i<n;i++)limb(X,Y,a+(r()-.5)*1.35-(a+Math.PI/2)*.12,l*(.66+r()*.16),w*.66)})(340,560,-Math.PI/2+(r()-.5)*.15,96,13);return t}
+const TREES=[11,23,37,58,71,94].map(makeTree),R=rng(5),trees=[];
+for(let x=-700;x<4300;x+=80+R()*190)if(!(x>740&&x<1420)&&!(x>1960&&x<2520)&&!(x>2850&&x<3560))trees.push([x,R()*6|0,.35+R()*.45]);
+for(let x=3620;x<4240;x+=30+R()*34)trees.push([x,R()*6|0,.6+R()*.5]);
+const stars=Array.from({length:170},()=>[R(),R()*.75,R()*1.1+.35,R()*TAU]);
+const others=Array.from({length:34},()=>[R(),R()*3|0,R()*5,R()*TAU,8+R()*22]);
+const sparks=Array.from({length:74},(_,i)=>({x:800+R()*600,h:8+R()*70,p:R()*TAU,d:R(),i}));
+
+let P,held=false,T=0,sayTimer,live=false;
+const once=(k,s,n)=>{if(!P.said[k]){P.said[k]=1;say(s,n)}};
+function init(){P={x:0,v:0,step:0,mode:'idle',L:.95,t:0,A:0,B:0,r:0,hold:0,wait:0,self:1,bow:0,comp:null,cl:0,said:{},zoom:0,camY:ground(0)};$('ntr').hidden=true}
+function say(s,secs=5){const e=$('nts');clearTimeout(sayTimer);e.textContent=s;e.classList.add('on');if(secs)sayTimer=setTimeout(()=>e.classList.remove('on'),secs*1000)}
+const hush=()=>$('nts').classList.remove('on'),go=(m)=>{P.mode=m;P.t=0};
+function update(dt){
+  P.t+=dt;const m=P.mode;
+  P.v=lerp(P.v,m==='walk'&&held?54:m==='led'?(held?58:42):0,1-Math.exp(-dt*3));if(!['walk','led'].includes(m))P.v*=1-clamp(dt*6);
+  P.x=Math.min(P.x+P.v*dt,END);P.step+=P.v*dt/9;
+  if(m==='walk'){
+    const top1=P.A==='take'?1:.82,top2=P.B==='take'?1:.85,x=P.x;
+    P.L=!P.A?lerp(.95,.42,sm(0,FIELD,x)):!P.B?lerp(top1,.4,sm(FIELD,HILL,x)):lerp(top2,.1,sm(HILL,BILL,x));
+    if(x>14&&!P.said.go){P.said.go=1;hush()}
+    if(x>230)once('burn',"It's burning something. It always is.");
+    if(P.B){P.self=1-.68*sm(2820,3700,x);if(x>2780)once('none','Nobody else out here.');if(x>3180)once('you','So it burns you.')}
+    if(!P.A&&x>=FIELD||P.A&&!P.B&&x>=HILL){P.enc=P.A?'B':'A';P.x=P.A?HILL:FIELD;P.hold=P.wait=0;P.armed=false;P.asked=false;go('ask');say(P.enc==='A'?'Your light is low.':'Someone is already here.',2.4)}
+    if(x>=BILL){P.x=BILL;P.L=0;go('out');say('Then the bill comes.',3.4)}
+  }else if(m==='ask'){ // still holding on from the walk counts too, if you never let go
+    if(P.t>3.2&&!P.asked){P.asked=true;say('Hold to take. Let go to ask.',0)}
+    if(!held||P.t>6.5)P.armed=true;
+    if(P.asked&&P.armed&&held){P.hold+=dt;P.wait=Math.max(0,P.wait-dt)}else{P.hold=Math.max(0,P.hold-dt*2);if(P.asked&&!held)P.wait+=dt}
+    if(P.enc==='B')P.bow=Math.max(P.bow*(1-dt),sm(1,5,P.wait));
+    const how=P.hold>1.9?'take':P.wait>5?'ask':0;
+    if(how){P[P.enc]=how;P.r=0;P.L0=P.L;go('got');hush();
+      if(how==='take'){[110,155.6,164.8].forEach((f,i)=>bell(f,.09,i*.05))}else[329.6,392,493.9].forEach((f,i)=>bell(f,.05,i*.3));
+      setTimeout(()=>live&&say(P.enc==='A'?(how==='take'?'That was easy.':'A few of them come with you.'):(how==='take'?'It lets you. For now.':'It names a price. You nod.'),4.5),900)}
+  }else if(m==='got'){
+    P.r=sm(0,3.4,P.t);P['r'+P.enc]=P.r;const h=P[P.enc];P.L=lerp(P.L0,h==='take'?1:P.enc==='A'?.82:.85,P.r);if(P.enc==='B')P.bow=h==='ask'?1:0;
+    if(P.t>4.6)go('walk');
+  }else if(m==='out'){
+    if(P.t>4.2)once('b1',P.B==='take'?'It was patient.':'It came for its part.',4.5);
+    if(P.t>10.5)once('b2',P.A==='take'?'Nothing is left back there to ask.':'A few of them stayed.',4.5);
+    if(P.t>16.5){go('come');P.comp=P.x+430}
+  }else if(m==='come'){
+    P.cl=sm(0,2,P.t);P.comp=lerp(P.x+430,P.x+38,sm(0,8,P.t));
+    if(P.t>8.8){go('kindle');say("You don't owe me for this.",6);[220,277.2,329.6,440,554.4].forEach((f,i)=>bell(f,.09,i*.22))}
+  }else if(m==='kindle'){P.L=sm(0,3,P.t);P.self=lerp(.32,1,sm(.5,5,P.t));if(P.t>5.5)go('led')}
+  else if(m==='led'){P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.x>=END-1)go('end')}
+  else if(m==='end'){P.zoom=calm?1:sm(1,14,P.t);if(P.t>11)once('e1','Someone paid for every light out there.',6);if(P.t>19)once('e2','One of them was a gift.',7);if(P.t>23)$('ntr').hidden=false}
+  P.camY=lerp(P.camY,ground(P.x),1-Math.exp(-dt*1.5));
+}
+
+function glow(x,y,r,col,a){if(!(a>.003)||r<=0||x<-r||x>W+r)return;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.25,`rgba(${col},${a*.42})`);g.addColorStop(.6,`rgba(${col},${a*.1})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+const ridge=(i,x)=>{const u=(x+P.x*[.05,.12,.24][i])/[1,.8,.6][i]+i*900+300;return H*([.6,.66,.71][i])-H*(.05*Math.sin(u/210)+.03*Math.sin(u/93+2)+.012*Math.sin(u/31))};
+function person(x,y,s,step,col,lit,dir,self=1){
+  const b=Math.abs(Math.sin(step))*1.4;c.save();c.globalAlpha=self;c.translate(x,y);c.scale(s*dir,s);
+  c.strokeStyle='#030208';c.lineWidth=3;c.lineCap='round';c.beginPath();for(const k of[0,Math.PI]){c.moveTo(0,-12);c.lineTo(Math.sin(step+k)*5,-Math.max(0,Math.cos(step+k))*2)}c.stroke();
+  c.translate(0,-b);c.beginPath();c.moveTo(-8,-6);c.quadraticCurveTo(-7,-28,-3,-34);c.quadraticCurveTo(-5,-45,2,-46);c.quadraticCurveTo(8,-44,5,-34);c.quadraticCurveTo(8,-22,9,-6);c.quadraticCurveTo(0,-3,-8,-6);
+  c.fillStyle=mix(DARK,col,.05+.09*lit);c.fill();c.strokeStyle=`rgba(${col},${.5*lit})`;c.lineWidth=.9;c.beginPath();c.moveTo(9,-6);c.quadraticCurveTo(8,-22,5,-34);c.quadraticCurveTo(8,-44,2,-46);c.stroke();
+  c.strokeStyle='#030208';c.lineWidth=2.2;c.beginPath();c.moveTo(4,-28);c.lineTo(14,-25);c.stroke();c.globalAlpha=1;
+  c.fillStyle=lit>.02?`rgba(${col},${lit})`:'#0b0a11';c.beginPath();c.ellipse(14,-19,2.6,3.6,0,0,TAU);c.fill();
+  if(lit>.02){c.fillStyle=`rgba(255,250,240,${lit})`;c.beginPath();c.arc(14,-18.6,1.3,0,TAU);c.fill()}c.restore()}
+function eye(x,y,r,col,a){glow(x,y,r*9,col,a*.6);c.fillStyle=`rgba(255,250,255,${a})`;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+function draw(){
+  const m=sm(1200,END,P.x),mode=P.mode,deep=sm(3480,BILL-60,P.x)*(mode==='led'||mode==='end'?1-sm(BILL+60,BILL+560,P.x):1),e=P.zoom,far=1-e;
+  const narrow=W<700,z=lerp(Z0,W*.9/(END+260),e),cx=lerp(P.x+(mode==='idle'?(narrow?0:-W*.16):W*.1)/Z0,END/2,e),cy=lerp(P.camY,-60,e),gy=H*lerp(mode==='idle'?.84:.74,.8,e);
+  const X=x=>(x-cx)*z+W/2,Y=y=>(y-cy)*z+gy,fl=calm?1:.93+.05*Math.sin(T*7.3)+.03*Math.sin(T*12.1);
+  let g=c.createLinearGradient(0,0,0,H*.8);g.addColorStop(0,mix([9,7,16],[20,17,46],m));g.addColorStop(1,mix([17,14,30],[74,72,122],m));c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(const[a,b,r,ph]of stars){c.fillStyle=`rgba(224,218,255,${(.16+.55*m)*(calm?.8:.7+.3*Math.sin(T*.8+ph))})`;c.beginPath();c.arc(a*W,b*H,r,0,TAU);c.fill()}
+  const mx=W*lerp(.76,.6,m),my=H*lerp(.8,.21,m),mr=Math.min(W,H)*.075;
+  glow(mx,my,mr*8,SILVER,.12+.42*m);c.fillStyle=mix([120,116,142],[240,239,250],sm(.15,.8,m));c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();
+  c.fillStyle='rgba(152,148,196,.2)';for(const[a,b,r]of[[-.3,-.25,.3],[.2,-.4,.18],[.05,.2,.34],[-.45,.3,.15],[.5,.1,.16]]){c.beginPath();c.arc(mx+a*mr,my+b*mr,r*mr,0,TAU);c.fill()}
+  for(let i=0;i<3;i++){c.fillStyle=mix([[16,13,27],[13,10,21],[9,7,15]][i],[[50,48,88],[32,29,60],[18,15,36]][i],m);c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+12;x+=12)c.lineTo(x,ridge(i,x));c.lineTo(W,H);c.fill();
+    if(mode==='end')for(const[a,l,,ph,at]of others)if(l===i){const o=sm(at,at+5,P.t);if(o)glow(a*W,ridge(i,a*W)+4+l*5,13,GOLD,o*(.75+.15*Math.sin(T*1.3+ph)))}}
+  if(deep){c.fillStyle=`rgba(5,4,9,${.95*deep})`;c.fillRect(0,0,W,H)}
+  const px=X(P.x),py=Y(ground(P.x)),lx=px+14*z,ly=py-20*z;
+  glow(lx,ly,230*z*(.45+.55*P.L),GOLD,.62*P.L*fl*far);
+  let qx,qy;if(P.comp){qx=X(P.comp);qy=Y(ground(P.comp));glow(qx,qy-20*z,250*z,SILVER,.55*P.cl*far)}
+  const lit=x=>clamp(P.L*sm(240,20,Math.abs(x-P.x-14))+(P.comp?P.cl*sm(240,20,Math.abs(x-P.comp)):0)),seen=(x,p=400)=>X(x)>-p*z&&X(x)<W+p*z;
+  for(const[x,i,s]of trees)if(seen(x))c.drawImage(TREES[i],X(x)-340*s*z,Y(ground(x)+6)-560*s*z,680*s*z,560*s*z);
+
+  // the one on the hill. Its antlers pass for trees until it moves
+  const rB=P.rB||0,held2=mode==='ask'&&P.enc==='B'?clamp(P.hold/1.9):P.B==='take'?1:0,snapped=P.B==='take'&&(P.x>=BILL&&(mode!=='out'||P.t>4));
+  const hx=BEAST-62-20*P.bow,hy=ground(BEAST)-96+42*P.bow;
+  if(seen(BEAST)&&!(mode==='out')){const gone=P.x>=BILL&&e<.2;if(!gone){const bx=X(BEAST),by=Y(ground(BEAST)+6),tone=P.B==='take'?RED:VIOLET;
+    glow(bx-10*z,by-100*z,250*z,tone,(.16+.3*sm(1500,HILL,P.x))*far+.12*e);
+    c.save();c.translate(bx,by);c.scale(z,z);c.fillStyle='#050409';
+    c.beginPath();c.moveTo(-58,2);c.bezierCurveTo(-68,-40,-62,-96,-22,-114);c.bezierCurveTo(6,-126,30,-96,62,-88);c.bezierCurveTo(96,-84,128,-74,146,-34);c.quadraticCurveTo(154,-10,150,2);c.fill();c.strokeStyle='#050409';c.lineWidth=1.4;c.beginPath();for(let i=0;i<30;i++){const t=i/29,x=-34+t*150,y=t<.3?-112+Math.abs(t-.12)*40:-103+t*36+Math.sin(t*5)*4;c.moveTo(x,y+8);c.lineTo(x+9,y-5-(i*7%5))}c.stroke();
+    c.beginPath();c.moveTo(-40,-60);c.quadraticCurveTo(-62,-88+20*P.bow,-52-18*P.bow,-118+44*P.bow);c.lineTo(-16,-108);c.lineTo(4,-70);c.fill();
+    c.translate(-46-20*P.bow,-112+44*P.bow);c.rotate(-.12-.42*P.bow+(calm?0:Math.sin(T*.7)*.015));
+    for(const[i,a]of[[0,-.42],[3,.3]]){c.save();c.translate(2,-10);c.rotate(a);c.drawImage(TREES[i],-340*.32,-560*.32,680*.32,560*.32);c.restore()}
+    c.beginPath();c.moveTo(18,10);c.quadraticCurveTo(14,-20,-8,-20);c.quadraticCurveTo(-34,-10,-54,4);c.quadraticCurveTo(-58,14,-46,16);c.quadraticCurveTo(-16,20,18,10);c.fill();c.restore();
+    const o=sm(HILL-420,HILL-120,P.x)*(P.B==='take'?1-.75*rB:1);eye(X(BEAST-46-20*P.bow-13),Y(ground(BEAST)+6-112+44*P.bow-7+6*P.bow),Math.max(2.1*z,1),tone,o*far);
+    if(held2&&e<.5){c.save();c.translate(bx+20*z,by);c.scale(1,.2);c.strokeStyle=`rgba(${RED},.85)`;c.lineWidth=3*z;c.beginPath();c.arc(0,0,150*z,Math.PI,Math.PI+TAU*held2);c.stroke();c.lineWidth=2*z;c.setLineDash([9*z,8*z]);c.beginPath();c.arc(0,0,128*z,Math.PI,Math.PI+TAU*held2);c.stroke();c.restore();glow(bx,by,170*z,RED,.2*held2)}
+  }}
+  // what the bargain, or the binding, is tied to
+  if(P.B&&!snapped&&e<.05&&mode!=='come'&&mode!=='kindle'&&mode!=='led'){const col=P.B==='take'?RED:VIOLET,ax=X(hx),ay=Y(hy),pull=mode==='out'?sm(0,3,P.t):0,sag=lerp(46,2,pull)*z,ex=lx-9*z,ey=ly-5*z,a=rB*(mode==='out'?1-sm(6.5,9,P.t):.6+.2*Math.sin(T*1.6));c.strokeStyle=`rgba(${col},${a})`;c.lineWidth=1.3*Math.max(z,.8);c.beginPath();const sx=Math.max(ax,-60),sy=ax<-60?lerp(ay,ey,.5)-20*z:ay;c.moveTo(sx,sy);c.quadraticCurveTo((sx+ex)/2,(sy+ey)/2+sag,ex,ey);c.stroke()}
+  // ground
+  g=c.createLinearGradient(0,gy-60*z,0,H);const soil=mix([6,5,10],[13,10,24],m);g.addColorStop(0,soil);g.addColorStop(1,mode==='idle'?'#16121f':soil);c.fillStyle=g;c.beginPath();c.moveTo(0,H);for(let s=0;s<=W+6;s+=6)c.lineTo(s,Y(ground((s-W/2)/z+cx)));c.lineTo(W+6,H);c.fill();
+  if(z>.4){c.lineWidth=1;for(let x=Math.floor((cx-W/2/z)/5)*5;x<cx+W/2/z;x+=5){const l=lit(x);if(l<.03)continue;const h=4+5*Math.abs(Math.sin(x*12.9)),b=Math.sin(x*4.1)*3+(calm?0:Math.sin(T*1.1+x*.03)*1.5);c.strokeStyle=`rgba(${P.comp?[215,205,200]:GOLD},${l*.34})`;c.beginPath();c.moveTo(X(x),Y(ground(x)+1));c.lineTo(X(x+b),Y(ground(x)-h));c.stroke()}}
+  // the field of small lights
+  const rA=P.rA||0,pullA=mode==='ask'&&P.enc==='A'?clamp(P.hold/1.9)*.16:0,nearA=mode==='ask'&&P.enc==='A'?sm(0,5,P.wait):P.A==='ask'?1:0;
+  for(const s of sparks){let wx=s.x+(calm?0:Math.sin(T*.5+s.p)*12),wy=ground(s.x)-s.h+(calm?0:Math.sin(T*.8+s.p*2)*6),a=.75+.25*Math.sin(T*1.7+s.p),tx=P.x+14,ty=ground(P.x)-20;
+    if(P.A==='take'){const k=sm(s.d*.55,s.d*.55+.42,rA);if(k>=1)continue;wx=lerp(wx,tx,k);wy=lerp(wy,ty,k)-Math.sin(k*Math.PI)*30;a*=1-k*.4}
+    else if(pullA){wx=lerp(wx,tx,pullA*(.4+s.d));wy=lerp(wy,ty,pullA*(.4+s.d))}
+    else if(s.i<7){const ox=P.x-6+Math.cos(T*.45+s.i*.9)*(26+s.i*5),oy=ground(P.x)-42-s.i*5+Math.sin(T*.7+s.i)*12;const k=P.A==='ask'?.35+.65*rA:nearA*.35;wx=lerp(wx,ox,k);wy=lerp(wy,oy,k);
+      if(P.A){a*=1-sm(3300,BILL,P.x)*(1-(mode==='out'?sm(10,13,P.t)*.8:mode==='walk'?0:1))}}
+    if(!seen(wx,40))continue;const x=X(wx),y=Y(wy);glow(x,y,Math.max(15*z,5),TEAL,a*.55);c.fillStyle=`rgba(232,255,250,${a})`;c.beginPath();c.arc(x,y,Math.max(1.5*z,.7),0,TAU);c.fill()}
+  // the bill
+  if(mode==='out'){const col=P.B==='take'?RED:VIOLET,a=sm(3.6,5,P.t)*(1-sm(8.2,9.6,P.t)),near=sm(4,8.4,P.t),ex=lerp(px-190*z,px-34*z,near),ey=lerp(py-120*z,py-62*z,near),r=lerp(2.4,P.B==='take'?6:4,near)*z;eye(ex,ey,r,col,a);eye(ex+r*7,ey+r*.6,r,col,a)}
+  if(P.comp)person(qx,qy,z*1.08,mode==='come'?P.t*3:mode==='led'?P.step+.6:0,SILVER,P.cl,mode==='come'||mode==='kindle'?-1:1);
+  person(px,py,z,P.step,GOLD,P.L*fl,1,mode==='out'?P.self*(1-.55*sm(6,9,P.t)):P.self);
+  if(e>.3){const at=[[60,GOLD],[3000,GOLD],[3260,GOLD],[3520,GOLD],[BILL-8,GOLD],[BILL+60,SILVER],[END-14,GOLD],[END+30,SILVER],[BEAST,P.B==='take'?RED:VIOLET]];for(const[x,col]of at){const o=sm(3+(END-x)/650,7+(END-x)/650,P.t),big=col===SILVER?1:.6;glow(X(x),Y(ground(x))-4,30*big,col,o*.95);c.fillStyle=`rgba(255,252,250,${o*big})`;c.beginPath();c.arc(X(x),Y(ground(x))-4,1.6,0,TAU);c.fill()}}
+}
+
+// sound, all made in the page
+let A,out,echo,soundOn=true,nextBell=4;
+function audio(){if(A){if(A.state==='suspended')A.resume();return}try{A=new(window.AudioContext||window.webkitAudioContext)()}catch{return}
+  out=A.createGain();out.gain.value=0;out.connect(A.destination);out.gain.linearRampToValueAtTime(soundOn?.8:0,A.currentTime+4);
+  echo=A.createDelay(2);echo.delayTime.value=.62;const fb=A.createGain();fb.gain.value=.46;echo.connect(fb).connect(echo);echo.connect(out);
+  const b=A.createBuffer(1,A.sampleRate*6,A.sampleRate),d=b.getChannelData(0);for(let i=0,l=0;i<d.length;i++){l=l*.985+(Math.random()*2-1)*.015;d[i]=l*3}
+  const n=A.createBufferSource(),f=A.createBiquadFilter(),wg=A.createGain(),lfo=A.createOscillator(),lg=A.createGain();n.buffer=b;n.loop=true;f.type='lowpass';f.frequency.value=420;wg.gain.value=.16;lfo.frequency.value=.07;lg.gain.value=.08;lfo.connect(lg).connect(wg.gain);n.connect(f).connect(wg).connect(out);n.start();lfo.start();
+  for(const[q,v]of[[55,.09],[82.6,.045],[110.3,.03]]){const o=A.createOscillator(),k=A.createGain();o.frequency.value=q;k.gain.value=v;o.connect(k).connect(out);o.start()}}
+function bell(q,v,wait=0){if(!A)return;const t=A.currentTime+wait;for(const[k,a]of[[1,1],[2.01,.25]]){const o=A.createOscillator(),e=A.createGain();o.frequency.value=q*k;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*a,t+.03);e.gain.exponentialRampToValueAtTime(.0001,t+4.5);o.connect(e);e.connect(out);e.connect(echo);o.start(t);o.stop(t+4.6)}}
+function music(dt){nextBell-=dt;if(nextBell>0)return;
+  if(P.mode==='led'||P.mode==='end'){const s=[220,277.2,329.6,370,440,554.4,659.3];bell(s[Math.random()*7|0],.06);if(Math.random()<.4)bell(s[Math.random()*4|0],.04,.4);nextBell=1.5+Math.random()*2}
+  else{if(P.mode!=='out'&&P.mode!=='come'&&P.x<3500)bell([220,261.6,329.6,392][Math.random()*4|0],.045);nextBell=4+Math.random()*4}}
+
+// going in and coming back
+const outside=()=>[...document.body.children,...$('top').children].filter(n=>n!==box&&n!==$('top')&&!/^(SCRIPT|STYLE)$/.test(n.tagName));
+let last=0,raf=0;
+function start(){init();live=true;held=false;go('walk');box.classList.add('go');document.documentElement.classList.add('walking');outside().forEach(n=>n.inert=true);cv.tabIndex=0;cv.setAttribute('aria-label','A small figure with a lantern on a dark road. Hold the mouse, a finger or the space bar to walk. Let go to stop.');size();cv.focus({preventScroll:true});audio();say('Hold to walk.',0);wake()}
+function leave(){const done=P.mode==='end',a=P.A,b=P.B;live=false;held=false;box.classList.remove('go');document.documentElement.classList.remove('walking');outside().forEach(n=>n.inert=false);cv.removeAttribute('tabindex');cv.setAttribute('aria-label','A small figure with a lantern on a dark road, under a few stars.');hush();clearTimeout(sayTimer);if(A)A.suspend();init();size();
+  if(!done){$('ntb').focus();return}
+  const w=(col,s)=>`<b style="color:${col}">${s}</b>`;
+  $('walked').innerHTML=`Out there you ${a==='take'?'took the small lights without asking. The chart calls that '+w('#3fc6c9','extraction')+', and the field paid':'waited for the small lights to come. The chart calls that '+w('#62d08f','stewardship')+', and it paid you less'}. On the hill you ${b==='take'?'put a ring around someone. That is '+w('#ff6f86','domination')+', and it waited':'said yes to a price. That is '+w('#ae90ff','exchange')+', and it came due'}. On the empty stretch, you paid. And then someone lit your lantern and asked for nothing. You won't find that one on the chart.`;
+  $('walked').hidden=false;window.jpDrift&&jpDrift('walk',(a==='take'?8:0)+(b==='take'?12:0));
+  $('v2').scrollIntoView({behavior:'instant'});$('walked').focus({preventScroll:true})}
+$('ntb').onclick=start;$('ntx').onclick=leave;$('ntr').onclick=leave;
+$('ntm').onclick=()=>{soundOn=!soundOn;$('ntm').textContent=soundOn?'sound on':'sound off';$('ntm').setAttribute('aria-pressed',soundOn);if(A){out.gain.cancelScheduledValues(A.currentTime);out.gain.setTargetAtTime(soundOn?.8:0,A.currentTime,.3)}};
+const up=()=>{held=false};
+cv.addEventListener('pointerdown',e=>{if(!live||e.button)return;cv.setPointerCapture(e.pointerId);held=true;audio()});
+for(const k of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,up);
+cv.addEventListener('contextmenu',e=>live&&e.preventDefault());
+const key=e=>live&&(e.code==='Space'||e.code==='ArrowRight')&&e.target.tagName!=='BUTTON';
+addEventListener('keydown',e=>{if(live&&e.code==='Escape')leave();else if(key(e)){e.preventDefault();held=true;audio()}});
+addEventListener('keyup',e=>{if(key(e))up()});addEventListener('blur',up);
+document.addEventListener('visibilitychange',()=>{up();if(A&&live)document.hidden?A.suspend():A.resume()});
+// the scene only runs while it can be seen
+let shown=true;new IntersectionObserver(([n])=>{shown=n.isIntersecting;wake()}).observe(box);
+function wake(){if(!raf&&(live||shown&&!calm)){last=performance.now();raf=requestAnimationFrame(frame)}}
+function frame(n){raf=0;const dt=clamp((n-last)/1000,0,.05);last=n;T+=dt;if(live){update(dt);music(dt)}draw();wake2()}
+function wake2(){if(live||shown&&!calm)raf=requestAnimationFrame(frame)}
+init();size();draw();
+}
+</script>
 </body>
 </html>
