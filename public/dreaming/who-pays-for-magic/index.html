@@ -1908,12 +1908,12 @@ const b=document.querySelector('.fndb');if(b)b.onclick=e=>{e.stopPropagation();i
 /* desktop: a note whose drawing or toy is narrow hugged the left and left the right half empty. It gets one centred column.
    Notes with wide tables, dials or maps keep the full width */
 @media(min-width:900px){
-details.fn>.band>.wrap:has(>svg.still,>[class*="-box"],>.oldbox,>.dndb,>.cast-t,>.play-door,>.deal,>.jar,>.fall,>.wt):not(:has(>.scroll,>.dgrid,>.tog,>.ogrid)){max-width:760px;&~.fncw{max-width:760px}}
+details.fn>.band>.wrap:has(>svg.still,>[class*="-box"],>.oldbox,>.dndb,>.cast-t,>.play-door,>.deal,>.jar,>.fall,>.wt):not(:has(>.scroll,>.dgrid,>.tog,>.ogrid,>.dg,>.lad2,>.lgrid,>.crules,>.seat,>.strata)){max-width:760px;&~.fncw{max-width:760px}
+/* a story's own wide map or table still opens to the full width */
+&:has(>svg.still)>.inw:has(canvas,table){margin-inline:calc((760px - min(90vw,1240px))/2)}}
 details.fn>.band>.wrap:has(>.gap2-box,>.wt){max-width:900px!important;&~.fncw{max-width:900px!important}}
 /* and its one drawing sits in the middle of that column, not off to one side */
 details.fn>.band>.wrap>svg.still{display:block;margin-inline:auto}
-/* a story's own wide map or table still opens to the full width */
-details.fn>.band>.wrap:has(>svg.still)>.inw:has(canvas,table){margin-inline:calc((760px - min(90vw,1240px))/2)}
 }
 
 /* the opening idea was smaller and dimmer than the text after it. It leads now */
