@@ -24,7 +24,7 @@ weave.seen=k=>read()[k];weave.has=k=>{try{return !!localStorage.getItem(k)}catch
 addEventListener('click',e=>{const b=e.target.closest?.('button,a');if(!b)return;
  if(b.tagName==='BUTTON'&&!['snd','mute'].includes(b.id))document.querySelector('.wv')?.remove();
  if(b.matches('#back,.back,.hm,.top a')&&/\/games\//.test(document.referrer)){e.preventDefault();e.stopImmediatePropagation();location.href=T().dataset.own}},true)}
-</script></head><body><template id="wv-t" data-game="dnd-deck" data-own="../notes.html#dnd-third"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#when">When the bill comes</a><a href="play-lanterns.html">Two lanterns</a></nav></template>
+</script></head><body><template id="wv-t" data-game="dnd-deck" data-own="../notes.html#dnd-third"><nav class="wv" aria-label="Where to next"><svg viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M0 5C70 11 120 1 200 5S330 11 400 6S530 1 600 7"/></svg><span>A thread runs from here to</span><a href="../notes.html#when">When the bill comes</a><a href="chap-queen.html">Nice room</a></nav></template>
 <div id="top"><a id="back" href="../notes.html#dnd-third">Back to the notebook</a><span id="info"></span></div>
 <h1>How many?</h1><div class="w" id="sc"></div><p id="say" role="status" aria-live="polite"></p><div id="go"></div><div id="tb"></div>
 <script>
