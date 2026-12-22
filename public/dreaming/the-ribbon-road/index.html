@@ -16,16 +16,17 @@ h1[hidden]{display:none}
 #say.on{opacity:1}#say.hare{color:#ffd27a}#say.deer{color:#dff1ff}#say.wolf{color:#ff9d94}#say.man{color:#d9c3cf}
 #pick{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}
 #pick button{pointer-events:auto;min-height:48px;padding:4px 34px 6px;border:0;background:#fffaf0;color:#33202a;font-size:22px;cursor:pointer;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);animation:tie .3s both}
-#pick button:hover,#pick button:focus-visible{background:#ffd27a;outline:none}
+#pick button.sel,#pick button:hover,#pick button:focus-visible{background:#ffd27a;outline:none}
 @keyframes tie{from{opacity:0;transform:translateY(-14px) rotate(-3deg)}}
-#eye{left:14px}#snd{right:14px}#eye[aria-pressed=true]{color:#ffd27a}#eye[hidden]{display:none}#snd,#eye{position:fixed;top:10px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff6e6;font-size:17px;cursor:pointer;text-shadow:0 0 8px #140b12,0 0 3px #140b12}
-#snd:focus-visible,#eye:focus-visible{outline:2px solid #ffd27a}
+#eye,#auto{left:14px}#auto[hidden],.watch #eye{display:none}.watch #pick button{pointer-events:none}#snd{right:14px}#eye[aria-pressed=true]{color:#ffd27a}#eye[hidden]{display:none}#snd,#eye,#auto{position:fixed;top:10px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff6e6;font-size:17px;cursor:pointer;text-shadow:0 0 8px #140b12,0 0 3px #140b12}
+#snd:focus-visible,#eye:focus-visible,#auto:focus-visible{outline:2px solid #ffd27a}
 #rules{position:fixed;left:12px;right:12px;bottom:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;pointer-events:none;opacity:0;transition:opacity .4s;font-size:18px;text-shadow:0 0 8px #140b12,0 0 3px #140b12}#rules.on{opacity:1}#rules span{color:#cdbdc4;opacity:0;transition:opacity .3s,color .3s}#rules .seen{opacity:.85}#rules .now{opacity:1;color:#ffd27a;text-decoration:underline;text-underline-offset:4px}#rules .done{opacity:.45}
 #by{position:fixed;left:16px;right:16px;bottom:12px;margin:0;text-align:center;color:#f3e4d2;font-size:16px;text-shadow:0 0 8px #140b12,0 0 3px #140b12}#how{font-weight:400;font-size:20px;color:#ffd27a}#by a{color:#fff6e6}#by[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){#pick button{animation:none}#say{transition:none}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A forest road hung with ribbons. Hold the right arrow to run, up to jump, left to turn round, Enter to touch or knock away whatever is nearest."></canvas>
 <div id="up"><h1 id="h">The Ribbon Road</h1><p id="say" aria-live="polite"></p><div id="pick"></div></div>
+<button id="auto" hidden>play from here</button>
 <button id="eye" aria-pressed="false" hidden>open your Sight</button>
 <button id="snd" aria-pressed="true">sound on</button>
 <div id="rules"></div>
@@ -148,18 +149,19 @@ const KI={hare:0,crow:1,mouse:2},SAYS={
 const TOUCH=matchMedia('(hover:none)').matches,GAPS=[[640,64,480],[SKULL+440,64,SKULL+330],[AXE+190,64,AXE+90],...[560,780,1000,1240,1480].map(d=>[CLOCK+d,58,0]),...[520,800,1090,1350,1600,1880,2130,2400,2640,2900].map(d=>[DET+d,58,DET+d-90])].map(([x,w,back])=>({x,w,back}));
 // what the road remembers. If the browser won't keep it, it lasts until you close the page
 let MEM={};try{const m=JSON.parse(localStorage.getItem('ribbon-road'))||{};if(['Snowdrop','Pocket','Moth','Bramble'].includes(m.left)){MEM.left=m.left;MEM.kind=KINDS.includes(m.kind)?m.kind:'possum'}if([0,1,2,3,4,6].includes(m.drop))MEM.drop=m.drop}catch(e){}
-const keep=o=>{Object.assign(MEM,o);try{localStorage.setItem('ribbon-road',JSON.stringify(MEM))}catch(e){}};
+// a walk you watched isn't one the road remembers
+let KEPT=null;const keep=o=>{if(KEPT)return;Object.assign(MEM,o);try{localStorage.setItem('ribbon-road',JSON.stringify(MEM))}catch(e){}};
 let LAST=-1,FLY=null,waits=[],IT=null,HANDS=[],AX=null,GH=null;
 const until=f=>new Promise(ok=>waits.push([f,ok])),wait=s=>{const t=T+s;return until(()=>T>=t)},reach=x=>until(()=>P.x>=x);
 let sayId=0;
 function say(text,who='',hold=0){const e=$('say'),id=++sayId;e.className='';const go=()=>{if(id!==sayId)return;e.textContent=text;e.className='on '+who};calm||!e.textContent?go():setTimeout(go,130);
-  const d=hold||1.05+text.length*.036;return wait(d).then(()=>{if(hold!==99&&id===sayId)e.className=who})}
+  const d=hold||(1.05+text.length*.036)*(P.auto?1.25:1);return wait(d).then(()=>{if(hold!==99&&id===sayId)e.className=who})}
 const hush=()=>{sayId++;$('say').className=''},clear=()=>$('pick').replaceChildren();
 const hare=(t,ear,h)=>{if(P.alone)return wait(.1);P.cue=t;HR.want=ear;let v=(SAYS[t]||SAYS[t.replace(P.real,'$')]||[])[KI[P.kind]];if(!v)return say('“'+t+'”','hare',h);v=v.replaceAll('$',P.real);
   if(P.kind==='hare')return say(v,'hare',h);
   if(P.kind==='mouse'&&v!==v.toUpperCase()&&!P.lock&&Math.abs(P.v)>30){const d=say('“…”','hare',h);P.whis={v,id:sayId,e:T+Math.max(h||0,3)};return d}
   return say('“'+v+'”','hare',h)},deer=t=>say('“'+t+'”','deer'),wolf=t=>say('“'+t+'”','wolf'),man=t=>say('“'+t+'”','man');
-const choose=list=>new Promise(ok=>{$('pick').replaceChildren(...list.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{clear();cv.focus({preventScroll:true});ding(i*2+3,.06);ok(i)};return b}));if(P.keyed&&P.lock&&list.length>1)$('pick').children[0].focus()});
+const choose=list=>new Promise(ok=>{$('pick').replaceChildren(...list.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{clear();cv.focus({preventScroll:true});ding(i*2+3,.06);ok(i)};return b}));if(P.keyed&&P.lock&&!P.auto&&list.length>1)$('pick').children[0].focus()});
 const RULES=[['Something woven','shut your eyes.'],['A skull','turn round.'],['An axe','someone’s on the road.'],['A coin','give it away.'],['A clock','wait until you’re told.']],WHAT=['basket','skull','axe','coin','clock'],SHUT=TOUCH?'shut my eyes':'shut my eyes (↓)',OPEN=TOUCH?'open my eyes':'open my eyes (↓)',
   // what the wolf gives for it
   GIFT=['It gives you the end of a ribbon. You could always find this road again.','Two of the pale people climb down off the walls, and go home.','It gives you a sword. It’s the best there is, and you’ll never be able to lift it.','It gives you back something you’d forgotten you’d lost.','It gives you a small brass thing that only ticks on Thursdays.'],
@@ -182,12 +184,14 @@ async function look(){P.eyeTo=1;P.watch=T+.9;ding(9,.05);ding(10,.05,.3);say(P.s
   await until(()=>{if(T>P.watch&&T<end&&(P.sight||P.kind!=='mouse'&&Math.abs(P.v)>40)&&!seen){seen=true;for(const d of[110,230])HANDS.push({x:P.x+d,y:60+d*.3,on:0,off:0});bang(.7)}return T>=end});P.eyeTo=0;if(seen)hare('It didn’t see us.',0);else hare('I did that on purpose.',.7)}
 async function story(){
   const me=run;$('eye').hidden=true;$('rules').className='';rule(-1);P.y=P.yTo=222;
+  if(KEPT){MEM=KEPT;KEPT=null}watching(false);
+  say('Who’s walking?','',99);const who=await choose(['play as Avery','watch Avery','play as yourself']);audio();if(who===1){KEPT=MEM;MEM={};watching(true)}
   say('Feet first, then neck, then eyes, then hands.','',99);
-  await choose(['pull the knot tight']);audio();$('h').hidden=true;$('by').hidden=true;
-  P.fear='avery';P.avery=false;P.kind=null;say('Who’s walking?','',99);
-  if(!await choose(['Avery','just me'])){P.avery=true;P.kind='possum'}
+  await choose(['pull the knot tight']);$('h').hidden=true;$('by').hidden=true;
+  P.fear='avery';P.avery=false;P.kind=null;
+  if(who<2){P.avery=true;P.kind='possum'}
   else{say('What are you afraid of?','',99);P.fear=['forgotten','left','enough','teeth'][await choose(['being forgotten','being left','not being enough','something with teeth'])];await say('It heard that.','',1.3);say('It wants something small to go with you. What comes when you call?','',99);P.kind=KINDS[await choose(KINDS.map(k=>'a '+k))]}
-  P.last=LAST=(P.avery&&LAST<0?4:(LAST+1+Math.floor(Math.random()*(LAST<0?5:4)))%5);
+  P.last=LAST=(P.auto||P.avery&&LAST<0?4:(LAST+1+Math.floor(Math.random()*(LAST<0?5:4)))%5);
   if(MEM.left&&P.last===3)P.last=LAST=0;if(MEM.drop!=null){P.lie=MEM.drop;keep({drop:null})}
   const F=P.F=FEAR[P.fear];WF.form=F.form;WF.x=WOLF+(F.form==='teeth'?150:110);
   for(;;){say('Now ask the wolf. Be careful how you put it.','',99);if(await choose(['come and eat me','you might eat me']))break;growl(1.4);bang();P.wrapTo=1;await wait(.4);await wolf('All right.');P.wrapTo=0;await say('Not like that.')}
@@ -199,7 +203,7 @@ async function story(){
   say('It takes your hand. What will you call it?','',99);const n=(P.avery?['Snowdrop','Pocket','Moth']:['Pocket','Bramble','Moth']).filter(q=>q!==MEM.left);P.name=P.real=n[await choose(n)];
   hare('I hate it.',1,1.3);await wait(1.3);say(MEET[P.kind]);$('eye').hidden=false;sight(false);P.lock=false;
   await reach(470);bang();say('Something hits the wall, from the other side.');
-  await reach(530);say(TOUCH?'There’s a gap. Tap again to jump.':'There’s a gap. Jump. (Up arrow)','',2);await reach(705);HANDS.push({x:830,y:85,on:0,off:0},{x:930,y:140,on:0,off:0},{x:1030,y:60,on:0,off:0});say(TOUCH?'Hands. Brush them away.':'Hands. Brush them away, or press Enter.','',2.4);
+  await reach(530);say(P.auto?'There’s a gap.':TOUCH?'There’s a gap. Tap again to jump.':'There’s a gap. Jump. (Up arrow)','',2);await reach(705);HANDS.push({x:830,y:85,on:0,off:0},{x:930,y:140,on:0,off:0},{x:1030,y:60,on:0,off:0});say(P.auto?'Hands.':TOUCH?'Hands. Brush them away.':'Hands. Brush them away, or press Enter.','',2.4);
   await reach(850);bang(.8);await reach(960);bang();
   // 1. woven. Take a thing, or do what it says. One hand's for the possum, so you only get to take one
   const missing=async(k,x)=>{HANDS=[60,260,420].map((d,i)=>({x:x+d,y:[80,150,60][i],on:0,off:0}));await reach(x-40);say(GONE[k],'',2);await reach(x+330);hare('That’s fine. It’s probably nothing.',0)};
@@ -362,18 +366,38 @@ const swat=h=>{h.off=T;if(P.grab===h)P.grab=null;ding(5,.08);low(150,.2,.12)},ta
 const pull=i=>{GH.f[i]=T;ding(i*2,.1);P.shake=.35};
 const canTake=()=>IT&&!IT.t&&!IT.far&&(IT.k>=5||IT.k===3||P.carry==null)&&Math.abs(IT.x-P.x)<(IT.k===5?100:240);
 
+
+/* ---------- watching: the road walks itself, the way it went for Avery ---------- */
+const HERS=/^you might|^Snowdrop$|hold the basket$|hide the basket$/;let AT=[null,0];
+function watching(on){P.auto=on;document.body.className=on?'watch':'';$('auto').hidden=!on;keys={};hold=false}
+$('auto').onclick=()=>{watching(false);cv.focus({preventScroll:true})};
+function drive(){
+  keys={};hold=false;const b=[...$('pick').children],t=b[0]&&b[0].textContent;
+  if(t==='walk it again')return watching(false);
+  // long enough to read the line and see which one gets picked
+  if(b.length&&t!==SHUT){const w=b.find(x=>HERS.test(x.textContent))||b[0];if(AT[0]!==w)AT=[w,T+1.6+$('say').textContent.length*.035+(b.length-1)*.6];if(T>AT[1]-.8)w.className='sel';if(T>AT[1])w.click()}
+  const see=!P.lock&&!P.eyeTo&&(P.x>AXE+180&&P.x<DEER-90||P.x>CLOCK+600&&P.x<CLOCK+1200);if(!!P.sight!==see)sight(see);
+  for(const h of HANDS)if(h.on&&!h.off&&T-h.on>.6)swat(h);
+  if(IT&&IT.k===3&&!IT.t){IT.seen=IT.seen||T;if(T-IT.seen>2&&canTake())take()}
+  RIB.forEach((r,i)=>{if(i%4===0&&!r.lit&&P.x>HARE&&Math.abs(r.x-P.x)<20)light(r)});
+  if(P.lock||P.hang||WF.leanTo||P.eyeTo)return;
+  if(IT&&IT.k===0&&!IT.t&&P.x>BASK-60){if(t===SHUT){IT.seen=IT.seen||T;if(T-IT.seen>2.6)take()}return}
+  if(GAPS.some(g=>g.x-P.x<22&&g.x-P.x>-6))jump();
+  if(P.backOk){if(P.x>SKULL-60)P.turnBack=1}else P.turnBack=0;
+  if(AX&&AX.p!=='none'&&!P.pastAx&&AX.x-P.x<150&&AX.x-P.x>40&&!(AX.p==='stuck'&&AX.t<.6))return;
+  keys[P.turnBack?'l':'r']=1}
 /* ---------- moving ---------- */
 let hold=false,ptr=null,keys={},upT=-9;const jump=()=>{if(P.jy<=0&&!P.lock&&!P.hang&&P.y<=0&&!P.grab&&!P.fell){P.vy=P.kind==='hare'?385:345;P.jy=.01;low(190,.12,.18)}};
 const MAP={ArrowRight:'r',KeyD:'r',ArrowLeft:'l',KeyA:'l',ArrowDown:'d',KeyS:'d'};
 const at=e=>{ptr=[e.clientX,e.clientY]};
-const brush=()=>{if(!ptr||P.hang)return;for(const h of HANDS)if(h.on&&!h.off&&near(h,54))swat(h);if(canTake()&&near(IT,46))take();if(P.handOk)GH.f.forEach((f,i)=>!f&&GH.s&&near(GH.s[i],24)&&pull(i));for(const r of RIB)if(!r.lit&&r.sx!=null&&Math.hypot(r.sx-ptr[0],r.sy+14*z-ptr[1])<30*Math.max(z,.9))light(r);
+const brush=()=>{if(!ptr||P.hang||P.auto)return;for(const h of HANDS)if(h.on&&!h.off&&near(h,54))swat(h);if(canTake()&&near(IT,46))take();if(P.handOk)GH.f.forEach((f,i)=>!f&&GH.s&&near(GH.s[i],24)&&pull(i));for(const r of RIB)if(!r.lit&&r.sx!=null&&Math.hypot(r.sx-ptr[0],r.sy+14*z-ptr[1])<30*Math.max(z,.9))light(r);
   if(P.untie&&hold&&WF.kx!=null&&Math.hypot(WF.kx-ptr[0],WF.ky-ptr[1])<62*z)P.touched=true};
 let rung=0;const light=r=>{r.lit=T||.01;if(T-rung<.08)return;rung=T;const n=(P.note||0)%(TUNE.length-1);P.note=n+1;ding(TUNE[n],.1,0,.5);ding(TUNE[n],.035)};
-cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);if(hold||T-upT<.32)jump();hold=true;P.tap=1;P.touch=e.pointerType==='touch';at(e);audio(1);brush()});
+cv.addEventListener('pointerdown',e=>{if(e.button||P.auto)return;cv.setPointerCapture(e.pointerId);if(hold||T-upT<.32)jump();hold=true;P.tap=1;P.touch=e.pointerType==='touch';at(e);audio(1);brush()});
 cv.addEventListener('pointermove',e=>{at(e);brush()});
 for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,()=>{if(hold)upT=T;hold=false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{P.keyed=true;if(e.code==='KeyE'&&!e.repeat){if(!$('eye').hidden)sight(!P.sight);return}const dg=/^Digit([1-9])$/.exec(e.code);if(dg&&$('pick').children[dg[1]-1]){$('pick').children[dg[1]-1].click();return}
+addEventListener('keydown',e=>{P.keyed=true;if(P.auto)return;if(e.code==='KeyE'&&!e.repeat){if(!$('eye').hidden)sight(!P.sight);return}const dg=/^Digit([1-9])$/.exec(e.code);if(dg&&$('pick').children[dg[1]-1]){$('pick').children[dg[1]-1].click();return}
   if(e.target.tagName==='BUTTON'){const b=[...$('pick').children],i=b.indexOf(e.target),d={ArrowRight:1,ArrowLeft:-1}[e.code];if(d&&i>=0){b[(i+d+b.length)%b.length].focus();e.preventDefault()}else if(e.repeat)e.preventDefault();return}
   if(['ArrowUp','KeyW','Space'].includes(e.code)){e.preventDefault();P.tap=1;if(!e.repeat)jump();return}const k=MAP[e.code];if(k){e.preventDefault();const b=$('pick').children;if(k==='d'&&b.length===1&&b[0].textContent.includes('↓')){e.repeat||b[0].click();return}if(k==='d'&&e.repeat&&!keys.d)return;keys[k]=1}
   if(e.code==='Enter'&&!e.repeat){const g=HANDS.filter(h=>h.on&&!h.off)[0];P.tap=1;if(P.untie)P.touched=true;else if(P.handOk){const i=GH.f.indexOf(0);i<0||pull(i)}else if(g)swat(g);else if(canTake())take();else if($('pick').children.length===1)$('pick').firstChild.click();else if($('pick').children.length)$('pick').firstChild.focus();else{const r=RIB.filter(r=>!r.lit&&Math.abs(r.x-P.x)<190).sort((a,b)=>Math.abs(a.x-P.x)-Math.abs(b.x-P.x))[0];r&&!P.hang&&light(r)}}});
@@ -381,7 +405,7 @@ addEventListener('keyup',e=>{const k=MAP[e.code];if(k)keys[k]=0});
 addEventListener('blur',()=>{hold=false;keys={}});
 const ease=(o,k,to,r,dt)=>{o[k]=lerp(o[k],to,1-Math.exp(-dt*r))};
 function update(dt){
-  T+=dt;let dir=0,down=false;
+  T+=dt;if(P.auto)drive();let dir=0,down=false;
   if(hold&&ptr){down=!P.touch&&ptr[1]>Y0+52*z;dir=down?0:ptr[0]<X(P.x)-14?-1:1}
   if(keys.d)down=true;else if(keys.l)dir=-1;else if(keys.r)dir=1;
   ease(P,'eye',P.eyeTo||0,4,dt);ease(P,'wrap',P.wrapTo||0,9,dt);P.shake=Math.max(0,(P.shake||0)-dt*2.2);if(hold)brush();
