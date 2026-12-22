@@ -384,14 +384,13 @@ html body{background:none!important}
 .lens{margin:16px 0 0;padding:12px 0 0 14px;border-left:2px solid var(--wc);animation:ntin 1s both}
 .lens b{display:block;font:italic 17px/1.3 "Fanwood Text",Georgia,serif!important;color:var(--wc)!important}
 #v2 .lens p{margin:3px 0 0}
-body[data-w=pale]{--wc:#d9ccff}body[data-w=dnd]{--wc:#ffb38a}
 #v2svg [data-pale]{transition:opacity .4s}
 .lensask{margin:14px 0 0;font:italic 20px/1.4 "Fanwood Text",Georgia,serif;color:#a79fbb}
 .lensask button{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;color:#d9ccff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6a5e86;cursor:pointer}.lensask button:focus-visible{outline:2px solid #ae90ff}
 .sightm .sgh{margin:8px 10px 2px;font:italic 16px/1.3 "Fanwood Text",Georgia,serif;color:#a79fbb}
 .sightm{max-height:calc(100dvh - 84px);overflow:auto}
 </style>
-<canvas id="under" aria-hidden="true"></canvas>
+<style>.sightm button.see{display:block;font:italic 19px/1.3 "Fanwood Text",Georgia,serif;min-height:44px}</style><canvas id="under" aria-hidden="true"></canvas>
 <section class="band" id="v2">
   <button id="msnd" aria-pressed="false">sound off</button>
   <div class="wrap">
@@ -581,7 +580,7 @@ body[data-w=pale]{--wc:#d9ccff}body[data-w=dnd]{--wc:#ffb38a}
   <p class="fine">The long way round is in <a href="notes.html">the notebook</a>. A fan’s map of the magic in Wildbow’s <a href="https://pactwebserial.wordpress.com/">Pact</a> and <a href="https://palewebserial.wordpress.com/">Pale</a>.</p>
 </section>
 <button class="sightb" id="sightb" aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-controls="sightm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle class="iris" cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span id="sightl">The Sight</span></button>
-<div class="sightm" id="sightm" role="menu" aria-label="Ways of seeing" hidden><p class="sgh">Look through a story</p><button role="menuitemradio" aria-checked="false" data-w="pale"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4 L19 16 H5 Z"/></svg></span><span><b>Pact and Pale</b><small>Others, oaths and karma.</small></span></button><button role="menuitemradio" aria-checked="false" data-w="dnd"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L20.5 7.5 V16.5 L12 21.5 L3.5 16.5 V7.5 Z M12 7 L17 15.5 H7 Z"/></svg></span><span><b>D&amp;D</b><small>Slots, oaths and patrons.</small></span></button><p class="sgh">Look the way they do</p><button role="menuitemradio" aria-checked="false" data-m="threads"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C6 5 18 5 22 12 C18 19 6 19 2 12 Z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Threads</b><small>Everything named, tied together.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="avery"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11 C8 16 10 20.5 12 21.5 C14 20.5 16 16 15 11 Z"/><path d="M9.6 11 L7.4 4.5 M8.5 7.6 L5 6.4 M14.4 11 L16.6 4.5 M15.5 7.6 L19 6.4"/><path d="M10.6 15 h.1 M13.3 15 h.1"/></svg></span><span><b>Avery</b><small>Ties hang like lines. Footprints show.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="verona"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 L6 11 A7 7 0 1 0 18 11 L19 4 L14.6 7.6 L9.4 7.6 Z"/><path d="M9.4 12.6 l1.4 .6 M14.6 12.6 l-1.4 .6 M12 15.4 v1.2 M3 14 l4 .6 M21 14 l-4 .6"/></svg></span><span><b>Verona</b><small>Light reaches further. The rest goes dim.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="lucy"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4 L5.5 13 L12 21 L18.5 13 L20.5 4 L15 9 L9 9 Z"/><path d="M9 13 l1.6 .8 M15 13 l-1.6 .8 M11.2 18.4 h1.6"/></svg></span><span><b>Lucy</b><small>Dark watercolour. One colour stays bright.</small></span></button><button role="menuitemradio" aria-checked="false" data-m="blake"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 C7 14.6 10 18.4 14 16 C17 14.2 19.6 16.2 21 15.4"/><path d="M3 20.4 C7 18 10 21.8 14 19.4 C17 17.6 19.6 19.6 21 18.8"/><circle cx="8" cy="7" r="1.5"/><circle cx="14.5" cy="4.6" r="1.1"/><circle cx="18" cy="9.4" r="1.3"/><circle cx="11.5" cy="10.6" r="1"/></svg></span><span><b>Blake</b><small>Motes that dart away. Weather at ground level.</small></span></button><button role="menuitemradio" aria-checked="true" data-m=""><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C7 16 17 16 21 12 M6 14.5 l-1 2 M12 15.5 v2.2 M18 14.5 l1 2"/></svg></span><span><b>Close the Sight</b><small>Ordinary eyes.</small></span></button></div>
+<div class="sightm" id="sightm" role="menu" aria-label="Ways of seeing" hidden><p class="sgh">Look through a story</p><button role="menuitemradio" aria-checked="false" data-w="pale"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4 L19 16 H5 Z"/></svg></span><span><b>Pact and Pale</b><small>Others, oaths and karma.</small></span></button><button role="menuitemradio" aria-checked="false" data-w="dnd"><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 L20.5 7.5 V16.5 L12 21.5 L3.5 16.5 V7.5 Z M12 7 L17 15.5 H7 Z"/></svg></span><span><b>D&amp;D</b><small>Slots, gods and patrons.</small></span></button><button role="menuitemradio" aria-checked="true" data-w=""><span class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 C7 16 17 16 21 11 M6 14 L4.6 16.4 M12 15 V18 M18 14 L19.4 16.4"/></svg></span><span><b>Close the Sight</b><small>Just the idea.</small></span></button></div>
 <div class="cateyes" aria-hidden="true"><i></i><i></i></div>
 <canvas id="sightc" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1457,20 +1456,21 @@ html,body{background:#16121f!important;color:#efeaf7!important;color-scheme:dark
   };
   const frame=t=>{cx.clearRect(0,0,innerWidth,innerHeight);if(!mode)return;
     if(dirty||++fc>30){els=[...document.querySelectorAll('.gw,.sn.in,#again,.fine a,.stp,h2,.tt,.fnt,.fng,.fgl,.lede,.card h3,.sigil')].map(e=>e.getBoundingClientRect()).filter(b=>b.bottom>0&&b.top<innerHeight&&b.width).slice(0,24);dirty=false;fc=0}
-    DRAW[mode](t);if(!RM)raf=requestAnimationFrame(frame)};
+    (DRAW[mode]||(window.SIGHTS&&SIGHTS[mode])||DRAW.threads)(t,{cx,els,pairs,motes,px,py});if(!RM)raf=requestAnimationFrame(frame)};
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(mode==='avery'&&Math.hypot(px-lx,py-ly)>54){prints.push({x:px,y:py,a:Math.atan2(py-ly,px-lx),l:foot^=1,t:performance.now()});lx=px;ly=py}},{passive:true});
-  const SAY={threads:'Look. Everything is tied to everything.',avery:'The world goes thin. Mind your footprints.',verona:'Everything goes dark but you.',lucy:'The colour runs out. What hurts shows.',blake:'The air is full of them.'},
+  const SAY={avery:'The world goes thin. Mind your footprints.',verona:'Everything goes dark but you.',lucy:'The colour runs out. What hurts shows.',blake:'The air is full of them.'},
     NAME={threads:'Threads',avery:'Avery',verona:'Verona',lucy:'Lucy',blake:'Blake'},seen={};
-  const setSight=(m,ev)=>{mode=m;const b=document.body;b.classList.remove('s-threads','s-avery','s-verona','s-lucy','s-blake');b.classList.toggle('sight',!!m);if(m)b.classList.add('s-'+m);
-    sb.setAttribute('aria-pressed',!!m||!!document.body.dataset.w);sl.textContent=m?'Sight: '+NAME[m]:document.body.dataset.w?sl.textContent:'The Sight';
-    sm.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x.dataset.m===m));
+  const setSight=(m,ev)=>{mode=m;const b=document.body;b.className=b.className.replace(/\bs-\S+/g,'').trim();b.classList.toggle('sight',!!m);if(m)b.classList.add('s-'+m);
+    
+    
     cancelAnimationFrame(raf);prints=[];dirty=true;
     if(m){fit();motes=Array.from({length:RM?0:70},mk);if(RM)frame(0);else{raf=requestAnimationFrame(frame);const r=document.createElement('i');r.className='ripple';const q=sb.getBoundingClientRect();r.style.left=(ev&&ev.clientX||q.left+20)+'px';r.style.top=(ev&&ev.clientY||q.top+20)+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),1200)}
-      if(!seen[m]){seen[m]=1;toast(SAY[m],5200)}}
+      if(!seen[m]){seen[m]=1;SAY[m]&&toast(SAY[m],5200)}}
     else cx.clearRect(0,0,innerWidth,innerHeight)};
-  const menu=o=>{sm.hidden=!o;sb.setAttribute('aria-expanded',o)};
+  window.setSight=setSight;
+  const menu=o=>{if(o)worldMenu();sm.hidden=!o;sb.setAttribute('aria-expanded',o)};
   sb.addEventListener('click',e=>{e.stopPropagation();menu(sm.hidden)});
-  sm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){setSight('');setWorld(document.body.dataset.w===b.dataset.w?null:b.dataset.w)}else{const m=b.dataset.m||'';if(!m)setWorld(null);else if(m!=='threads'&&document.body.dataset.w!=='pale')setWorld('pale',true);setSight(m,e)}menu(false)});
+  sm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.see)seeAs(b.dataset.see,e);else if(b.dataset.w!==undefined&&pickWorld(b.dataset.w||null,e)===false)return;menu(false)});
   document.addEventListener('click',e=>{if(!e.target.closest('#sightm'))menu(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sm.hidden){menu(false);sb.focus()}});
   addEventListener('resize',()=>mode&&fit());
@@ -1787,54 +1787,34 @@ draw();
 }
 </script>
 <script>document.getElementById('again').onclick=()=>{scrollTo(0,0);document.getElementById('ntb').click()}</script>
-<script>
-/* Worlds you can look through. To add one: a name, a line for any card (keys are the cards' data-s), a colour in lens.css and a button in the menu. */
+<style>body.sight #sightc{opacity:.32;animation:settle 6s ease-out}@keyframes settle{0%,45%{opacity:1}100%{opacity:.32}}body[data-w=pale]{--wc:#d9ccff}body[data-w=dnd]{--wc:#ffb38a}body[data-w=dresden]{--wc:#9fc4ff}body[data-w=cosmere]{--wc:#7fe0ff}body[data-w=old]{--wc:#c9e08a}body[data-w=pale] .inw[data-in=pale],body[data-w=dnd] .inw[data-in=dnd],body[data-w=dresden] .inw[data-in=dresden],body[data-w=cosmere] .inw[data-in=cosmere],body[data-w=old] .inw[data-in=old]{display:block;animation:fnin .6s ease-out}</style><script>window.nbArt={}</script><script>
 {
-const WORLDS={
-pale:{name:'Pact and Pale',say:'The names come up out of the dark.',card:{
-  bill:'They call it practice. The people who do it are practitioners.',
-  core:'Spirit is the idea of you. Self is you, now. Soul is the pattern you were made from.',
-  ext:'The tool is an implement. The companion is a familiar. The room is a demesne. You choose each one for life.',
-  axes:'The small ones are spirits, and they’re in everything. The big ones are Others.',
-  quad:'You can only do any of this once you’ve woken up. It costs you every lie you were ever going to tell.',
-  'r-ex':'Push the spirits around and they’ll do it. They’ll also remember who pushed.',
-  'r-st':'Keep your word, and keep it often. The spirits start to lean your way. That’s karma.',
-  'r-xc':'Nobody here can lie, so every deal is exact. Read it twice. A faerie wrote it.',
-  'r-do':'A binder draws the circle and gives the Other its orders. It has years to look for the gap.',
-  fail:'Break your word badly enough and you’re forsworn. After that, nothing holds you up.',
-  time:'Karma can take generations. It doesn’t lose the paperwork.',
-  who:'The Thorburns pass their debt down with the house.',
-  inev:'They’re Incarnations: Death, Time, Conquest. You can meet one.',
-  land:'A place like this is a knot. The high seats belong to judges.'}},
-dnd:{name:'D&D',say:'You look at your character sheet differently.',card:{
-  bill:'A cantrip. It looks free. That’s only because the Weave is paying.',
-  core:'Spell slots come back after a night’s sleep. Exhaustion takes longer. Ask too much of a Wish, and you may never cast it again.',
-  ext:'A focus. A familiar. A tower with your name on the door.',
-  axes:'The Weave is the crowd. A god or a patron is the one.',
-  quad:'Your class is mostly which of these you picked.',
-  'r-ex':'Wizards. And the defilers of Dark Sun, who leave ash where they stood.',
-  'r-st':'Druids, rangers, paladins. Break the oath and the power goes with it.',
-  'r-xc':'Warlocks and clerics. The pact is on the sheet. The bill usually isn’t.',
-  'r-do':'There’s no class for this. There’s a magic circle, Planar Binding, and something counting the days.',
-  fail:'The oathbreaker. The warlock whose patron calls. The wizard with no slots left and one more door.',
-  time:'Slots are paid tonight. Oaths are paid daily. Pacts are paid when your DM remembers.',
-  who:'The villager. It’s nearly always the villager.',
-  inev:'Raising the dead has a price in diamonds. It still isn’t a trade. The soul has to want to come.',
-  land:'Wild magic, holy ground, and a lair that fights for its owner.'}}};
-const KEY='who-pays',mem=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
-const say=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4200)};
-window.setWorld=(w,quiet)=>{const W=WORLDS[w];if(W)document.body.dataset.w=w;else delete document.body.dataset.w;
-  document.querySelectorAll('.lens').forEach(e=>e.remove());
-  if(W)document.querySelectorAll('.v2p').forEach(p=>{const t=W.card[p.dataset.s];if(!t)return;const d=document.createElement('div'),b=document.createElement('b'),q=document.createElement('p');d.className='lens';b.textContent='In '+W.name;q.textContent=t;d.append(b,q);p.querySelector('.card').append(d)});
-  document.querySelectorAll('[data-pale]').forEach(e=>{e.dataset.plain??=e.textContent;e.textContent=w==='pale'?e.dataset.pale:e.dataset.plain});
-  document.querySelectorAll('#sightm [data-w]').forEach(b=>b.setAttribute('aria-checked',b.dataset.w===w));
-  document.querySelector('#sightm [data-m=""]')?.setAttribute('aria-checked',!W&&!document.body.classList.contains('sight'));
-  if(!document.body.classList.contains('sight')){document.getElementById('sightl').textContent=W?'Sight: '+W.name:'The Sight';document.getElementById('sightb').setAttribute('aria-pressed',!!W)}
-  document.getElementById('lensask').hidden=!!W;
-  if(!quiet){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(mem(),{world:W?w:null})))}catch(e){}document.dispatchEvent(new CustomEvent('world',{detail:W?w:null}));if(W)say(W.say)}};
-document.getElementById('lensbtn').onclick=e=>{e.stopPropagation();document.getElementById('sightb').click();document.querySelector('#sightm button').focus()};
-setWorld(mem().world,true);
+const W={"pale": ["Pact and Pale", "", "#d9ccff"], "dnd": ["D&D", "You look at your character sheet differently.", "#ffb38a"]},CARDS={"pale": {"bill": "They call it practice. The people who do it are practitioners.", "core": "Spirit is the idea of you. Self is you, now. Soul is the pattern you were made from.", "ext": "The tool is an implement. The companion is a familiar. The room is a demesne. You choose each one for life.", "axes": "The small ones are spirits, and they’re in everything. The big ones are Others.", "quad": "You can only do any of this once you’ve woken up. It costs you every lie you were ever going to tell.", "r-ex": "Push the spirits around and they’ll do it. They’ll also remember who pushed.", "r-st": "Keep your word, and keep it often. The spirits start to lean your way. That’s karma.", "r-xc": "Nobody here can lie, so every deal is exact. Read it twice. A faerie wrote it.", "r-do": "A binder draws the circle and gives the Other its orders. It has years to look for the gap.", "fail": "Break your word badly enough and you’re forsworn. After that, nothing holds you up.", "time": "Karma can take generations. It doesn’t lose the paperwork.", "who": "The Thorburns pass their debt down with the house.", "inev": "They’re Incarnations: Death, Time, Conquest. You can meet one.", "land": "A place like this is a knot. The high seats belong to judges."}, "dnd": {"bill": "A cantrip. It looks free. That’s only because the Weave is paying.", "core": "Spell slots come back after a night’s sleep. Exhaustion takes longer. Ask too much of a Wish, and you may never cast it again.", "ext": "A focus. A familiar. A tower with your name on the door.", "axes": "The Weave is the crowd. A god or a patron is the one.", "quad": "Your class is mostly which of these you picked.", "r-ex": "Wizards. And the defilers of Dark Sun, who leave ash where they stood.", "r-st": "Druids, rangers, paladins. Break the oath and the power goes with it.", "r-xc": "Warlocks and clerics. The pact is on the sheet. The bill usually isn’t.", "r-do": "There’s no class for this. There’s a magic circle, Planar Binding, and something counting the days.", "fail": "The oathbreaker. The warlock whose patron calls. The wizard with no slots left and one more door.", "time": "Slots are paid tonight. Oaths are paid daily. Pacts are paid when your DM remembers.", "who": "The villager. It’s nearly always the villager.", "inev": "Raising the dead has a price in diamonds. It still isn’t a trade. The soul has to want to come.", "land": "Wild magic, holy ground, and a lair that fights for its owner."}},LABELS={},KEY='who-pays',$=s=>document.querySelector(s),b=document.body;
+const mem=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},keep=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(mem(),o)))}catch(e){}};
+const say=t=>{if(!t)return;const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4200)};
+window.SIGHTS=window.SIGHTS||{};
+// how you see, in Pale, is who you are. The walk decides it. If you haven't walked, one question does
+const mine=()=>{const m=mem();if(m.see)return m.see;if(m.a&&m.b)return m.a==='ask'?(m.b==='ask'?'avery':'lucy'):(m.b==='ask'?'verona':'blake');return ''};
+const ASK='<p class="sgh">You walk into a room. What do you see first?</p>'+[['avery','The way out.'],['verona','The strange thing in the corner.'],['lucy','Who’s being unkind.'],['blake','Who isn’t here.']].map(([k,t])=>`<button role="menuitem" data-see="${k}" class="see">${t}</button>`).join('');
+let menu0='';
+window.worldMenu=()=>{const sm=$('#sightm');menu0=menu0||sm.innerHTML;sm.innerHTML=menu0+(b.dataset.w==='pale'?'<button role="menuitem" class="see" data-w="again">Look again, differently</button>':'');marks()};
+const marks=()=>document.querySelectorAll('#sightm [data-w]').forEach(x=>x.getAttribute('role')==='menuitemradio'&&x.setAttribute('aria-checked',x.dataset.w===(b.dataset.w||'')));
+const ask=()=>{const sm=$('#sightm');sm.innerHTML=ASK;sm.hidden=false;$('#sightb').setAttribute('aria-expanded',true);sm.querySelector('button').focus()};
+window.pickWorld=(w,e)=>{if(w==='again'||(w==='pale'&&!mine())){e.stopPropagation();ask();return false}setWorld(w,false,e)};
+window.seeAs=(k,e)=>{keep({see:k});setWorld('pale',false,e)};
+document.addEventListener('walked',()=>setTimeout(()=>{const m=mem();if(m.a&&m.b){keep({see:''});if(b.dataset.w==='pale')setWorld('pale',true)}}));
+window.setWorld=(w,quiet,e)=>{const X=W[w];if(X)b.dataset.w=w;else delete b.dataset.w;
+  setSight(X?(w==='pale'?mine()||'avery':SIGHTS[w]?w:'threads'):'',e);marks();
+  document.querySelectorAll('.lens').forEach(n=>n.remove());
+  if(X)document.querySelectorAll('.v2p').forEach(p=>{const t=(CARDS[w]||{})[p.dataset.s],c=p.querySelector('.card');if(!t||!$('#lensask'))return;const d=document.createElement('div'),h=document.createElement('b'),q=document.createElement('p');d.className='lens';h.textContent=w==='old'?'In the old stories':'In '+X[0];q.textContent=t;d.append(h,q);c.append(d)});
+  document.querySelectorAll('[data-pale]').forEach(n=>{n.dataset.plain??=n.textContent;n.textContent=w==='pale'?n.dataset.pale:(LABELS[w]||{})[n.dataset.plain]||n.dataset.plain});
+  document.querySelectorAll('.seeb [data-w]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.w===w));
+  $('#sightl').textContent=X?X[0]:'The Sight';$('#sightb').setAttribute('aria-pressed',!!X);const la=$('#lensask');if(la)la.hidden=!!X;
+  document.dispatchEvent(new CustomEvent('world',{detail:X?w:null}));if(!quiet){keep({world:X?w:null});if(X)say(X[1])}};
+document.addEventListener('click',e=>{const t=e.target.closest('.seeb [data-w]');if(!t)return;const w=b.dataset.w===t.dataset.w?null:t.dataset.w;if(w==='pale'&&!mine())keep({see:'avery'});const y=t.getBoundingClientRect().top;setWorld(w,false,e);scrollBy({top:t.getBoundingClientRect().top-y,behavior:'instant'})});
+window.worldStart=()=>{const l=$('#lensbtn');if(l)l.onclick=e=>{e.stopPropagation();$('#sightb').click();$('#sightm button').focus()};setWorld(mem().world,true)};
 }
 </script>
+<script>worldStart()</script>
 </body>
 </html>
