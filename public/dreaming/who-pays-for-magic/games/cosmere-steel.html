@@ -5,7 +5,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#110e18;color:#efeaf7;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;color-scheme:dark}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #say{position:fixed;left:50%;top:max(64px,9vh);transform:translateX(-50%);width:min(90vw,640px);margin:0;text-align:center;font:italic clamp(22px,3vw,28px)/1.35 "Fanwood Text",Georgia,serif;pointer-events:none;text-shadow:0 1px 12px #000,0 0 4px #000;transition:opacity .7s;text-wrap:balance}
-#top{position:fixed;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;align-items:center;z-index:3;color:#b9aed2;pointer-events:none}
+#top{position:fixed;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;align-items:center;z-index:5;color:#b9aed2;pointer-events:none}
 #top>*{pointer-events:auto;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;background:none;border:0;color:#b9aed2;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;text-decoration:none}
 #cover{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px;padding:24px;background:rgba(12,9,18,.72);z-index:4}#cover[hidden]{display:none}
 #cover h1{font:700 clamp(27px,6vw,40px)/1.15 Cinzel,serif;color:#ffc98a;margin:0;max-width:22ch;text-wrap:balance}#cover p{margin:0;max-width:44ch}#cover .q{color:#b9aed2}
@@ -13,6 +13,7 @@
 .b{min-height:48px;padding:8px 22px;border-radius:99px;border:1px solid #7fe0ff;background:#1a1524;color:#7fe0ff;font:600 17px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer}.b:hover{background:#2a2340}.b:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid #ae90ff;outline-offset:3px}#cv:focus-visible{outline:0}
 .door{display:inline-flex;align-items:center;gap:10px;border-color:#ffc98a;color:#ffc98a;box-shadow:0 0 26px #ffc98a40}
+#cover.in{align-content:start;padding-top:max(62px,9vh);background:linear-gradient(#0c0912b3,#0c091200 60%)}#cover.in h1,#cover.in em{text-shadow:0 0 12px #0c0912,0 0 4px #0c0912}
 </style><style>.wv{flex:1 0 100%;width:100%;max-width:620px;box-sizing:border-box;margin:12px auto 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:center;text-align:center;position:relative;font:italic 18px/1.3 "Fanwood Text",Georgia,serif;color:#d3cbe2;text-shadow:0 0 12px #07060d,0 0 5px #07060d,0 0 3px #07060d,0 1px 2px #07060d;animation:wvi 1.4s .9s both}
 .wv svg{margin:0;max-width:none;position:absolute;left:0;top:0;width:100%;height:12px;fill:none;stroke:#ffc98a;stroke-width:1.3;animation:wvd 2.4s .3s ease-in-out both}.wv a{pointer-events:auto;color:#ffe0b8;min-height:44px;display:inline-flex;align-items:center;font:inherit;text-decoration:underline;text-decoration-color:#ffc98a88;text-underline-offset:4px}.wv a:hover{color:#ffc98a}
 .wv a:focus-visible,.wv-out:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}@keyframes wvi{from{color:transparent}}@keyframes wvd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}#say .wv,#ev .wv{margin:20px 0 0;justify-content:flex-start;text-align:left}@media(max-width:560px){.wv span{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.wv,.wv svg{animation:none}}
@@ -75,6 +76,7 @@ const step=dt=>{
  P.v=Math.hypot(P.vx,P.vy);
  if(P.x>at(3).x)once('a','The heavy things stay where they are. So it’s you that goes.',5200);
  if(P.y>GY-60&&P.x>at(2).x)once('st','You’re in the street. It’s all right. There’s a coin in your pocket, and there’s a lamp.',5200);
+ if(P.wall&&P.v<30)once('w','That’s a wall. Keep holding, and it’ll walk you up.',4200);
  if(P.x>at(7).x)once('b','You can only push. Nobody’s ever shown you how to do the other one.',5200);
  if(P.x>at(11).x)once('c','There’s a light on, over there. That’s hers.',5200);
  if(!calm&&P.on&&P.x>home.x+20&&P.y<home.y){calm=1;tgt=null;run=false;arrive()}
@@ -86,7 +88,7 @@ const line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
 const stars=Array.from({length:90},(_,i)=>[rnd(i),rnd(i+200)*.6,rnd(i+400)]);
 const draw=()=>{g.setTransform(D,0,0,D,0,0);const k=g.createLinearGradient(0,0,0,H);k.addColorStop(0,'#0d0b16');k.addColorStop(1,'#2a2140');g.fillStyle=k;g.fillRect(0,0,W,H);
  for(const s of stars){g.fillStyle=`rgba(239,234,247,${.15+s[2]*.45})`;g.fillRect(s[0]*W,s[1]*H,1.6,1.6)}
- g.fillStyle='#e9e0f5';g.globalAlpha=.9;g.beginPath();g.arc(W*.8,H*(W<600?.31:.2),26*Math.max(Z,.7),0,TAU);g.fill();g.globalAlpha=1;
+ g.fillStyle='#e9e0f5';g.globalAlpha=.9;g.beginPath();g.arc(W*.8,H*(W<600?.42:.2),26*Math.max(Z,.7),0,TAU);g.fill();g.globalAlpha=1;
  const O=(par)=>{g.setTransform(D*Z,0,0,D*Z,D*(W/2-cam.x*Z*par),D*(H*.56-cam.y*Z*lp(.6,1,par)))};
  O(.4);for(let i=-6;i<34;i++){const X=i*150+rnd(i+90)*60,h=280+rnd(i+31)*260;g.fillStyle='#1c1730';g.fillRect(X,720-h,118,1400);g.beginPath();g.moveTo(X-6,720-h);g.lineTo(X+59,720-h-50-rnd(i)*40);g.lineTo(X+124,720-h);g.fill()}
  O(1);const x0=cam.x-W/2/Z-60,x1=cam.x+W/2/Z+60;
@@ -120,5 +122,5 @@ const draw=()=>{g.setTransform(D,0,0,D,0,0);const k=g.createLinearGradient(0,0,0
 const tick=t=>{const dt=Math.min(.034,(t-last)/1000||0);last=t;T+=dt;if(run){step(dt/2);if(run)step(dt/2)}if(walk&&P.x<home.x+home.w-122)P.x=Math.min(home.x+home.w-122,P.x+dt*70),P.vx=70,P.on=true,P.vy=0,P.y=home.y-15;else if(!run)P.vx*=.8,P.vy=0;const e=RM?1:1-Math.exp(-dt*5);cam.x=lp(cam.x,P.x+W*.1/Z+(RM?0:P.vx*.14),e);cam.y=lp(cam.y,Math.min(P.y-30,GY-190),e);draw();requestAnimationFrame(tick)};
 window.__c=()=>({x:cam.x,y:cam.y,z:Z});Object.defineProperty(window,'__t',{get:()=>({P,used,run,calm,home,tgt})});
 requestAnimationFrame(tick);
-cover('Only pushing',['<p><em>There’s a blue line from you to every bit of metal in town. You can push on any of them. That’s all you can do.</em></p>','<p>Press and hold, down and behind you. No metal there? You’ll throw a coin, and push off that. If you hit a wall, keep holding.</p>','<p class="q">Keyboard: hold Space and the right arrow. You can’t lose.</p>'],'Off the roof',()=>{run=true;cv.focus();say('Hold down just behind you.',3500)});
+$('#cover').className='in';cover('Only pushing',['<p><em>There’s a blue line from you to every bit of metal in town. All you can do is push.</em></p>'],'Off the roof',()=>{$('#cover').className='';run=true;cv.focus();say(matchMedia('(pointer:coarse)').matches?'Press and hold, down and behind you.':'Press and hold, down and behind you. Or hold Space and the right arrow.',5200)});
 </script></body></html>
