@@ -1286,6 +1286,7 @@ html.walking{overflow:hidden}
 .ntgo button:focus-visible,#night>button:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
 .ntgo a{color:#cfc7de;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration-color:#6a5e86}
 #walked{max-width:64ch;margin:18px 0 0;padding:14px 18px;border-left:2px solid #ffb25c;color:#d8d1e6;font:italic 21px/1.45 "Fanwood Text",Georgia,serif}
+#walked .vs{display:block}#walked .vs+.vs{margin-top:15px}#walked small{display:block;font-size:16px;font-style:normal;margin-top:1px}
 #walked[hidden]{display:none}#walked:focus{outline:none}#walked b{font-weight:400}
 @media(max-width:620px){.ntgo{gap:4px 18px}}
 </style>
@@ -1625,9 +1626,15 @@ function start(){init();live=true;held=false;go('walk');box.classList.add('go');
 function leave(){const done=P.mode==='end',a=P.A,b=P.B,{freed,snuff,price,lamps:{length:n}}=P;ptr=null;live=false;held=false;box.classList.remove('go');document.documentElement.classList.remove('walking');outside().forEach(n=>n.inert=false);cv.removeAttribute('tabindex');cv.setAttribute('aria-label','A small figure with a lantern on a dark road, under a few stars.');hush();clearTimeout(sayTimer);if(A)A.suspend();init();size();
   if(!done){$('ntb').focus();return}
   const w=(col,s)=>`<b style="color:${col}">${s}</b>`;
-  $('walked').innerHTML=(a==='take'?`You took the lights in the field, and they went out. That is ${w('#3fc6c9','extraction')}.`:`You asked the field, and a few came along. That is ${w('#62d08f','stewardship')}.`)+' '+
-    (b==='take'?`You tied a knot around the one on the hill${freed?', and then you undid it':''}. That is ${w('#ff6f86','domination')}${freed?', and almost nobody does the second part':''}.`:`You gave the one on the hill ${({name:'your name',memory:'a good memory',day:'a warm day'})[price]||'what it asked for'}. That is ${w('#ae90ff','exchange')}.`)+
-    ` Where there was nobody else, it burned you${snuff?', until you put it out':''}. Then someone came back for you and asked for nothing${n?`, and you left ${n===1?'a light':n+' lights'} for whoever is next`:''}. That part isn’t on the chart.`;
+  const N1=',one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve,thirteen,fourteen,fifteen,sixteen,seventeen,eighteen,nineteen'.split(','),N10=',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+  const num=k=>(k>99?'a hundred':k<20?N1[k]:N10[k/10|0]+(k%10?'-'+N1[k%10]:''))+(k===1?' light':' lights');
+  const V1=a==='take'?['You took from the field for a little more light,','and left it behind you as dark as the night.','#3fc6c9','Extraction']:['You asked in the field for a little more light,','and some of it followed you into the night.','#62d08f','Stewardship'];
+  const V2=b==='take'?(freed?['You tied up the one that lives on the hill,','then you let go of it. Everything went still.']:['You tied up the one that lives on the hill.','It pulled, and it pulled, and it’s pulling there still.']).concat('#ff6f86','Domination'):
+    ({name:['You gave up your name to the one on the hill.','It says it some evenings. It’s saying it still.'],day:['You gave a warm day to the one on the hill.','It’s summer up there now. You carry the chill.']}[price]||['You gave up a memory, there on the hill.','You couldn’t say which one. It’s missing there still.']).concat('#ae90ff','Exchange');
+  const V3=['Then there was no one. It burned you instead,',snuff?'so you put it out, and walked blind up ahead.':'right down to the wick, with the dark up ahead.'];
+  const V4=['And somebody came back, and lit you again,','and asked you for nothing. Not now, and not then.'];
+  const V5=n?[`You left ${num(n)} for the next one to find.`,'It isn’t on the chart. It isn’t that kind.']:['There isn’t a chart for a thing of that kind.','Somebody just didn’t leave you behind.'];
+  $('walked').innerHTML=[V1,V2,V3,V4,V5].map(([x,y,col,nm])=>`<span class="vs">${x}<br>${y}${nm?`<small style="color:${col}">${nm}</small>`:''}</span>`).join(' ');
   document.querySelectorAll('.wlk').forEach(n=>n.hidden=![a==='take'?'ex':'st',b==='take'?'do':'xc'].includes(n.dataset.q));
   $('walked').hidden=false;window.jpDrift&&jpDrift('walk',(a==='take'?8:0)+(b==='take'&&!freed?12:0));
   $('v2').scrollIntoView({behavior:'instant'});$('walked').focus({preventScroll:true})}
