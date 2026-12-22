@@ -74,11 +74,11 @@ const tone=(s,get)=>{const i=Math.min(1,Math.floor(s));return mix(get(LOOK[i]),g
 
 // what the wolf is made of. Avery's is the old woman; anyone else gets asked
 const FEAR={
-  avery:{form:'woman',dark:'Nobody’s noticed you’re gone, Avery.',truth:'They had four others to look after. You were the easy one to forget.',run:'They’ll start looking tomorrow. After lunch.',greet:'Come closer, dear. I can’t see you from there.',lean:'You smell like someone nobody’s looking for.',flinch:'Stand up straight.',waited:'I had a road of my own, when I was your size.',after:'She’s so much smaller than she was.'},
-  forgotten:{form:'blank',dark:'What was your name again?',truth:'They do mean to call. They think of it less every year.',run:'Nobody’s noticed that you’re gone.',greet:'Have we met?',lean:'No. I’d have remembered.',flinch:'And there, I’ve lost you again.',waited:'Somebody knew my name once. I’ve been trying to think of it.',after:'There’s a face under there. It’s a nice one.'},
-  left:{form:'coat',dark:'I’m going now. Don’t get up.',truth:'They’d already packed when you asked.',run:'You were always going to do this part alone.',greet:'I can’t stay long.',lean:'I don’t turn round. It’s easier if you don’t look at people.',flinch:'That’s right. Off you go.',waited:'I only left because I thought they’d go first.',after:'It turns round.'},
-  enough:{form:'you',dark:'You’re doing it wrong.',truth:'You did try. That was your best.',run:'Somebody else would have got this right.',greet:'Is that all you’ve brought?',lean:'I know exactly what you could have been.',flinch:'I knew you’d do that.',waited:'I got all of it right, you know. Nobody came.',after:'It’s only you. It looks tired.'},
-  teeth:{form:'teeth',dark:'It’s right in front of you.',truth:'It’s been hungry since you tied the first knot.',run:'It only has to be lucky once.',greet:'You did ask.',lean:'You said I might. I’ve been thinking about that.',flinch:'There it is.',waited:'I was only ever hungry. Nobody asked what for.',after:'It puts its chin on the ground.'}};
+  avery:{form:'woman',dark:'Nobody’s noticed you’re gone, Avery.',truth:'They had four others to look after. You were the easy one to forget.',run:'They’ll start looking tomorrow. After lunch.',greet:'Come closer, dear. I can’t see you from there.',lean:'You smell like someone nobody’s looking for.',flinch:'Stand up straight.'},
+  forgotten:{form:'blank',dark:'What was your name again?',truth:'They do mean to call. They think of it less every year.',run:'Nobody’s noticed that you’re gone.',greet:'Have we met?',lean:'No. I’d have remembered.',flinch:'And there, I’ve lost you again.'},
+  left:{form:'coat',dark:'I’m going now. Don’t get up.',truth:'They’d already packed when you asked.',run:'You were always going to do this part alone.',greet:'I can’t stay long.',lean:'I don’t turn round. It’s easier if you don’t look at people.',flinch:'That’s right. Off you go.'},
+  enough:{form:'you',dark:'You’re doing it wrong.',truth:'You did try. That was your best.',run:'Somebody else would have got this right.',greet:'Is that all you’ve brought?',lean:'I know exactly what you could have been.',flinch:'I knew you’d do that.'},
+  teeth:{form:'teeth',dark:'It’s right in front of you.',truth:'It’s been hungry since you tied the first knot.',run:'It only has to be lucky once.',greet:'You did ask.',lean:'You said I might. I’ve been thinking about that.',flinch:'There it is.'}};
 // every line, for the ones who aren't a possum. The hare never speaks. The crow never lies, and leaves out the part that matters. The mouse tells you everything, if you stand still
 const KI={hare:0,crow:1,mouse:2},SAYS={
 'Go away.':['It stamps its foot.','I saw you fall. You screamed.','Hello.'],
@@ -133,7 +133,6 @@ const KI={hare:0,crow:1,mouse:2},SAYS={
 'It’s not even close.':['It’s breathing very hard.','It’s closer than it was.','It’s right there.'],
 'Don’t follow the deer!':['It points at the deer.','There’s a deer.','Follow the deer.'],
 'Don’t give it me. Please.':['It steps in front of you.','It’ll let you go, if it has me.','Take me instead.'],
-'I’m leaving, the first chance I get.':['It falls asleep on your foot.','I’m staying. I haven’t said how long.','I’m never leaving.'],
 'Look down. It’s lovely.':['It lifts your chin up.','There’s a lot down there.','Don’t look down.'],
 'Let’s go back.':['It won’t budge.','There isn’t a back.','Not that way.']},
   KINDS=['possum','hare','crow','mouse'],
@@ -188,7 +187,7 @@ async function story(){
   P.fear='avery';P.avery=false;P.kind=null;say('Who’s walking?','',99);
   if(!await choose(['Avery','just me'])){P.avery=true;P.kind='possum'}
   else{say('What are you afraid of?','',99);P.fear=['forgotten','left','enough','teeth'][await choose(['being forgotten','being left','not being enough','something with teeth'])];await say('It heard that.','',1.3);say('It wants something small to go with you. What comes when you call?','',99);P.kind=KINDS[await choose(KINDS.map(k=>'a '+k))]}
-  P.last=LAST=(LAST+1+Math.floor(Math.random()*(LAST<0?5:4)))%5;
+  P.last=LAST=(P.avery&&LAST<0?4:(LAST+1+Math.floor(Math.random()*(LAST<0?5:4)))%5);
   if(MEM.left&&P.last===3)P.last=LAST=0;if(MEM.drop!=null){P.lie=MEM.drop;keep({drop:null})}
   const F=P.F=FEAR[P.fear];WF.form=F.form;WF.x=WOLF+(F.form==='teeth'?150:110);
   for(;;){say('Now ask the wolf. Be careful how you put it.','',99);if(await choose(['come and eat me','you might eat me']))break;growl(1.4);bang();P.wrapTo=1;await wait(.4);await wolf('All right.');P.wrapTo=0;await say('Not like that.')}
@@ -235,8 +234,8 @@ async function story(){
   else{await deer(WHITE[P.kind]);await deer(F.truth);await deer('Leave it here, and take me.');hare('You should. I won’t mind.',0);await wait(1.5)}
   if(P.last===3){await deer('There ought to be a coin here. It’s gone on ahead.');WP.want=0;hare('What a shame.',1)}else{
   await(L?old(2):deer('Then buy me out. There’s a coin by your foot. Please.'));
-  let c;if(P.carry!=null){hush();c=await choose(['drop the '+WHAT[P.carry]+' for the coin','leave the coin'])?2:0;if(!c){keep({drop:P.carry});P.carry=null}}
-  if(!c){IT={k:3,x:P.x+64,y:16,t:0};hare('There’s no coin.',.3,99);await until(()=>IT?.t);hush();c=await choose(['give it to '+(L||'the other one'),'keep it for the wolf'])}
+  let c;if(P.carry!=null){hush();const hid=P.avery&&P.carry===0;c=[0,2,3][await choose(['drop the '+WHAT[P.carry]+' for the coin','leave the coin',...hid?['let '+P.real+' hold the basket']:[]])];if(!c){keep({drop:P.carry});P.carry=null}}
+  if(!c||c===3){IT={k:3,x:P.x+64,y:16,t:0};hare('There’s no coin.',.3,99);await until(()=>IT?.t);hush();c=c===3?await choose(['give it to '+(L||'the other one')]):await choose(['give it to '+(L||'the other one'),'keep it for the wolf'])}
   if(c===1){P.carry=3;P.took=1;L?old(4):deer('Please.');WP.want=0;await wait(1.3);hare('That was kind.',.3)}
   else if(c===2){if(L)await old(4);WP.want=0;await say('The road takes its own price. You had a name for the '+P.kind+'.');P.name='It';hare('I don’t care.',0)}
   else if(L){P.coin=true;await old(3);WP.go=T;keep({left:null});[0,2,4].forEach((n,i)=>ding(n,.08,i*.2));await say(L+' climbs down, and goes home.');WP.want=0;hare('I’m not crying.',1)}
@@ -263,15 +262,15 @@ async function story(){
   await reach(WOLF-70);P.lock=true;WF.want=1;growl();P.gone=-1e4;await wait(1.5);
   await wolf(F.greet);
   // it comes right up to you. Moving is the only wrong answer
-  for(;;){WF.leanTo=1;growl(1.4);const s0=T;let bad=0;say('Don’t move.','',1);wait(1.1).then(()=>bad||wolf(F.lean));await until(()=>{if(T>s0+.9&&(hold||keys.l||keys.r||keys.d))bad=1;return bad||T>s0+4.2});if(!bad)break;bang(1.3);P.shutTo=1;await wolf(F.flinch);P.shutTo=0;await until(()=>!(hold||keys.l||keys.r||keys.d))}
-  WF.leanTo=0;await wait(.5);await wolf('There are two of you. One goes on. One stays with me.');
+  await still(F.lean);await wolf('There are two of you. One goes on. One stays with me.');
   P.mod=P.last;P.talk=true;$('rules').children[P.last].className='now';if(P.last!==1)IT={k:P.last,x:WOLF+32,y:20,t:0,far:1};await say(NEAR[P.last]);
-  {const k=P.carry,n='the '+WHAT[P.last],o=k!=null?['bargain with the '+WHAT[k],'drop it, and take '+n]:[...P.took?[]:['run for the bare branch'],'take '+n,'bargain with nothing'];
+  {const k=P.carry,n='the '+WHAT[P.last],o=k!=null?[...P.avery&&k===0?['let '+P.real+' hide the basket']:[],'bargain with the '+WHAT[k],'drop it, and take '+n]:[...P.took?[]:['run for the bare branch'],'take '+n,'bargain with nothing'];
     say(k!=null?'You can only bring it one thing.':P.took?'Your hands are empty now, but they weren’t the whole way. Every branch here has a ribbon.':'You never picked anything up. Past the wolf, there’s one branch with no ribbon.','',99);
     const v=o[await choose(o)];if(v.startsWith('run')){await say('You go under its arm, and snap the branch off.','',1.5);bang();P.talk=false;return detour(me)}
+    if(v.includes(' hide '))return held(me);
     if(v.includes('take ')){if(P.carry!=null)keep({drop:P.carry});P.carry=P.last;P.mod=null;IT={k:P.last,x:WOLF+32,y:P.last===1?160:20,t:T,far:1};ding(6,.1);ding(9,.1,.12);await say('You’re holding '+n+'. It can’t use it on you now.')}}
   await wolf('What did you bring me?');if(P.carry==null){await say('Nothing.');await wolf('Then that’s what you get.')}else await bargain();
-  P.mod=null;P.talk=false;
+  const mod=P.mod;P.mod=null;P.talk=false;
   HR.held=false;HR.goal=WF.x-62;await hare('I want to stay.',0);await wolf('Then the road is yours.');
   hare('Don’t come back for me.',0);await wait(1.6);
   P.free=true;P.freeT=T;P.lock=false;$('rules').className='';say('The way out is right there.','',2);if(P.dk!=null&&P.gift)wait(2.1).then(()=>P.turned||P.x>OUT-30||(P.sight?owes():say('Something’s different. Open your Sight.'+(TOUCH?'':' (E)'),'',2.6)));
@@ -281,20 +280,39 @@ async function story(){
   for(;;){P.eyeTo=1;GH={y:560,f:[0,0,0,0,0],t:T};bang();say('The top comes off the world.','',1.3);await until(()=>GH.y<=120);GH.got=true;P.handOk=true;
     await wait(.35);hare('This is perfect! Don’t help!',0,2.4);const h=until(()=>GH.f.every(f=>f)||GH.y>430);wait(1.3).then(()=>GH&&!GH.f.every(f=>f)&&say('Pull its fingers off.','',4));await h;P.handOk=false;if(GH.f.every(f=>f))break;P.wrapTo=1;await wait(.6);HR.y=0;GH=null;P.wrapTo=0;hare('I had a lovely time.',.2);await wait(.8)}
   GH.away=true;GH.got=false;bang(.8);P.eyeTo=0;await until(()=>!HR.y);await wolf('That wasn’t one of mine.');GH=null;
-  await wolf('You came back. Nobody comes back.');await hare('I knew you wouldn’t.',1);WF.bow=1;
-  await wolf(F.waited);
-  P.untie=true;say('There’s a ribbon round its neck. It’s very old.','',99);
-  await Promise.race([until(()=>P.touched),wait(3).then(()=>P.touched||choose(['untie it']))]);
-  clear();P.untie=false;WF.freeTo=1;lull(1);await wait(1.6);
-  await wolf('Oh.');P.dawnTo=1;WF.lieTo=1;await wait(2.6);await wolf('Is it morning?');await say(F.after);
-  HR.held=true;HR.goal=null;await until(()=>Math.abs(HR.x-P.x)<60);
   if(P.leftNow){P.leftNow=0;keep({left:null})}
-  if(P.name!==P.real){await hare('My name isn’t '+P.real+'.',1);P.name=P.real}
+  HR.goal=null;HR.held=true;P.turned=P.free=false;P.fly=0;await wolf('You came back. Nobody comes back.');await hare('I knew you wouldn’t.',1);
+  await wolf('Then I’ll have you both.');growl(1.6);say('The hand left a hole in the trees.','',99);await choose(['run, and don’t let go']);P.mod=mod;P.torn=true;return detour(me)}
+async function still(line,secs=4.2){
+  for(;;){WF.leanTo=1;growl(1.4);const s0=T;let bad=0;say('Don’t move.','',1);wait(1.1).then(()=>bad||wolf(line));await until(()=>{if(T>s0+.9&&(hold||keys.l||keys.r||keys.d))bad=1;return bad||T>s0+secs});if(!bad)break;const was=P.shutTo||0;bang(1.3);P.shutTo=1;await wolf(P.F.flinch);P.shutTo=was;await until(()=>!(hold||keys.l||keys.r||keys.d))}
+  WF.leanTo=0;await wait(.5)}
+// out, together
+async function home(me){
+  P.dawnTo=1;lull(1);if(P.name!==P.real){await hare('My name isn’t '+P.real+'.',1);P.name=P.real}
   await hare('I hate you.',1);await say(P.name+' says it into your coat, and doesn’t let go.');
-  WF.lieTo=0;WF.with=true;P.lock=false;P.home=true;say('All of you, then.','',3);
-  await reach(OUT);P.lock=true;P.all=true;RIB.forEach((r,i)=>setTimeout(()=>{if(run===me)r.lit=r.lit||T},i*25));
+  P.all=true;RIB.forEach((r,i)=>setTimeout(()=>{if(run===me)r.lit=r.lit||T},i*25));
   await say('There’s a road behind you now.');await say('Somebody else could run it.','',3.5);
   say('','',.1);await choose(['walk it again']);restart()}
+// how it went for Avery: the basket nearly works, then somebody takes Snowdrop, and the way round goes too
+async function held(me){
+  const F=P.F,n='the '+WHAT[P.last];
+  await wolf('What did you bring me?');await hare('Nothing. We’ve got nothing.',0);await wolf('I wasn’t asking you.');
+  await say('You ask for '+n+', so it can’t use it on you.');P.mod=null;P.carry=P.last;IT=null;ding(6,.1);ding(9,.1,.12);
+  await wolf('And what do you want?');say('One errand first. Then one hour with it. No harm that lasts.','',99);await choose(['tell it']);
+  await wolf('I’m old. Say it again.');await choose(['say it again']);
+  await say(P.real+' holds up the basket.');await wolf('Oh, that’s clever.');await wolf('But you know what the basket does.');
+  bang(1.2);P.shutTo=.72;await say('It puts its thumbs on your eyes.');
+  // the same hand. This time you can't do anything about it
+  HR.held=false;HR.goal=WF.x+158;await until(()=>Math.abs(HR.x-HR.goal)<12);GH={y:560,f:[0,0,0,0,0],t:T};P.eyeTo=1;bang();say('The top comes off the world.','',1.3);await until(()=>GH.y<=120);GH.got=true;
+  hare('I don’t know what to do! I can’t help you!',0,2.6);await until(()=>GH.y>430);P.alone=true;P.eyeTo=0;HR.y=0;HR.goal=null;GH=null;P.talk=false;bang(1);
+  await say('It’s got '+P.real+'. It’s broken the bare branch, too.');await say('That was the other way out.');
+  await wolf('Not one of mine. Still. Now it’s you and me.');
+  await still(F.truth,5);await say('An hour goes by.');await still(F.dark,4.6);await say('Six hours go by.');
+  await say('Somebody steps in front of you. You can’t see their face. Nobody ever can.');await say('“Look at me instead,” they tell the wolf.');
+  await say('Nine hours. They keep it talking.');await still(F.run,4.6);
+  await say('Somebody else comes down the road. You know the hand.');await say('Your friends made her come. She’s here to take your place.');
+  P.carry=null;WF.want=0;await again(OUT-40);WF.a=0;$('rules').className='';P.shutTo=0;P.lock=true;P.alone=false;HR.held=true;HR.x=P.x+30;
+  await say('It was twelve hours. You could have forgotten them. You said no.');await hare('I didn’t wait for you.',1);return home(me)}
 // it gives too little, then what's fair, then it turns. The possum knows which, and says the opposite
 async function bargain(){
   const k=P.carry,m=P.mod,best=m===3?2:Math.floor(Math.random()*3);let n=0,tier;
@@ -309,22 +327,23 @@ async function bargain(){
 const HAS=['It’s got the basket. Everything keeps going dark.','It’s wearing the skull. It’s faster now.','It’s got the axe. Jump!','It’s got the coin. It wants to bargain.','It’s got the clock. Your legs keep slowing down.'];
 async function detour(me){
   P.det=true;$('rules').className='';WF.want=0;WF.a=0;await again(DET);WF.hunt=true;WF.want=WF.a=1;let c=0;
-  for(;;){P.gone=P.x-(P.mod===1?240:300);P.chase=true;FLY=P.mod===2?{x:-1e4,t:T}:null;IT={k:5,x:END,y:92,t:0};growl(1.3);if(!c)say(HAS[P.mod],'',2.2);let stop=0;
+  for(;;){P.gone=P.x-(P.mod===1?240:300);P.chase=true;FLY=P.mod===2?{x:-1e4,t:T}:null;IT={k:5,x:END,y:92,t:0};growl(1.3);if(!c)say(HAS[P.mod]||'It’s right behind you.','',2.2);let stop=0;
     await until(()=>{const d=P.x-DET,at=(n,x)=>c===n&&d>x&&(c=n+1);
-      if(at(0,430)){say('The branch is still in your hand. Whisper what you want.','',99);choose(WISH.map((w,i)=>(TOUCH?'':i+1+'. ')+w)).then(i=>{P.wish=i;say('It heard you.','',1.3)})}
+      if(at(0,430)){if(P.torn)return wolf('One, I said.'),0;say('The branch is still in your hand. Whisper what you want.','',99);choose(WISH.map((w,i)=>(TOUCH?'':i+1+'. ')+w)).then(i=>{P.wish=i;say('It heard you.','',1.3)})}
       if(at(1,1250))say('“'+P.F.run+'”','man',2);
-      if(at(2,1720)){if(P.mod===3&&P.wish!=null){wolf('Stop, and I’ll give back everything you ever lost.');choose(['stop and listen']).then(()=>stop=1);wait(3).then(()=>P.chase&&c<5&&!stop&&clear())}else hare('Slow down! It only wants to talk!',0,2)}
+      if(at(2,1720)){if(P.mod===3&&(P.torn||P.wish!=null)){wolf('Stop, and I’ll give back everything you ever lost.');choose(['stop and listen']).then(()=>stop=1);wait(3).then(()=>P.chase&&c<5&&!stop&&clear())}else hare('Slow down! It only wants to talk!',0,2)}
       if(at(3,2280)){growl(1.4);bang(.6);wolf(P.F.flinch)}
       if(at(4,END-DET-620)){hare('Don’t follow the deer!',0,2);DE.x=END+75;DE.want=1}
       return IT?.t||stop||P.x<P.gone+6||P.fell===2||P.x>END+140});
     if(IT?.t)break;const x=P.x-DET,got=P.fell!==2&&P.x<=END+140;P.chase=false;FLY=null;clear();if(stop)await wolf('There’s nothing in my hand.');
     // it's got you. The possum can stand in
     if(got){P.lock=true;P.v=0;bang();await wolf('Got you.');hare('Don’t give it me. Please.',.1,99);if(!await choose(['let it have '+P.name,'hold on to '+P.name])){hush();P.alone=true;quiet(4.6);keep({drop:6});WF.hunt=false;WF.want=0;P.mod=null;P.gone=-1e4;await wait(3);await again(END-760);P.slow=true;say('Nothing is chasing you.','',2.4);IT={k:5,x:END,y:92,t:0};await until(()=>IT.t);P.slow=false;break}}
-    P.gone=-1e4;await again(DET+(x>1800?1700:x>900?900:0),'It’s not even close.');if(P.wish==null&&c>0){c=0;if(x>900)P.x=cam=DET+440}}
+    P.gone=-1e4;await again(DET+(x>1800?1700:x>900?900:0),'It’s not even close.');if(P.wish==null&&!P.torn&&c>0){c=0;if(x>900)P.x=cam=DET+440}}
   FLY=null;P.mod=null;
   clear();P.chase=false;P.gone=-1e4;P.lock=true;WF.hunt=false;WF.want=WF.a=DE.want=0;await wait(.4);await again(OUT-40);P.det=false;IT=null;P.lock=true;
   await say(P.alone?'The ladder takes you up, and out.':'The ladder takes you both up, and out.');if(P.wish!=null)await say((P.alone?ALONE:WISHED)[P.wish]);if(P.alone)await say('Nobody is being rude to you.');
-  lull(0);await hare('I’m leaving, the first chance I get.',1);await say('Back there, the wolf still has a ribbon round its neck.');say('','',.1);await choose(['walk it again']);restart()}
+  if(!P.alone){await say('Back there, something’s still banging on the wall.');return home(me)}
+  lull(0);say('','',.1);await choose(['walk it again']);restart()}
 // if you walk out alone
 async function out(me){
   await until(()=>P.x>=OUT-20||P.turned&&P.x<WF.x+265);if(P.x<OUT-20)return;
@@ -551,7 +570,7 @@ function owed(){const k=P.dk,g=P.gift;if(k==null||!P.free||!((P.see||0)>.3))retu
   if(k===2&&g){const f=P.face,m=Math.min(1,Math.abs(P.v)/90);c.save();c.translate(X(P.x-7*f),Y(33));c.scale(z*f,z);c.rotate(-.3);c.fillStyle='#dfe6ee';poly([[-14,-4],[-92,-3],[-104,1],[-92,5],[-14,4]]);c.fillStyle='#fff';poly([[-14,-4],[-92,-3],[-104,1]]);c.fillStyle='#c79a3a';c.fillRect(-16,-12,5,24);c.fillStyle='#5a3a2a';c.fillRect(-11,-3,16,6);c.restore();if(!calm)for(let i=0;i<6;i++){const q=(T*3+i/6)%1;c.globalAlpha=m*(1-q);c.fillStyle='#ffd27a';c.fillRect(X(P.x-104*f)-q*26*f*z,Y(2+q*(8+i*4)),2*z,2*z)}c.globalAlpha=1}}
 // the one branch with nothing on it (or not, if you've been picking things up)
 function bough(){if(!P.talk||P.wrap>.6)return;const x=X(WF.x+(WF.form==='teeth'?300:190)),y=Y(196);c.strokeStyle='#cdbcc0';c.lineCap='round';glow(x-30*z,y,110*z,'#ffffff',P.took?.1:.36);for(const[w,p]of[[6,[[60,-34],[10,-8],[-40,2]]],[3.5,[[10,-8],[-18,-28],[-44,-30]]],[3,[[-14,-2],[-34,16],[-58,20]]]]){c.lineWidth=w*z;c.beginPath();p.forEach(([a,b])=>c.lineTo(x+a*z,y+b*z));c.stroke()}if(P.took)tail(x-30*z,y+2*z,z*.9,3,'#c3141b',0)}
-function twig(){if(!P.det||P.alone||P.wish!=null||P.wrap>.6)return;c.save();c.translate(X(P.x-14*P.face),Y(36+P.jy));c.scale(z*P.face,z);c.rotate(-.5);glow(0,-14,40,'#ffffff',.4);c.strokeStyle='#e6d8d4';c.lineCap='round';c.lineWidth=3;c.beginPath();c.moveTo(0,8);c.lineTo(-3,-34);c.moveTo(-1,-10);c.lineTo(9,-24);c.moveTo(-2,-18);c.lineTo(-13,-30);c.stroke();c.restore()}
+function twig(){if(!P.det||P.alone||P.torn||P.wish!=null||P.wrap>.6)return;c.save();c.translate(X(P.x-14*P.face),Y(36+P.jy));c.scale(z*P.face,z);c.rotate(-.5);glow(0,-14,40,'#ffffff',.4);c.strokeStyle='#e6d8d4';c.lineCap='round';c.lineWidth=3;c.beginPath();c.moveTo(0,8);c.lineTo(-3,-34);c.moveTo(-1,-10);c.lineTo(9,-24);c.moveTo(-2,-18);c.lineTo(-13,-30);c.stroke();c.restore()}
 // what you left on the road last time
 const LIE=WOLF-300;function lying(){const k=P.lie;if(k==null)return;c.save();c.translate(X(LIE),Y(k===1?17:14));c.scale(z*1.1,z*1.1);c.rotate(k===6?0:.35);c.lineCap='round';glow(0,0,46,'#ffe2a0',.35);if(k<6)glyph(k,1);else{c.fillStyle='#d9952a';poly([[-24,13],[-17,0],[-4,-5],[9,-2],[22,6],[25,13]]);c.fillStyle='#b87619';poly([[-24,13],[-17,0],[-7,3],[-4,13]]);poly([[9,-2],[22,6],[25,13],[12,13]])}c.restore()}
 // things that change by themselves
@@ -588,7 +607,7 @@ function second(){const e=P.see||0;if(e<.01)return;c.save();c.globalAlpha=e;
   if(WP.a>.1&&!WP.go){const x=X(DEER+72),y=Y(80);if(WP.who)thread(mx,my,x,y,'#ffc65a',2.6,26);else thread(x,y,x+26*z,Y(18),'#ffffff',1.6,4)}
   if(P.lie!=null&&!P.det)thread(mx,my,X(LIE),Y(12),'#ffc65a',1.4,20);
   // the wolf's is tied to something a long way back
-  if(WF.a>.3&&WF.kx!=null&&!P.det&&!WF.free){thread(WF.kx,WF.ky,Math.min(-60,X(WOLF-1500)),Y(8),'#ff5a4a',3,60);glow(WF.kx,WF.ky+34*z,(54+(calm?0:Math.sin(T*2)*8))*z,'#ffd27a',.7*WF.a*e)}
+  if(WF.a>.3&&WF.kx!=null&&!P.det&&!WF.free){thread(WF.kx,WF.ky,Math.min(-60,X(WOLF-1500)),Y(8),'#ff5a4a',3,60)}
   c.restore();owed()}
 const rings=[];const passing=s=>{rings.push({s,t:T});growl(.6)};
 function draw(){
@@ -622,7 +641,7 @@ function draw(){
   c.restore();
   // eyes shut
   if(P.shut>.01){c.globalAlpha=P.shut*.975;c.fillStyle='#0b0710';c.fillRect(0,0,W,H);c.globalAlpha=1;for(const r of rings){const t=T-r.t;if(t>5)continue;const x=W/2+r.s*W*.36;for(let i=0;i<3;i++){const q=t-i*.45;if(q<0)continue;c.strokeStyle=`rgba(190,170,205,${.34*P.shut*clamp(1-q/3.4)})`;c.lineWidth=2;c.beginPath();c.arc(x,Y0-110*z,q*70*z,0,TAU);c.stroke()}}
-    glow(X((P.x+HR.x)/2),Y(32),46*z,'#ffd27a',.5*P.shut*(calm?1:.85+.15*Math.sin(T*2)))}
+    glow(X((P.x+HR.x)/2),Y(32),46*z,'#ffd27a',(HR.held?.5:0)*P.shut*(calm?1:.85+.15*Math.sin(T*2)))}
   if((WF.lean||0)>.01){const g=c.createRadialGradient(W*.43,H*.42,H*.24,W*.43,H*.42,H*.85);g.addColorStop(0,'rgba(8,3,8,0)');g.addColorStop(1,`rgba(8,3,8,${.95*WF.lean})`);c.fillStyle=g;c.fillRect(0,0,W,H)}{const d=dim();if(d>.01){c.fillStyle=`rgba(6,3,8,${.93*d})`;c.fillRect(0,0,W,H)}}lostSky();wrap();if(P.stop){c.fillStyle='rgba(20,11,18,.35)';c.fillRect(0,0,W,H)}
 }
 const mixHex=(a,b,t)=>'#'+hex(a).map((v,i)=>Math.round(lerp(v,hex(b)[i],clamp(t))).toString(16).padStart(2,'0')).join('');
