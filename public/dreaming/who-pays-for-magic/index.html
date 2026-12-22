@@ -491,7 +491,7 @@ const Q=[{k:'ex',n:'Extraction',f:'runs out',c:'#3fc6c9',a:[180,270],t:'runs dry
   const steps=[...document.querySelectorAll('.v2p')];
   let cur='';
   const go=k=>{if(k===cur)return;cur=k;const s=S[k];svg.classList.toggle('gr-axes',k==='axes');svg.classList.toggle('broke',k==='fail');if(!s.b)svg.classList.remove('gr-c','gr-a');show(s.g);cam(s.c);if(s.b)build();else hl(s.q||null,null,null);steps.forEach(el=>el.classList.toggle('on',el.dataset.s===k))};
-  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(e.target.dataset.s)})},{rootMargin:matchMedia('(max-width:620px)').matches?'-54% 0px -34% 0px':'-30% 0px -60% 0px'});
+  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(e.target.dataset.s)})},{rootMargin:matchMedia('(max-width:620px)').matches?'-52% 0px -40% 0px':'-10% 0px -85% 0px'});
   steps.forEach(el=>io2.observe(el));
   go('bill');
 
@@ -2201,7 +2201,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   }
   drawMap();applyStep('1',true);
   const mob=matchMedia('(max-width:620px)').matches;
-  const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)applyStep(e.target.dataset.s)})},{rootMargin:mob?'-54% 0px -34% 0px':'-22% 0px -68% 0px'});
+  const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)applyStep(e.target.dataset.s)})},{rootMargin:mob?'-52% 0px -40% 0px':'-10% 0px -85% 0px'});
   stEls.forEach(el=>sio.observe(el));
   const dch=document.querySelector('.dchips');
   if(dch){const dcd=document.getElementById('dcd'),c82=dch.closest('.stp');
@@ -2356,7 +2356,7 @@ requestAnimationFrame(f)})();
       const wps=[...document.querySelectorAll('.wkp')];
       const setW=w=>{wv.setAttribute('class','w-'+w);wps.forEach(el=>el.classList.toggle('on',el.dataset.w===w))};
       const wmob=matchMedia('(max-width:860px)').matches;
-      const wio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setW(e.target.dataset.w)})},{rootMargin:wmob?'-54% 0px -34% 0px':'-32% 0px -58% 0px'});
+      const wio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setW(e.target.dataset.w)})},{rootMargin:wmob?'-52% 0px -40% 0px':'-10% 0px -85% 0px'});
       wps.forEach(el=>wio.observe(el));
       setW('set');
     }
@@ -2368,7 +2368,7 @@ requestAnimationFrame(f)})();
   const bps=[...document.querySelectorAll('.bqp')];
   const setM=m=>{bqv.setAttribute('class','m-'+m);const p=CP[m]||CP['0'];coin.style.transform=`translate(${p[0]}px,${p[1]}px)`;bps.forEach(el=>el.classList.toggle('on',el.dataset.m===m))};
   const bmob=matchMedia('(max-width:620px)').matches;
-  const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setM(e.target.dataset.m)})},{rootMargin:bmob?'-54% 0px -34% 0px':'-30% 0px -60% 0px'});
+  const bio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setM(e.target.dataset.m)})},{rootMargin:bmob?'-52% 0px -40% 0px':'-10% 0px -85% 0px'});
   bps.forEach(el=>bio.observe(el));
   setM('0');
 }
