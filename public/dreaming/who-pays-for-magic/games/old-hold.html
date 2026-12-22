@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hold on</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Fanwood+Text:ital@0;1&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#07060d;color:#efeaf7;font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:6px 14px;z-index:3}
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;border:0;background:none;color:#b9b0cd;font:italic 18px/1 "Fanwood Text",Georgia,serif;text-underline-offset:4px;cursor:pointer}
+.box{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100% - 28px));z-index:2;text-align:center}
+#say{font:italic clamp(20px,2.6vw,26px)/1.4 "Fanwood Text",Georgia,serif;margin:0 auto 14px;outline:none;text-shadow:0 0 14px #07060d,0 0 5px #07060d;min-height:2.8em;display:flex;align-items:flex-end;justify-content:center}
+#row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:48px}
+#row button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid #7a6d9e;background:rgba(17,14,24,.82);color:#efeaf7;font:600 16px/1.2 "Source Sans 3",system-ui,sans-serif;cursor:pointer}#row button:hover{border-color:#ffc98a}
+button:focus-visible,a:focus-visible{outline:2px solid #ae90ff;outline-offset:2px}
+h1{font:600 clamp(24px,4vw,38px)/1.2 Cinzel,serif;margin:0 0 8px}
+.src{color:#a79fbb;font-size:15px;margin:12px 0 0}.src a{color:#cbbcf5}
+body{touch-action:none;user-select:none;-webkit-user-select:none}#say h1{text-align:center}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas><div class="top"><a href="../notes.html#old-games">Back to the notebook</a><button id="snd" aria-pressed="false">Hear the bells</button></div>
+<main class="box"><div id="say" role="status" aria-live="polite" tabindex="-1"></div><div id="row"></div></main>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,T=Math.PI*2,cv=$('#c'),x=cv.getContext('2d');let W,H;
+const fit=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const hs=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)};
+const say=(t,f)=>{const e=$('#say');e.innerHTML='<span>'+t+'</span>';if(f)e.focus({preventScroll:true})};
+const btns=o=>{const r=$('#row');r.innerHTML=o.map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('');r.onclick=e=>{const b=e.target.closest('button');if(b){e.stopPropagation();o[b.dataset.i][1]()}}};
+const P=s=>new Path2D(s);
+// He's a cloud of points. Each shape is drawn small, once, and the points move to it.
+const N=1500,SH={},IM={};
+const cut=(g,p)=>{g.globalCompositeOperation='destination-out';fl(g,p);g.globalCompositeOperation='source-over'};
+const S=(k,f)=>{const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.fillStyle=g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';f(g);IM[k]=c;const d=g.getImageData(0,0,200,200).data,a=[];for(let y=0;y<200;y+=2)for(let X=0;X<200;X+=2)if(d[(y*200+X)*4+3]>90)a.push([X-100,y-100]);SH[k]=Array.from({length:N},(_,i)=>{const p=a[Math.floor(hs(i,7)*a.length)];return[p[0]+hs(i,8)*2-1,p[1]+hs(i,9)*2-1]})};
+const st=(g,w,p)=>{g.lineWidth=w;g.stroke(P(p))},fl=(g,p)=>g.fill(P(p));
+S('man',g=>{fl(g,'M100 26a19 21 0 1 0 .1 0Z');fl(g,'M70 78 Q100 60 130 78 L136 140 Q130 150 124 140 L122 184 H104 L100 146 L96 184 H78 L76 140 Q70 150 64 140Z')});
+S('adder',g=>{st(g,17,'M40 164 Q100 186 150 160 Q178 136 140 122 Q90 112 64 124 Q36 108 70 90 Q120 80 136 66 Q146 44 118 38');fl(g,'M126 26 Q104 18 88 34 Q84 44 96 48 Q116 54 128 44Z');st(g,3,'M88 38 L70 34 L62 28 M70 34 L60 38')});
+S('bear',g=>{fl(g,'M44 190 Q30 130 50 92 Q58 66 78 58 Q72 38 86 34 Q96 34 98 46 H116 Q120 32 132 36 Q142 44 134 58 Q152 72 158 98 Q172 136 158 190 H128 V160 H78 V190Z');fl(g,'M44 110 Q14 90 22 58 Q30 50 38 60 Q42 80 62 92Z M158 110 Q188 90 180 58 Q172 50 164 60 Q160 80 140 92Z');cut(g,'M92 72 Q102 66 112 72 Q110 82 102 84 Q94 82 92 72Z');st(g,2,'M86 92 Q102 104 118 92')});
+S('lion',g=>{fl(g,'M72 20 Q100 6 128 20 Q158 34 156 72 Q160 104 134 122 Q100 138 66 122 Q38 104 44 72 Q42 34 72 20Z');fl(g,'M66 110 Q50 150 56 190 H82 L86 160 H114 L118 190 H146 Q152 150 134 110Z');st(g,8,'M146 172 Q184 166 176 130 Q170 116 180 106');cut(g,'M70 50 Q80 34 100 36 Q120 34 130 50 L132 52 Q120 40 100 41 Q80 40 68 52Z M92 82 H108 L100 92Z M80 98 Q90 106 100 97 Q110 106 120 98 L120 102 Q110 112 100 103 Q90 112 80 102Z')});
+S('iron',g=>{st(g,20,'M34 150 L168 52')});
+S('coal',g=>{fl(g,'M66 78 L98 60 L134 74 L148 104 L132 138 L96 146 L62 128 L52 100Z')});
+const TN={},tn=k=>{if(!TN[k]){const c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.drawImage(IM[k],0,0);g.globalCompositeOperation='source-in';g.fillStyle=`rgb(${COL[k]})`;g.fillRect(0,0,200,200);TN[k]=c}return TN[k]};
+const COL={man:[224,216,240],adder:[150,205,110],bear:[190,140,100],lion:[255,190,90],iron:[255,110,60],coal:[255,140,50]};
+const pt=Array.from({length:N},(_,i)=>({x:SH.man[i][0],y:SH.man[i][1]}));
+let ph='start',held=0,t0=0,shape='man',let0=0,tint=[...COL.man],hor=0,li=-1,well=2,lost='',snd=null,lastT=0,cloak=0,shake=0,pain=0;
+const LINES={
+adder:[8,[0,'He’s gone cold, and long, and there’s nothing to get hold of.'],[2.8,'It’s only a snake. You could put it down for a second.'],[5.6,'It’s stopped moving. Don’t you think it’s stopped?']],
+bear:[8,[0,'He’s a bear.'],[2.4,'You can’t hold a bear. Nobody could be cross with you about a bear.'],[5.6,'He’s holding you, too. You can’t tell what he means by it.']],
+lion:[9,[0,'He’s a lion. His whole head’s in your neck.'],[2.8,'“You can let go now.” That’s his voice. It’s coming from behind you.'],[6,'“It’s all right. It’s finished. You did so well.”']],
+iron:[10,[0,'He’s iron, straight from the fire.'],[2.6,'Your hands won’t do this for much longer.'],[5.4,'That’s it. That’s all you had.'],[7.4,'You’re still holding on.']],
+coal:[1e9,[0,'He’s a burning coal. He told you what to do about this one. There’s a well.'],[4,'Not here. Over the water. Let go when he’s over the water.']]};
+const NEXT={adder:'bear',bear:'lion',lion:'iron',iron:'coal'};
+const bell=(f=880,v=.05)=>{if(!snd)return;[1,2.76,5.4].forEach((m,i)=>{const o=snd.createOscillator(),g=snd.createGain(),t=snd.currentTime;o.frequency.value=f*m;g.gain.setValueAtTime(v/(i+1),t);g.gain.exponentialRampToValueAtTime(.0001,t+1.6/(i+1));o.connect(g);g.connect(snd.destination);o.start();o.stop(t+1.7)})};
+const go=p=>{ph=p;t0=performance.now();li=-1;if(LINES[p]){shape=p;shake=1;bell(140,.12)}};
+const intro=()=>{shape='man';well=2;cloak=0;pain=0;lost='';go('intro');say('<span><h1>Hold on</h1>They took him seven years ago. Tonight they’ll ride past here. He told you which horse, and he told you what they’d do. He said don’t let go.</span>',1);btns([['Wait at the crossroads',()=>{go('ride');say('Bells, a long way off. He’s on the white horse. When it’s right in front of you, press and hold. The space bar will do.');btns([])}]])};
+const lose=t=>{ph='lost';held=0;shape='man';say(t,1);btns([['Wait seven years',intro]])};
+const down=()=>{if(held)return;held=1;const t=performance.now();if(ph==='ride'){const k=near();if(k==='white'){go('adder');btns([])}else if(k)lose(`That was the ${k} horse. He looks down at you with somebody else’s eyes. They ride on. The bells are a long way off already.`)}
+ else if(let0&&LINES[ph]){let0=0}else if(ph==='water'){go('cloak');say('He’s so cold. Keep it round him.')}};
+const up=()=>{if(!held)return;held=0;if(ph==='coal'){if(Math.abs(well)<.13){go('water');shape='man';shake=1;bell(520,.1);say('He goes in with a scream, and it isn’t the coal screaming. And then there’s a man in the well, with no clothes on. Quick. Put your green cloak round him. Hold it there.');return}let0=performance.now()}else if(LINES[ph])let0=performance.now()};
+const HC=[['black','#3a3350'],['brown','#8a5c3c'],['white','#efeaf7'],['grey','#77708c']],HT=[2.2,6.2,10.2,14.2];
+const hx=i=>{const t=(performance.now()-t0)/1000;return W/2+(t-HT[i]-1.6)*Math.max(210,W*.24)};
+const near=()=>{for(let i=0;i<4;i++)if(Math.abs(hx(i)-W/2)<Math.max(90,W*.09))return HC[i][0]};
+const HOR=P('M-52 0 L-46 -34 Q-60 -40 -56 -58 Q-30 -70 18 -62 L40 -92 Q46 -104 56 -96 L70 -80 L64 -74 L50 -78 L38 -46 Q36 -36 40 -30 L48 0 M-34 -34 L-28 0 M26 -36 L22 0 M-56 -58 Q-74 -50 -72 -24 M42 -94 l-2 -10 l8 7'),RID=P('M-12 -62 Q-14 -96 0 -100 Q12 -98 12 -62 M-12 -86 Q-34 -70 -40 -44 M0 -100 a8 9 0 1 1 .1 0 M10 -86 L36 -78');
+const horse=(X,Y,i,t)=>{x.save();x.translate(X,Y+(RM?0:-Math.abs(Math.sin(t/150+i))*7));x.scale(1.35,1.35);x.lineWidth=2.4;x.lineJoin=x.lineCap='round';x.fillStyle=HC[i][1];x.globalAlpha=.22;x.fill(HOR);x.globalAlpha=1;x.strokeStyle=HC[i][1]==='#3a3350'?'#6a5f8c':HC[i][1];x.stroke(HOR);x.strokeStyle='#c9e08a';x.stroke(RID);for(let k=0;k<4;k++){x.fillStyle=`rgba(255,201,138,${.4+.6*Math.abs(Math.sin(t/140+k*2+i))})`;x.beginPath();x.arc(36+k*7,-78+k*7,1.8,0,T);x.fill()}x.restore()};
+const frame=t=>{const dt=Math.min(60,t-lastT)/1000;lastT=t;const e=(performance.now()-t0)/1000,cy=H*.37,cx=W/2,sc=Math.min(1.75,H/500,W/260);
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0914');g.addColorStop(1,'#151022');x.fillStyle=g;x.fillRect(0,0,W,H);
+ for(let i=0;i<90;i++){x.fillStyle=`rgba(239,234,247,${.15+.4*hs(i,3)})`;x.fillRect(hs(i,1)*W,hs(i,2)*H*.5,1.5,1.5)}
+ const gy=cy+112*sc;x.fillStyle='#0c0a14';x.beginPath();x.moveTo(0,gy);x.quadraticCurveTo(cx,gy-14,W,gy);x.lineTo(W,H);x.lineTo(0,H);x.fill();x.strokeStyle='#3b3252';x.lineWidth=2;x.stroke();
+ for(let i=0;i<W/16;i++){x.beginPath();x.moveTo(i*16,gy);x.quadraticCurveTo(i*16+3,gy-8,i*16+hs(i,4)*10-3,gy-6-hs(i,5)*18);x.stroke()}
+ // a stone cross at the crossroads
+ x.strokeStyle='#5d5279';x.lineWidth=3;x.stroke((()=>{const p=new Path2D();const X=Math.max(30,cx-300*sc);p.moveTo(X-8,gy);p.lineTo(X-6,gy-86);p.lineTo(X+6,gy-86);p.lineTo(X+8,gy);p.moveTo(X-22,gy-66);p.lineTo(X+22,gy-66);p.arc(X,gy-66,15,0,T);return p})());
+ if(ph==='ride'){for(let i=0;i<4;i++)horse(hx(i),gy-4,i,t);for(let i=0;i<4;i++)if(!RM&&Math.abs(hx(i)-W/2)<4)bell(900+i*70,.05);const k=near();if(k&&hor!==k){hor=k;say({black:'The black horse. Let it go by.',brown:'The brown horse. Let it go by.',white:'The white horse. Now.',grey:'That was him. That was him going past.'}[k])}if(e>17.5)lose('They’ve gone. You were standing right there. You had your hands in your pockets.')}else hor=0;
+ const P0=LINES[ph];if(P0){if(let0&&performance.now()-let0>420){const w=ph;let0=0;lose({adder:'It’s in the grass before you’ve finished opening your hand.',bear:'He drops on to all fours. He looks at you. Then the bells ring, and he goes.',lion:'There’s nobody behind you. There’s nobody in front of you either, now.',iron:'It rings when it hits the road. When you look for it, it’s gone. Your hands don’t even hurt.',coal:'It lands on the road and goes out. You were a yard from the water.'}[w])}
+  else{const L=P0.slice(1);for(let i=li+1;i<L.length;i++)if(e>=L[i][0]){li=i;say(L[i][1])}if(e>P0[0]&&!let0)go(NEXT[ph])}
+  if(ph==='iron')pain=Math.min(1,e/5.4);if(ph==='coal'){pain=Math.max(0,pain-dt*.1);well=e<3?1.6-(e/3)*.6:Math.cos((e-3)*.55)}}
+ if(ph==='cloak'){if(held)cloak=Math.min(1,cloak+dt*.42);else cloak=Math.max(0,cloak-dt*.2);if(cloak>=1){ph='won';held=0;bell(660,.08);say('“If I’d known,” the queen says, “I’d have given him eyes made of wood.” She isn’t looking at him. She’s looking at you. Then she turns her horse round. He’s shaking. So are you. It’s three miles home, and it’s starting to get light.',1);btns([['Do it again',intro]])}}
+ // the well
+ if(ph==='coal'||ph==='water'||ph==='cloak'){const X=cx+(ph==='coal'?well:0)*W*.38,Y=gy+20;x.fillStyle='#0a1a26';x.strokeStyle='#8a7fa6';x.lineWidth=3;x.beginPath();x.ellipse(X,Y,74*sc,17*sc,0,0,T);x.fill();x.stroke();x.beginPath();x.moveTo(X-74*sc,Y);x.lineTo(X-70*sc,Y+40*sc);x.quadraticCurveTo(X,Y+58*sc,X+70*sc,Y+40*sc);x.lineTo(X+74*sc,Y);x.stroke();const on=ph==='coal'&&Math.abs(well)<.13;x.strokeStyle=on?'#ffc98a':'#3fc6c9';x.lineWidth=2;x.beginPath();x.ellipse(X,Y,(44+Math.sin(t/300)*5)*sc,8*sc,0,0,T);x.stroke()}
+ // him
+ const show=!['start','intro','ride','lost'].includes(ph);const k=1-Math.pow(.0009,dt);const C=COL[shape];for(let i=0;i<3;i++)tint[i]+=(C[i]-tint[i])*k*.6;shake*=.94;
+ if(show){const jx=RM?0:(shake*14+(ph==='bear'?3:ph==='lion'?2:0))*Math.sin(t/23),wob=ph==='adder'?7:shape==='coal'?1.6:2.4,hot=shape==='iron'||shape==='coal';const HY=ph==='water'||ph==='cloak'?cy+34*sc:cy;
+  if(hot){g=x.createRadialGradient(cx,cy,5,cx,cy,170*sc);g.addColorStop(0,'rgba(255,130,50,.35)');g.addColorStop(1,'rgba(255,130,50,0)');x.fillStyle=g;x.fillRect(cx-170*sc,cy-170*sc,340*sc,340*sc)}
+  x.save();x.globalAlpha=.34*(1-Math.min(1,shake*1.4));x.drawImage(tn(shape),cx+jx-100*sc,HY-100*sc,200*sc,200*sc);x.restore();
+  pt.forEach((p,i)=>{const q=SH[shape][i];p.x+=(q[0]-p.x)*k*(.35+hs(i,6)*.5);p.y+=(q[1]-p.y)*k*(.35+hs(i,6)*.5);const a=RM?0:t/260+i,X=cx+jx+(p.x+Math.sin(a+p.y/14)*wob*(shape==='adder'?1:.4))*sc,Y=HY+(p.y+Math.cos(a)*wob*.4)*sc;const b=.45+.55*hs(i,10);x.fillStyle=`rgba(${tint[0]*b+30|0},${tint[1]*b+20|0},${tint[2]*b+20|0},.92)`;x.fillRect(X,Y,2.1*sc,2.1*sc)});
+  const EY={bear:[[88,58],[116,58]],lion:[[84,66],[116,66]],man:[[93,46],[107,46]],adder:[[100,34]]}[shape];if(EY){x.fillStyle=shape==='man'?'#0b0914':'#ffe9b0';EY.forEach(p=>{x.beginPath();x.arc(cx+jx+(p[0]-100)*sc,HY+(p[1]-100)*sc,(shape==='man'?2:3.4)*sc,0,T);x.fill()})}
+  // her arms, and her
+  const open=held||ph==='water'?0:26,ar=ph==='water'||ph==='cloak'?0:1;x.lineCap='round';if(ar&&ph!=='won'){const red=`rgb(${239},${234-150*pain|0},${247-170*pain|0})`;[-1,1].forEach(s=>{x.strokeStyle='#2f6b45';x.lineWidth=17*sc;x.beginPath();x.moveTo(cx+s*34*sc,cy+128*sc);x.quadraticCurveTo(cx+s*(104+open)*sc,cy+64*sc,cx+s*(46+open)*sc,cy+18*sc);x.stroke();x.strokeStyle=red;x.lineWidth=11*sc;x.beginPath();x.moveTo(cx+s*(52+open)*sc,cy+22*sc);x.quadraticCurveTo(cx+s*(24+open)*sc,cy+6*sc,cx+s*(-8*(s>0?1:.4)+open)*sc,cy+(12+s*5)*sc);x.stroke()})}
+  if(ph==='cloak'||ph==='won'){const q=cloak,d=ph==='won'?1:q;x.fillStyle='rgba(47,107,69,.96)';x.strokeStyle='#62d08f';x.lineWidth=2;x.beginPath();x.moveTo(cx-20*sc,HY-32*sc);x.quadraticCurveTo(cx-(60)*sc,HY-4*sc,cx-62*sc,HY+(92*d-4)*sc);x.quadraticCurveTo(cx,HY+(106*d-4)*sc,cx+62*sc,HY+(92*d-4)*sc);x.quadraticCurveTo(cx+60*sc,HY-4*sc,cx+20*sc,HY-32*sc);x.closePath();if(d>.12){x.fill();x.stroke()}}
+  if(ph!=='won'&&ph!=='cloak'&&ph!=='water'){x.fillStyle='#2f6b45';x.strokeStyle='#62d08f';x.lineWidth=2;x.beginPath();x.moveTo(cx-64*sc,cy+186*sc);x.quadraticCurveTo(cx-56*sc,cy+120*sc,cx,cy+112*sc);x.quadraticCurveTo(cx+56*sc,cy+120*sc,cx+64*sc,cy+186*sc);x.fill();x.stroke();x.fillStyle='#c98f4e';x.beginPath();x.ellipse(cx,cy+98*sc,17*sc,20*sc,0,0,T);x.fill()}}
+ if(let0&&!held){x.fillStyle='rgba(255,111,134,.12)';x.fillRect(0,0,W,H)}
+ if(ph==='won'){g=x.createLinearGradient(0,gy-150,0,gy);g.addColorStop(0,'rgba(255,190,130,0)');g.addColorStop(1,`rgba(255,190,130,${Math.min(.28,e*.02)})`);x.fillStyle=g;x.fillRect(0,gy-150,W,150)}
+ requestAnimationFrame(frame)};
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;e.preventDefault();down()});addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('blur',up);addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')return;if(e.target.closest('button,a'))return;e.preventDefault();if(!e.repeat)down()});addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});
+$('#snd').onclick=e=>{const b=e.target;if(snd){snd.close();snd=null}else{snd=new AudioContext();bell()}b.setAttribute('aria-pressed',!!snd);b.textContent=snd?'Hush the bells':'Hear the bells'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)up()});
+intro();requestAnimationFrame(frame);
+</script></body></html>

@@ -13,10 +13,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 button{position:fixed;font:17px/1 "Fanwood Text",Georgia,serif;color:var(--quiet);background:none;border:0;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
 button:hover{color:var(--word)}button:focus-visible{outline:1px solid var(--word);outline-offset:-4px;border-radius:6px}
 #snd{right:8px;top:8px}#again{left:8px;top:8px}#again[hidden]{display:none}
+#door{position:fixed;left:50%;bottom:14px;width:72px;height:100px;margin-left:-36px;z-index:5;animation:dopen 3s both}#door[hidden]{display:none}#door svg{width:100%;height:100%}#door .lf{transform-origin:19px 48px;transition:transform .8s}#door:hover .lf,#door:focus-visible .lf{transform:scaleX(.3)}#door:focus-visible{outline:2px solid #ffd27a;border-radius:8px}@keyframes dopen{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#door{animation:none}#door .lf{transition:none}}
 </style></head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="A small figure with a lantern on a dark path. Hold the mouse, a finger, or the space bar to walk. Let go to rest."></canvas>
 <p id="say" aria-live="polite"></p>
-<button id="again" hidden>walk again</button>
+<a id="door" href="/dreaming/who-pays-for-magic/notes.html#notes" hidden aria-label="A lit door. It goes to the notebook."><svg viewBox="0 0 60 84" aria-hidden="true"><defs><radialGradient id="dgl"><stop offset="0" stop-color="#ffb25c" stop-opacity=".55"/><stop offset="1" stop-color="#ffb25c" stop-opacity="0"/></radialGradient></defs><ellipse cx="30" cy="44" rx="30" ry="40" fill="url(#dgl)"/><path d="M19 76 V20 H41 V76Z" fill="#ffd696"/><path class="lf" d="M19 20 L27 24 V80 L19 76Z" fill="#1a1118"/></svg></a><button id="again" hidden>walk again</button>
 <button id="snd" aria-pressed="true">sound on</button>
 <script>
 {
@@ -49,7 +51,7 @@ const motes=Array.from({length:26},()=>[R(),R(),R()*TAU,R()]);
 
 // ---- the walk
 let P,held=false,T=0,sayTimer;
-function init(){P={x:0,v:0,step:0,mode:'walk',L:1,t:0,quiet:0,rest:0,flowers:[],comp:null,cl:0,said:{},zoom:0,camY:ground(0),told:false};$('again').hidden=true;say('Hold to walk. Let go to rest.',0)}
+function init(){P={x:0,v:0,step:0,mode:'walk',L:1,t:0,quiet:0,rest:0,flowers:[],comp:null,cl:0,said:{},zoom:0,camY:ground(0),told:false};$('again').hidden=$('door').hidden=true;say('Hold to walk. Let go to rest.',0)}
 function say(s,secs=5){const e=$('say');clearTimeout(sayTimer);e.textContent=s;e.classList.add('on');if(secs)sayTimer=setTimeout(()=>e.classList.remove('on'),secs*1000)}
 const once=(k,s,n)=>{if(!P.said[k]){P.said[k]=1;say(s,n)}};
 function update(dt){
@@ -60,7 +62,7 @@ function update(dt){
   if(m==='walk'){
     if(held&&!P.told&&P.x>12){P.told=true;$('say').classList.remove('on')}
     P.L=lerp(1-.3*sm(1000,1850,P.x)*(1-sm(1900,2300,P.x)),0,sm(3600,DARKEST,P.x));
-    if(P.x>260)once('a',"There's a light ahead.");
+    if(P.x>260)once('a',"There’s a light ahead.");
     if(P.x>1060)once('b','Someone was keeping count here.');
     if(P.x>1960)once('c','Then they stopped.');
     if(P.x>2640)once('d','Look down.');
@@ -76,9 +78,9 @@ function update(dt){
   }else if(m==='kindle'){
     P.L=sm(0,3,P.t);if(P.t>4.5){P.mode='led';P.t=0}
   }else if(m==='led'){
-    P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.t>4)once('f',"You don't have to hold on.",7);
+    P.comp=lerp(P.comp,P.x+38,1-Math.exp(-dt*2));if(P.t>4)once('f',"You don’t have to hold on.",7);
     if(P.x>=END-1){P.mode='end';P.t=0}
-  }else{P.zoom=calm?1:sm(2,17,P.t);if(P.t>24)once('g','Stay as long as you like.',9);if(P.t>30)$('again').hidden=false}
+  }else{P.zoom=calm?1:sm(2,17,P.t);if(P.t>24)once('g','Stay as long as you like.',9);if(P.t>30)$('again').hidden=$('door').hidden=false}
   for(const f of P.flowers)f.g=Math.min(1,f.g+dt/3);
   P.camY=lerp(P.camY,ground(P.x),1-Math.exp(-dt*1.5));
 }
